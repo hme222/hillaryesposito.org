@@ -1414,6 +1414,12 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 }
 .riso-home .rp-hero__media .rp-headshot img {
   filter: saturate(.78) contrast(1.04);
+  /* Face centered at every frame shape (2026-11-24). In headshot.jpg (900x900)
+     the hair starts at y=160 and the chin sits at y=500, so the face is centered
+     at about y=340. 28% puts the head 45-50% down a landscape crop with a little
+     room above the hair; the 4:5 portrait crop only trims the sides, so this
+     value costs it nothing. */
+  object-position: 50% 28%;
 }
 .dark-mode .riso-home .rp-hero__media .rp-headshot { mix-blend-mode: screen; opacity: .86; }
 
@@ -3773,7 +3779,7 @@ body:has(.riso-home) .riso-home h2.rp-kicker { font-family: var(--sans) !importa
 @media (max-width: 600px) {
   /* Home: keep the hero plate off the portrait's collar. */
   .riso-home .rp-hero__media .rp-headshot { max-height: 100%; overflow: hidden; }
-  .riso-home .rp-hero__media .rp-headshot img { height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .riso-home .rp-hero__media .rp-headshot img { height: 100%; object-fit: cover; object-position: 50% 28%; }
 }
 /* MSK hero lines up with the other five: plate top meets the artifact label top. */
 .flagship-page--msk .rp-hero { align-items: start; }
@@ -5143,9 +5149,10 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button 
    the case-by-case "no drawn bezel" exceptions. Border and edge use !important
    because several older, more specific rules (the hero and strip frames) set
    their own hairline border. */
+:where(.rp-phoneReel, .fp-capture, .rp-device, .fp-sequence__phone, .rp-strip__frame) { position: relative; }  /* zero specificity: any layout rule that places a phone (the fan's absolute side phones, the Home pair) wins */
 :is(.rp-phoneReel, .fp-capture, .rp-device, .fp-sequence__phone, .rp-strip__frame):not(.rp-device--app, .rp-strip__frame--app) {
   --bezel: 5px;
-  position: relative; box-sizing: border-box;
+  box-sizing: border-box;
   border: var(--bezel) solid var(--ink) !important;
   border-radius: var(--r-device);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--paper) 45%, transparent), 0 24px 48px -26px rgba(0, 0, 0, .5);
@@ -5258,3 +5265,12 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button.
 .site-footer .rp-copyEmail__button { color: var(--coral-on-dark); border-color: color-mix(in srgb, var(--coral-on-dark) 70%, transparent); }
 .site-footer .rp-copyEmail__button:hover { background: color-mix(in srgb, var(--coral-on-dark) 14%, transparent); }
 .site-footer .rp-copyEmail__button.is-copied { color: var(--ink-on-dark, #f5efe6); border-color: currentColor; }
+
+/* Grove's hero video is a real phone now, not a paper tray inside a bezel. The
+   tray rule (padding + 80% paper + 6px media corners) stacked a light plate under
+   the new dark bezel and made a double frame; here the video fills the bezel and
+   the bezel's own overflow clip gives it the inner corner (2026-11-24). */
+.flagship-page .rp-hero__media .rp-demoLoop .rp-device.rp-device--video {
+  padding: 0; background: var(--ink); border-radius: var(--r-device); aspect-ratio: 780 / 1688; height: auto;
+}
+.flagship-page .rp-hero__media .rp-demoLoop .rp-device--video video { height: 100%; border-radius: 0; object-fit: cover; background: var(--ink); }

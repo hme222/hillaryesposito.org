@@ -462,7 +462,7 @@ select:focus-visible {
   background: none;
   color: var(--muted);
   font-family: var(--font-head);
-  font-size: var(--ts-small);
+  font-size: var(--ts-body);   /* 16px: the same as body text and "Open to work" (2026-11-24) */
   font-weight: 500;
   letter-spacing: normal;
   text-transform: none;
@@ -561,7 +561,7 @@ select:focus-visible {
   height: 20px;
 }
 .nav-settings__triggerLangCode {
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: inherit;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: inherit;

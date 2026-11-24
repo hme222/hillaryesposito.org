@@ -23,12 +23,19 @@ function build(root: Document) {
   // Hero: the name's own weight animation (CSS) is its one entrance; the
   // support text follows quickly. Case heroes move the headline a little.
   const notInReveal = (el: HTMLElement) => !el.closest(".rp-reveal");
-  if (!q(".rp-nameSplash__word").length) {
-    gsap.from(q(".rp-hero .rp-h1, .rp-clearing .rp-h1"), { y: 14, opacity: 0.25, duration: 0.5, ease: "expo.out" });
+  // Each of these only runs when its targets exist on this page. GSAP logs
+  // "GSAP target not found" for an empty list, and About, for one, has none of
+  // these hero pieces (2026-11-24).
+  const heroH1 = q(".rp-hero .rp-h1, .rp-clearing .rp-h1");
+  if (!q(".rp-nameSplash__word").length && heroH1.length) {
+    gsap.from(heroH1, { y: 14, opacity: 0.25, duration: 0.5, ease: "expo.out" });
   }
-  gsap.from(q(".rp-heroProof, .rp-sub, .rp-hero__ctas, .rp-readtime"), {
-    y: 12, opacity: 0.25, duration: 0.5, ease: "expo.out", stagger: 0.06, delay: 0.1,
-  });
+  const heroSupport = q(".rp-heroProof, .rp-sub, .rp-hero__ctas, .rp-readtime");
+  if (heroSupport.length) {
+    gsap.from(heroSupport, {
+      y: 12, opacity: 0.25, duration: 0.5, ease: "expo.out", stagger: 0.06, delay: 0.1,
+    });
+  }
   // The portrait drifts a little slower than the page. GSAP owns its transform;
   // the CSS hover lift that fought it was removed.
   q(".rp-headshot").forEach((el) => {
