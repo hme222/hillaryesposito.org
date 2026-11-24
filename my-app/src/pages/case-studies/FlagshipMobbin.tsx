@@ -1,4 +1,3 @@
-import CopyEmail from "../../components/CopyEmail";
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../app/LanguageContext";
@@ -11,7 +10,6 @@ import ScreenSequence, { ScreenSequenceItem } from "../../components/flagship/Sc
 import CartoField from "../../components/riso/CartoField";
 import RisoDefs from "../../components/riso/RisoDefs";
 import SpanishCaseStudy from "../../components/SpanishCaseStudy";
-import Term from "../../components/Term";
 import { MOBBIN_ES } from "../../data/spanishCaseStudies";
 import useFlagshipReveal from "../../hooks/useFlagshipReveal";
 import usePageTitle from "../../hooks/usePageTitle";
@@ -170,12 +168,6 @@ export default function FlagshipMobbin() {
       {/* Next case study sits above the closing band, so the band and the footer read as one ending. */}
       <Link className="rp-next" to="/case-study/msk"><div className="rp-next__inner"><div><p className="rp-next__eyebrow">Next case study</p><p className="rp-next__title">Memorial Sloan Kettering</p></div><span className="rp-next__arrow" aria-hidden="true">→</span></div></Link>
 
-      <section className="rp-section">
-        <div className="rp-wrap rp-close">
-          <a className="rp-cta" href="mailto:espositohillary@gmail.com">Email me →</a>
-          <CopyEmail compact />
-        </div>
-      </section>
 
     </main>
   );

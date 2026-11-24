@@ -1,4 +1,3 @@
-import CopyEmail from "../../components/CopyEmail";
 import React, { lazy, Suspense, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../app/LanguageContext";
@@ -355,13 +354,6 @@ export default function FlagshipMSK() {
       {/* Next case study sits above the closing band, so the band and the footer read as one ending. */}
       <Link className="rp-next" to="/case-study/ux-woman"><div className="rp-next__inner"><div><p className="rp-next__eyebrow">Next case study</p><p className="rp-next__title">UX Woman</p></div><span className="rp-next__arrow" aria-hidden="true">→</span></div></Link>
 
-      <section className="rp-section">
-        <div className="rp-wrap rp-close">
-          <h2>I find the workaround. Then I get it built.</h2>
-          <a className="rp-cta" href="mailto:espositohillary@gmail.com">Email me →</a>
-          <CopyEmail compact />
-        </div>
-      </section>
 
     </main>
   );

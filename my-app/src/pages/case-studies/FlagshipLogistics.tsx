@@ -1,4 +1,3 @@
-import CopyEmail from "../../components/CopyEmail";
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../app/LanguageContext";
@@ -16,7 +15,6 @@ import useFlagshipReveal from "../../hooks/useFlagshipReveal";
 import usePageTitle from "../../hooks/usePageTitle";
 import "../../styles/riso-page.css";
 import "../../styles/flagship-case-study.css";
-import CaseMore from "../../components/CaseMore";
 
 /**
  * Medical logistics, Iraq — the operations case study.
@@ -199,16 +197,6 @@ export default function FlagshipLogistics() {
       {/* Next case study sits above the closing band, so the band and the footer read as one ending. */}
       <Link className="rp-next" to="/case-study/msk"><div className="rp-next__inner"><div><p className="rp-next__eyebrow">Next case study</p><p className="rp-next__title">Memorial Sloan{"\u00a0"}Kettering</p></div><span className="rp-next__arrow" aria-hidden="true">→</span></div></Link>
 
-      <section className="rp-section">
-        <div className="rp-wrap rp-close">
-          <h2>Army supply lines and clinic paperwork break the same way.</h2>
-          <CaseMore label="How this connects to clinic work">
-            <p>In the Army, supply deliveries started too far from the aid stations. At the hospital, patient messages were printed and scanned before they reached the medical chart. In both jobs, I moved the step that was in the wrong place.</p>
-          </CaseMore>
-          <a className="rp-cta" href="mailto:espositohillary@gmail.com">Email me →</a>
-          <CopyEmail compact />
-        </div>
-      </section>
 
     </main>
   );

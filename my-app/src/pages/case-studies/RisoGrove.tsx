@@ -1,4 +1,3 @@
-import CopyEmail from "../../components/CopyEmail";
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../app/LanguageContext";
@@ -293,18 +292,6 @@ export default function RisoGrove() {
         </div>
       </Link>
 
-      <section className="rp-section">
-        <div className="rp-wrap rp-close">
-          <h2>Want to try FloraGrove when it’s ready?</h2>
-          <div className="rp-hero__ctas">
-            <a className="rp-cta" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer">
-              <span className="rp-ext">Join the waitlist</span><span className="sr-only"> (opens in new tab)</span>
-            </a>
-            <a className="rp-cta rp-cta--ghost" href="mailto:espositohillary@gmail.com">Email me →</a>
-            <CopyEmail compact />
-          </div>
-        </div>
-      </section>
 
       {/* NEXT CASE STUDY */}
 

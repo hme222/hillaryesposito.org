@@ -1,6 +1,5 @@
-import CopyEmail from "./CopyEmail";
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { switchLanguageAtCurrentSection, useLanguage } from "../app/LanguageContext";
 import CaseStudyChapters, { CaseStudyChapter } from "./flagship/CaseStudyChapters";
 import CaseStudyCredential, { CaseStudyCredentialData } from "./flagship/CaseStudyCredential";
@@ -70,7 +69,6 @@ const projectArt = (title: string) => {
  * @purpose: Renders a full Spanish-language case-study page (chapters, sections, stats, riso art) from a SpanishCaseStudyData object, used by the Grove/MSK/Mobbin Spanish case-study routes.
  */
 export default function SpanishCaseStudy({ data }: SpanishCaseStudyProps) {
-  const navigate = useNavigate();
   const { setLang } = useLanguage();
   const art = projectArt(data.title);
   const projectKey = data.sections[0]?.anchor.split("-")[0] || "case";
@@ -198,19 +196,6 @@ export default function SpanishCaseStudy({ data }: SpanishCaseStudyProps) {
         </section>
       )}
 
-      <section className="rp-section">
-        <div className="rp-wrap rp-close">
-          {data.close && !data.close.title ? null : <h2>{data.close?.title ?? "¿Quiere hablar sobre este tipo de trabajo?"}</h2>}
-          {data.close ? (data.close.body ? <p>{data.close.body}</p> : null) : <p>Puedo explicar el proceso, las decisiones y lo que aprendí con más detalle.</p>}
-          <div className="rp-hero__ctas">
-            <a href="mailto:espositohillary@gmail.com" className="rp-cta">Escríbame →</a>
-            <CopyEmail compact lang="es" />
-            <button type="button" className="rp-cta rp-cta--ghost" onClick={() => navigate("/?scrollTo=projects")}>
-              ← Volver al trabajo
-            </button>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

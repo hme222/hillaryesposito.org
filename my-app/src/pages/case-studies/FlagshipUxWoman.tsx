@@ -1,4 +1,3 @@
-import CopyEmail from "../../components/CopyEmail";
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../app/LanguageContext";
@@ -266,13 +265,6 @@ export default function FlagshipUxWoman() {
       {/* Next case study sits above the closing band, so the band and the footer read as one ending. */}
       <Link className="rp-next" to="/case-study/knowunity"><div className="rp-next__inner"><div><p className="rp-next__eyebrow">Next case study</p><p className="rp-next__title">Knowunity</p></div><span className="rp-next__arrow" aria-hidden="true">→</span></div></Link>
 
-      <section className="rp-section">
-        <div className="rp-wrap rp-close">
-          <h2>From a letter to a next step.</h2>
-          <a className="rp-cta" href="mailto:espositohillary@gmail.com">Email me →</a>
-          <CopyEmail compact />
-        </div>
-      </section>
 
     </main>
   );
