@@ -71,7 +71,7 @@
 .flagship-page--msk .fp-heroArt::before { content: none; }
 .flagship-page--msk .fp-artifactLabel {
   border: 0;
-  border-left: 4px solid var(--coral);
+  border-left: 4px solid var(--ink);
   border-radius: 0;
   background: var(--paper);
   box-shadow: none;
@@ -95,7 +95,7 @@
 .fp-cinemaCore span { display: block; font: .72rem/1.2 var(--label); letter-spacing: .12em; color: color-mix(in srgb, var(--fp-light) 86%, transparent); }
 .fp-cinemaCore b { display: block; margin-top: .45rem; font-size: clamp(1rem,2vw,1.4rem); line-height: 1.25; }
 .fp-cinemaCore small { display: block; margin-top: .55rem; color: color-mix(in srgb, var(--ink-on-dark) 68%, transparent); }
-.fp-cinemaCore > i { font-style: normal; color: var(--coral-on-dark); font-size: 1.6rem; }
+.fp-cinemaCore > i { font-style: normal; color: color-mix(in srgb, var(--ink-on-dark) 60%, transparent); font-size: 1.6rem; }
 
 /* ---------- MSK: one filing, one receipt ---------- */
 .fp-receipt {
@@ -251,7 +251,7 @@
   transition: opacity 280ms ease, transform 360ms cubic-bezier(.22,1,.36,1);
 }
 .fp-indexLens.is-indexed .fp-indexLens__index { opacity: 1; transform: translateY(0); }
-.fp-indexLens__index > div { min-width: 0; padding-left: .55rem; border-left: 2px solid var(--coral); }
+.fp-indexLens__index > div { min-width: 0; padding-left: .55rem; border-left: 2px solid var(--ink); }
 .fp-indexLens__index span { display: block; font: .68rem/1.2 var(--label); letter-spacing: .06em; color: var(--muted); }
 .fp-indexLens__index b { display: block; margin-top: .25rem; font-size: .78rem; line-height: 1.35; }
 .fp-indexLens__rule {
@@ -314,7 +314,7 @@
 .fp-mapFallback { min-height: 260px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--ink-on-dark) 20%, transparent); }
 .fp-proofLink { display: grid; gap: .2rem; max-width: 620px; min-height: 72px; margin-top: 2rem; padding: 1rem 1.1rem;
   border: 1px solid var(--hair); border-left: 4px solid var(--ink); border-radius: var(--r-plate); color: var(--ink); text-decoration: none; }
-.fp-proofLink span { font: .6rem/1.2 var(--label); letter-spacing: .08em; color: var(--coral-text); text-transform: uppercase; }
+.fp-proofLink span { font: .6rem/1.2 var(--label); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
 
 /* Service design + process improvement — the discipline behind the MSK work,
    named plainly so the vocabulary is findable. Sits inside .rp-override, so the
@@ -459,7 +459,7 @@
 .fp-sequence__controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: .7rem; border-top: 1px solid var(--hair); }
 .fp-sequence__controls button { min-height: 44px; border: 0; background: transparent; color: var(--ink); font: .66rem/1 var(--label); text-transform: uppercase; cursor: pointer; }
 .fp-sequence__controls button:first-child { text-align: left; }.fp-sequence__controls button:last-child { text-align: right; }
-.fp-sequence__controls p { font: .64rem/1 var(--label); color: var(--muted); }.fp-sequence__controls b { color: var(--coral); }
+.fp-sequence__controls p { font: .64rem/1 var(--label); color: var(--muted); }.fp-sequence__controls b { color: var(--ink); }
 .fp-sequence__dots { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .6rem; }
 /* Squared with the rest of the controls. The 2026-07-25 sweep caught the Grove
    system-lab tabs and missed these; a 999px pill is the one shape the editorial
@@ -520,7 +520,7 @@
    reads as marketing. */
 .fp-redesigns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
 .fp-redesigns article { padding: 1.3rem; border: 1px solid var(--hair); background: var(--paper); }
-.fp-redesigns__n { font: .62rem/1.2 var(--label); letter-spacing: .1em; color: var(--coral); }
+.fp-redesigns__n { font: .62rem/1.2 var(--label); letter-spacing: .1em; color: var(--muted); }
 .fp-redesigns h3 { margin: .5rem 0 0; font-size: var(--ts-lead); line-height: 1.25; }
 .fp-redesigns__finding { margin-top: .7rem; font-size: var(--ts-small); line-height: 1.6; color: var(--muted); }
 .fp-redesigns__change { margin-top: .7rem; font-size: var(--ts-small); line-height: 1.6; color: var(--ink); }
@@ -572,7 +572,7 @@
   font: .68rem/1.2 var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
   cursor: pointer; transition: background 160ms ease, color 160ms ease; }
 .fp-blueprint__switch button + button { border-left: 1px solid var(--hair); }
-.fp-blueprint__switch button:hover { background: color-mix(in srgb, var(--coral) 8%, transparent); }
+.fp-blueprint__switch button:hover { background: color-mix(in srgb, var(--green) 8%, transparent); }
 .fp-blueprint__switch button.is-active { background: var(--ink); color: var(--paper); }
 .fp-blueprint__switch button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 .fp-blueprint__status { flex: 1 1 16rem; margin: 0; font-size: var(--ts-small); line-height: 1.5; color: var(--ink-2); }
@@ -602,7 +602,7 @@
 .fp-blueprint__key { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 1.1rem 1.6rem; margin: 1.8rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--hair); }
 .fp-blueprint__key dt { font: .62rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--coral); margin-bottom: .4rem; }
+  color: var(--ink); margin-bottom: .4rem; }
 .fp-blueprint__key dd { margin: 0; font-size: var(--ts-small); line-height: 1.55; color: var(--ink-2); }
 
 @media (max-width: 720px) {
@@ -810,15 +810,15 @@
 .fp-findings { display: grid; gap: 0; max-width: 760px; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: finding; }
 .fp-findings li { position: relative; padding: 1.1rem 0 1.1rem 2.6rem; border-top: 1px solid var(--hair); counter-increment: finding; }
 .fp-findings li::before { content: counter(finding, decimal-leading-zero); position: absolute; left: 0; top: 1.25rem;
-  font: 700 .66rem/1.2 var(--label); letter-spacing: .1em; color: var(--coral-text); }
+  font: 700 .66rem/1.2 var(--label); letter-spacing: .1em; color: var(--ink); }
 .fp-findings h3 { margin: 0; font-size: var(--ts-lead); }
 .fp-findings p { margin: .4rem 0 0; color: var(--muted); font-size: var(--ts-small); line-height: 1.5; }
 .fp-findings .fp-findings__confidence { color: var(--ink-2); }
-.fp-findings__confidence span { font: 700 var(--rp-type-floor)/1.25 var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--coral-text); }
+.fp-findings__confidence span { font: 700 var(--rp-type-floor)/1.25 var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .fp-pretotypes { display: grid; gap: .75rem; max-width: 760px; margin: 2rem 0 0; padding: 0; list-style: none; }
 .fp-pretotypes li { display: grid; grid-template-columns: 2.2rem minmax(0,1fr); gap: .9rem; padding: 1rem 1.1rem;
   border: 1px solid var(--hair); border-radius: var(--r-plate); background: var(--paper); }
-.fp-pretotypes li > span { font: 700 var(--rp-type-floor)/1.6 var(--label); letter-spacing: .08em; color: var(--coral-text); }
+.fp-pretotypes li > span { font: 700 var(--rp-type-floor)/1.6 var(--label); letter-spacing: .08em; color: var(--ink); }
 .fp-pretotypes h3 { margin: 0; font-size: var(--ts-body); }
 .fp-pretotypes p { margin: .35rem 0 0; color: var(--muted); font-size: var(--ts-small); line-height: 1.5; }
 .fp-pretotypeNote { max-width: 62ch; margin: 1rem 0 0; color: var(--muted); font-size: var(--ts-small); line-height: 1.5; }
@@ -932,7 +932,7 @@
 .fp-themes li::before { content: counter(theme); display: block; color: var(--muted); font-weight: 700; font-size: var(--ts-small); }
 .fp-themes h3 { margin: .3rem 0 0; font-size: var(--ts-lead); line-height: 1.25; }
 .fp-themes p { margin: .35rem 0 0; color: var(--ink-2); font-size: var(--ts-body); line-height: 1.45; }
-.fp-themes__tag { display: inline-block; margin-top: .55rem; color: var(--coral-text, var(--coral)); font-size: var(--ts-label); font-weight: 600; }
+.fp-themes__tag { display: inline-block; margin-top: .55rem; color: var(--muted); font-size: var(--ts-label); font-weight: 600; }
 
 .fp-hypotheses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 2rem 0 0; }
 .fp-hypotheses article { padding: 1.25rem 0 0; border-top: 2px solid var(--ink); }
@@ -1020,9 +1020,9 @@
   background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 .flagship-page .fp-blueprint__key > div { padding-top: .75rem; border-top: 2px solid var(--ink); }
-.flagship-page .fp-blueprint__key dt { color: var(--coral-text, var(--coral)); font-weight: 700; margin-bottom: .45rem; }
+.flagship-page .fp-blueprint__key dt { color: var(--ink); font-weight: 700; margin-bottom: .45rem; }
 .flagship-page .fp-blueprint__key dd { color: var(--ink); }
-.dark-mode .flagship-page .fp-blueprint__key dt { color: var(--coral-on-dark); }
+.dark-mode .flagship-page .fp-blueprint__key dt { color: var(--ink); }
 
 /* Four rules: the steps and the visual are two even columns that start on
    the same line, the visual is the same raised plate, and "How I'd check
@@ -1118,7 +1118,7 @@
   max-width: none; min-height: 64px; border: 0; border-top: 1px solid var(--disc-rule); border-radius: 0 0 var(--r-plate) var(--r-plate);
 }
 .flagship-page--msk #msk-sustainment .fp-proofLink span:first-child {
-  font-family: var(--shell-sans); font-size: var(--ts-small); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--coral-text, var(--coral));
+  font-family: var(--shell-sans); font-size: var(--ts-small); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink);
 }
 .flagship-page--msk #msk-sustainment .fp-proofLink b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 @media (hover: hover) {

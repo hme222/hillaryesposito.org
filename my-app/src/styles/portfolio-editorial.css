@@ -484,5 +484,5 @@
 .site-footer__links a:hover,
 .site-footer__links .site-footer__action:hover { text-decoration-thickness: 2px; }
 .site-footer__links a:focus-visible,
-.site-footer__links .site-footer__action:focus-visible { outline: 3px solid var(--coral-on-dark, var(--coral)); outline-offset: 2px; }
+.site-footer__links .site-footer__action:focus-visible { outline: 3px solid var(--mint-on-dark); outline-offset: 2px; }
 @media (max-width: 720px) { .site-footer__baseRow { align-items: flex-start; } }

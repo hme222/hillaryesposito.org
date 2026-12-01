@@ -67,7 +67,7 @@
   background-color: var(--paper);
   background-image:
     radial-gradient(70% 34rem at 8% 4%, color-mix(in srgb, var(--green) 7%, transparent), transparent 72%),
-    radial-gradient(55% 28rem at 94% 32%, color-mix(in srgb, var(--coral) 4%, transparent), transparent 76%),
+    radial-gradient(55% 28rem at 94% 32%, color-mix(in srgb, var(--green) 4%, transparent), transparent 76%),
     linear-gradient(180deg, color-mix(in srgb, var(--paper) 96%, white), var(--paper));
 }
 /* keep riso body copy in the sans even where global `p{}` sets serif */
@@ -89,7 +89,6 @@
 .rp-eyebrow { display: inline-flex; align-items: center; gap: .5rem; background: var(--ink); color: var(--paper);
   font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .14em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 0; }
 .rp-eyebrow { max-width: 100%; }
-.rp-eyebrow::before { content: ""; flex: none; align-self: flex-start; margin-top: .4em; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
 /* Home's eyebrow is long enough to wrap on phones; balance keeps the last
    line from being one stranded word ("training", "MSK"). */
 .rp-eyebrow__text { min-width: 0; flex: 0 1 auto; text-wrap: balance; }
@@ -108,10 +107,10 @@
 }
 .rp-contextLine { display: flex; flex-wrap: wrap; gap: .35rem .7rem; }
 .rp-contextLine .rp-eyebrow__status { color: var(--green); }
-.rp-contextLine .rp-eyebrow__status::before { content: "•"; margin-right: .7rem; color: var(--coral); }
-.rp-cta { display: inline-flex; align-items: center; gap: .5rem; background: var(--coral); color: var(--on-coral);
+.rp-contextLine .rp-eyebrow__status::before { content: "•"; margin-right: .7rem; color: var(--muted); }
+.rp-cta { display: inline-flex; align-items: center; gap: .5rem; background: var(--green); color: var(--on-green);
   font-family: var(--label); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
-  min-height: 44px; padding: .68rem 1.1rem; border-radius: 0; text-decoration: none; box-shadow: 5px 5px 0 color-mix(in srgb, var(--coral) 16%, transparent); }
+  min-height: 44px; padding: .68rem 1.1rem; border-radius: 0; text-decoration: none; box-shadow: 5px 5px 0 color-mix(in srgb, var(--green) 16%, transparent); }
 /* One hover grammar for filled and ghost CTAs: a riso registration shift. The
    plate lifts a pixel up-left and leaves an ink offset behind it. The old
    brightness(1.06) was imperceptible, and the ghost inverted to an ink fill,
@@ -294,7 +293,7 @@
   inset: -12%;
   background:
     radial-gradient(42% 54% at 12% 38%, color-mix(in srgb, var(--green) 22%, transparent), transparent 68%),
-    radial-gradient(44% 48% at 84% 22%, color-mix(in srgb, var(--coral) 13%, transparent), transparent 72%),
+    radial-gradient(44% 48% at 84% 22%, color-mix(in srgb, var(--green) 13%, transparent), transparent 72%),
     radial-gradient(46% 38% at 70% 86%, color-mix(in srgb, #c9c770 24%, transparent), transparent 74%);
   filter: blur(34px);
   mix-blend-mode: multiply;
@@ -945,7 +944,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   letter-spacing: .08em;
   text-transform: uppercase;
   /* Over a translucent clearing the plain coral measured 4.08–4.45:1. */
-  color: var(--coral-text);
+  color: var(--ink);
 }
 .rp-heroEvidence dd {
   margin: .28rem 0 0;
@@ -1082,7 +1081,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   .rp-gallery__controls button:last-child { text-align: right; }
   .rp-gallery__controls button:disabled { color: var(--muted); opacity: .45; cursor: default; }
   .rp-gallery__controls p { font-family: var(--label); font-size: .62rem; color: var(--muted); white-space: nowrap; }
-  .rp-gallery__controls b { color: var(--coral); }
+  .rp-gallery__controls b { color: var(--ink); }
 }
 
 /* ---------- reading time ---------- */
@@ -1153,10 +1152,10 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-pushback { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.3rem; align-items: center; margin-top: var(--sp-sm); }
 @media (max-width: 720px) { .rp-pushback { grid-template-columns: 1fr; } }
 .rp-notif { border-radius: var(--r-plate); padding: 1.1rem; border: 1px solid var(--hair); }
-.rp-notif--ai { background: color-mix(in srgb, var(--coral) 7%, var(--paper)); border-color: color-mix(in srgb, var(--coral) 26%, transparent); }
+.rp-notif--ai { background: color-mix(in srgb, var(--ink) 4%, var(--paper)); border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
 .rp-notif--me { background: color-mix(in srgb, var(--green) 7%, var(--paper)); border-color: color-mix(in srgb, var(--green) 26%, transparent); }
 .rp-notif__tag { font-family: var(--label); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; margin: 0 0 .8rem; }
-.rp-notif--ai .rp-notif__tag { color: var(--coral); }
+.rp-notif--ai .rp-notif__tag { color: var(--ink); }
 .rp-notif--me .rp-notif__tag { color: var(--green); }
 .rp-notif__card { background: var(--paper); border: 1px solid var(--hair); border-radius: var(--r-plate); padding: .7rem .85rem; margin-bottom: .55rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
 .rp-notif__card:last-child { margin-bottom: 0; }
@@ -1206,7 +1205,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-decisionRecord { max-width: 760px; margin: 1.7rem 0 0; border-top: 2px solid var(--ink); }
 .rp-decisionRecord > div { display: grid; grid-template-columns: minmax(8rem, .7fr) minmax(0, 2fr); gap: 1rem;
   padding: .9rem 0; border-bottom: 1px solid var(--hair); }
-.rp-decisionRecord dt { font: 700 .72rem/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; color: var(--coral-text); }
+.rp-decisionRecord dt { font: 700 .72rem/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
 .rp-decisionRecord dd { margin: 0; font-size: var(--ts-small); line-height: 1.45; color: var(--ink); }
 @media (max-width: 560px) { .rp-decisionRecord > div { grid-template-columns: 1fr; gap: .3rem; } }
 @media (min-width: 900px) {
@@ -1259,7 +1258,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-acc__body { padding: 0 0 1.3rem 2.15rem; display: grid; gap: .4rem; }
 .rp-acc__line { font-size: var(--ts-small); }
 .rp-acc__line b { font-family: var(--label); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; margin-right: .55rem; }
-.rp-acc__ai b { color: var(--coral); } .rp-acc__me b { color: var(--green); }
+.rp-acc__ai b { color: var(--ink); } .rp-acc__me b { color: var(--green); }
 
 /* CaseStudyReel: a user-started video in a 16:9 plate. The frame takes the
    wrap's width up to 860px so it never overflows at 320, and the disclosure
@@ -1363,7 +1362,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* Linked "what to review" titles carry a persistent coral underline so it's clear
    which items open a case study and which are plain descriptions. */
 
-.rp-note { background: color-mix(in srgb, var(--coral) 7%, var(--paper)); border: 1px solid color-mix(in srgb, var(--coral) 26%, transparent);
+.rp-note { background: color-mix(in srgb, var(--ink) 4%, var(--paper)); border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   border-radius: var(--r-plate); padding: 1.4rem; align-self: start; }
 /* display:block so the label reads the same whether it is authored as a span or
    a p — it appears as both, and an inline span silently dropped its margin. */
@@ -1446,7 +1445,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-work > div:first-child { transition: transform var(--dur) var(--ease-soft); }
 .rp-work:hover { background: color-mix(in srgb, var(--green) 5%, transparent); }
 .rp-work:hover > div:first-child { transform: translateX(.75rem); }
-.rp-work__n { font-family: var(--label); font-size: var(--rp-type-floor); color: var(--coral); font-weight: 700; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.rp-work__n { font-family: var(--label); font-size: var(--rp-type-floor); color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .rp-work__title { font-size: var(--ts-title); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .3rem 0 .25rem; text-wrap: balance; }
 .rp-work__sub { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
 .rp-work__desc { color: var(--ink-2); margin: .75rem 0 0; max-width: 52ch; font-size: var(--ts-small); }
@@ -1482,7 +1481,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* Same treatment as .rp-work__teaser: the "Supporting practice" kicker
    carries the demotion, not a quieter link style. */
 .rp-supportingLink a { min-height: 44px; display: inline-flex; align-items: center; font: 700 var(--rp-type-floor)/1.3 var(--label);
-  letter-spacing: .04em; color: var(--coral); text-decoration: underline; text-underline-offset: .28em; }
+  letter-spacing: .04em; color: var(--green); text-decoration: underline; text-underline-offset: .28em; }
 .rp-supportingLink a:hover { color: var(--ink); }
 .riso-home .rp-work {
   grid-template-columns: minmax(0, 1fr) minmax(320px, .82fr) auto;
@@ -1684,7 +1683,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   transform: none;
 }
 .rp-work:hover .rp-work__thumb--knowunity__flow img { transform: none; }
-.rp-work__arrow { font-size: 1.9rem; color: var(--coral); transition: transform var(--dur) var(--ease-soft); flex: 0 0 auto; }
+.rp-work__arrow { font-size: 1.9rem; color: var(--green); transition: transform var(--dur) var(--ease-soft); flex: 0 0 auto; }
 .rp-work:hover .rp-work__arrow { transform: translateX(7px); }
 @media (max-width: 760px) {
   .rp-work { grid-template-columns: 1fr auto; }
@@ -1740,7 +1739,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   text-transform: uppercase;
 }
 .rp-dispatch .rp-kicker,
-.rp-dispatch__label { color: color-mix(in srgb, var(--coral) 84%, var(--ink)); }
+.rp-dispatch__label { color: var(--muted); }
 .rp-dispatch__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
@@ -1817,10 +1816,10 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   letter-spacing: .055em;
   text-transform: uppercase;
   text-decoration: underline;
-  text-decoration-color: var(--coral);
+  text-decoration-color: var(--green);
   text-underline-offset: .28em;
 }
-.rp-dispatch__sources a:hover { color: var(--coral); }
+.rp-dispatch__sources a:hover { color: var(--green); }
 .rp-dispatch__sources a:focus-visible,
 .rp-dispatch .rp-cta:focus-visible {
   outline: 3px solid var(--focus-ring);
@@ -2183,7 +2182,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   height: 2rem;
   border: 1px solid var(--ink);
   border-radius: 50%;
-  color: var(--coral);
+  color: var(--green);
   font-size: var(--ts-body);
   font-weight: 500;
   line-height: 1;
@@ -2498,19 +2497,19 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 
 
 /* ---------- next case study teaser ---------- */
-.rp-next { display: block; text-decoration: none; color: var(--on-coral); background: var(--coral); }
+.rp-next { display: block; text-decoration: none; color: var(--on-green); background: var(--green); }
 .rp-next__inner { max-width: 1080px; margin: 0 auto; padding: var(--sp-md) var(--sp-gutter);
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 /* The hover used to widen `gap` as well, which forces layout for a cue the
    arrow was already giving on the compositor. The arrow now carries it alone,
    travelling slightly further to keep the same sense of the row opening up. */
-.rp-next__eyebrow { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .09em; text-transform: uppercase; color: var(--on-coral); }
-.rp-next__title { font-size: var(--ts-title); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .35rem 0 0; color: var(--on-coral); text-wrap: pretty; }
-.rp-next__tag { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .05em; text-transform: uppercase; color: var(--on-coral); }
+.rp-next__eyebrow { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .09em; text-transform: uppercase; color: var(--on-green); }
+.rp-next__title { font-size: var(--ts-title); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .35rem 0 0; color: var(--on-green); text-wrap: pretty; }
+.rp-next__tag { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .05em; text-transform: uppercase; color: var(--on-green); }
 /* The legacy `.dark-mode p` rule in App.css outranks these single-class
    selectors and painted peach text on the coral band (1.54:1). */
-.dark-mode .rp-next p { color: var(--on-coral); }
-.rp-next__arrow { font-size: 1.8rem; color: var(--on-coral); transition: transform var(--dur) var(--ease-soft); flex: 0 0 auto; }
+.dark-mode .rp-next p { color: var(--on-green); }
+.rp-next__arrow { font-size: 1.8rem; color: var(--on-green); transition: transform var(--dur) var(--ease-soft); flex: 0 0 auto; }
 .rp-next:hover .rp-next__arrow { transform: translateX(10px); }
 
 /* ---------- phase eyebrow ---------- */
@@ -2656,7 +2655,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   background: color-mix(in srgb, var(--paper) 94%, transparent);
   background-image: repeating-linear-gradient(to bottom, transparent 0 23px, color-mix(in srgb, var(--hair) 44%, transparent) 23px 24px);
   box-shadow: 0 12px 28px -16px rgba(0,0,0,.38); transform: rotate(var(--note-tilt, -1deg)); }
-.rp-heroNote span { display: block; font-family: var(--label); font-size: .53rem; letter-spacing: .1em; color: var(--coral); }
+.rp-heroNote span { display: block; font-family: var(--label); font-size: .53rem; letter-spacing: .1em; color: var(--muted); }
 .rp-heroNote b { display: block; margin-top: .28rem; font-size: .74rem; line-height: 1.55; color: var(--ink); }
 .rp-heroNote--reminder { left: 2%; bottom: 10%; }
 @media (max-width: 1000px) {
@@ -2758,7 +2757,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-override .rp-title, .rp-override .rp-lede, .rp-override .rp-acc__line { color: var(--ink-on-dark); }
 .rp-override .rp-lede, .rp-override .rp-body, .rp-override .rp-acc__why { color: color-mix(in srgb, var(--ink-on-dark) 76%, transparent); }
 .rp-override .rp-kicker { color: var(--mint-on-dark); }
-.rp-override .rp-notif--ai .rp-notif__tag { color: var(--coral-on-dark); }
+.rp-override .rp-notif--ai .rp-notif__tag { color: var(--ink-on-dark); }
 .rp-override .rp-notif--me .rp-notif__tag, .rp-override .rp-acc__num, .rp-override .rp-acc__me b { color: var(--mint-on-dark); }
 .rp-override .rp-pushback__vs { color: color-mix(in srgb, var(--ink-on-dark) 62%, transparent); }
 .rp-override .rp-notif { border-color: color-mix(in srgb, var(--ink-on-dark) 18%, transparent); }
@@ -2773,7 +2772,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-override .rp-acc summary { color: var(--ink-on-dark); }
 .rp-override .rp-decisionRecord { border-top-color: color-mix(in srgb, var(--ink-on-dark) 58%, transparent); }
 .rp-override .rp-decisionRecord > div { border-bottom-color: color-mix(in srgb, var(--ink-on-dark) 34%, transparent); }
-.rp-override .rp-decisionRecord dt { color: var(--coral-on-dark); }
+.rp-override .rp-decisionRecord dt { color: var(--ink-on-dark); }
 .rp-override .rp-decisionRecord dd { color: var(--ink-on-dark); }
 @media (max-width: 720px) {
   .rp-override .rp-pushback__vs { transform: none; letter-spacing: .08em; }
@@ -2957,7 +2956,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* Phase bar under a dark outcome title (Grove): light rule, light label. */
 .rp-outcomeStage .rp-phase { margin-top: .9rem; }
 .rp-outcomeStage .rp-phase__seg { background: color-mix(in srgb, var(--ink-on-dark) 55%, transparent); }
-.rp-outcomeStage .rp-phase__seg.is-done { background: var(--coral-on-dark); }
+.rp-outcomeStage .rp-phase__seg.is-done { background: var(--mint-on-dark); }
 .rp-outcomeStage .rp-phase__label { color: color-mix(in srgb, var(--ink-on-dark) 78%, transparent); }
 /* Fixed dark stage: kickers take the panel's dark-surface coral, as
    .rp-override does — the page coral measured 1.87–2.35:1 here. */
@@ -2972,14 +2971,14 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   border-color: color-mix(in srgb, var(--ink-on-dark) 22%, transparent); }
 .rp-outcomeStage .rp-credential__caption { color: color-mix(in srgb, var(--ink-on-dark) 78%, transparent); }
 .rp-outcomeStage .rp-credential__link { color: var(--ink-on-dark); }
-.rp-outcomeStage .rp-credential__link:focus-visible { outline-color: var(--coral-on-dark); }
-.rp-outcomeStage .rp-credential__link .rp-ext::after { color: var(--coral-on-dark); }
+.rp-outcomeStage .rp-credential__link:focus-visible { outline-color: var(--mint-on-dark); }
+.rp-outcomeStage .rp-credential__link .rp-ext::after { color: var(--mint-on-dark); }
 .rp-cta:not(.rp-cta--ghost) .rp-ext::after { color: currentColor; }
 .rp-routeRecap { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem .75rem; margin-top: var(--sp-sm);
   padding-top: 1.1rem; border-top: 1px solid color-mix(in srgb, var(--ink-on-dark) 22%, transparent); font-family: var(--label);
   font-size: var(--rp-type-floor); letter-spacing: .025em; color: color-mix(in srgb, var(--ink-on-dark) 76%, transparent); }
 
-.rp-routeRecap i { color: var(--coral-on-dark); font-style: normal; }
+.rp-routeRecap i { color: color-mix(in srgb, var(--ink-on-dark) 60%, transparent); font-style: normal; }
 .rp-routeRecap strong { color: var(--ink-on-dark); }
 .rp-routeVerdict { max-width: 68ch; margin: var(--sp-sm) 0 0; padding: 1.2rem 0 0 1rem;
   border-top: 1px solid color-mix(in srgb, var(--ink-on-dark) 22%, transparent); border-left: 3px solid var(--mint-on-dark);
@@ -3185,7 +3184,7 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
 .rp-chapter__n {
   display: flex; align-items: baseline; gap: .75rem;
   font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .08em;
-  text-transform: uppercase; color: var(--coral-text);
+  text-transform: uppercase; color: var(--ink);
 }
 .rp-chapter__n span { color: var(--muted); }
 .rp-chapter .rp-subhead { margin-top: .7rem; max-width: 26ch; }
@@ -3209,7 +3208,7 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
    a tinted card. */
 .rp-chapter__callout {
   margin-top: 1.2rem; padding-left: 1rem;
-  border-left: 2px solid var(--coral);
+  border-left: 2px solid var(--ink);
   font-size: var(--ts-body); line-height: 1.5; color: var(--ink);
 }
 .rp-chapter__proof {
@@ -3240,7 +3239,7 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
 .rp-patternList li::before {
   content: counter(rp-step, decimal-leading-zero);
   position: absolute; left: 0; top: .15em;
-  font-family: var(--label); font-size: .68rem; color: var(--coral);
+  font-family: var(--label); font-size: .68rem; color: var(--ink);
 }
 /* Each point sits beside the case-study artifact it links to (reused, not
    redrawn). One plate for all four so they read as a set: the components' own
@@ -3270,7 +3269,7 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
   .rp-patternList .fp-blueprint__canvas { display: none; }
   .rp-patternList .fp-blueprint__key { display: grid; }
   /* Coral at label size measured 4.3:1 on this plate; --coral-text is the label-size coral. */
-  .rp-patternList .fp-blueprint__key dt { color: var(--coral-text); }
+  .rp-patternList .fp-blueprint__key dt { color: var(--ink); }
   .rp-patternList .fp-mechanism text { font-size: 11px; }
 }
 @media (min-width: 900px) {
@@ -3327,7 +3326,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
   width: 14px; height: 1px;
   background: color-mix(in srgb, var(--ink) 55%, transparent);
 }
-.rp-phase__seg.is-done { height: 5px; background: var(--coral); }
+.rp-phase__seg.is-done { height: 5px; background: var(--green); }
 .rp-phase__label {
   font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .07em;
   text-transform: uppercase; color: var(--muted);
@@ -3346,7 +3345,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
   margin-left: .3em;
   font-size: .85em;
   line-height: 1;
-  color: var(--coral);
+  color: var(--green);
 }
 
 /* ---------- glossary term (components/Term.tsx) ---------- */
@@ -3361,7 +3360,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
   background: none; color: inherit; font: inherit; letter-spacing: inherit;
   text-transform: inherit; line-height: inherit; cursor: help;
   text-decoration: underline dotted; text-decoration-thickness: 1.5px;
-  text-underline-offset: .22em; text-decoration-color: var(--coral);
+  text-underline-offset: .22em; text-decoration-color: var(--green);
 }
 .term__trigger::after {
   content: ""; position: absolute; left: 50%; top: 50%;
@@ -3390,7 +3389,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
    label in sentence case so it reads as a line, not a banner. */
 .rp-careerNote {
   max-width: 44ch; margin-top: 1.25rem; padding: .85rem 1rem;
-  background: color-mix(in srgb, var(--coral) 4%, var(--paper));
+  background: color-mix(in srgb, var(--ink) 3%, var(--paper));
 }
 .rp-careerNote .rp-note__k {
   margin-bottom: .3rem; font-family: var(--sans); font-size: var(--ts-small); font-weight: 700;
@@ -3816,11 +3815,11 @@ body:has(.riso-home) .riso-home h2.rp-kicker { font-family: var(--sans) !importa
    column stacks, so the pill centers beneath the picture, never beside it. */
 .riso-home .rp-hero__media { flex-direction: column; }
 body .riso-home .rp-hero__media .rp-headshot { width: min(260px, 70%); }
+/* No status dot (2026-12-01): the dot was the generic "Available" tell; the words carry it. */
 .rp-heroStatus {
   display: inline-flex; align-items: center; gap: .55rem; margin: .9rem 0 0; padding: .4rem .8rem;
   background: var(--paper-2); color: var(--ink); border: 1px solid var(--hair); border-radius: 999px;
   font-family: var(--shell-sans); font-size: var(--ts-label); font-weight: 600; line-height: 1.3;}
-.rp-heroStatus::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
 
 /* Email address as selectable text with a Copy button. */
 .rp-copyEmail { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin-top: 1.25rem; }
@@ -3843,9 +3842,9 @@ body .riso-home .rp-hero__media .rp-headshot { width: min(260px, 70%); }
 .riso-home .rp-nameSplash__word { display: block; }
 .riso-home .rp-nameSplash__role {
   display: block; margin-top: 1rem; font-family: var(--shell-display) !important; font-weight: 700;
-  font-size: clamp(1.5rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -.015em; color: var(--coral-text, var(--coral));
+  font-size: clamp(1.5rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -.015em; color: var(--green);
 }
-.dark-mode .riso-home .rp-nameSplash__role { color: var(--coral-on-dark, var(--coral)); }
+.dark-mode .riso-home .rp-nameSplash__role { color: var(--green); }
 /* Home forces the body face onto every descendant with !important, so the
    name and role spans (not heading elements) opt back out the same way. */
 body:has(.riso-home) .riso-home .rp-nameSplash__name,
@@ -4101,7 +4100,6 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
   /* Hero label chip: a block, so a term inside it (Mobbin's "UX") no longer
      becomes its own flex item and breaks words apart. */
   .flagship-page .rp-hero .rp-eyebrow { display: block; }
-  .flagship-page .rp-hero .rp-eyebrow::before { display: inline-block; vertical-align: .1em; margin: 0 .5rem 0 0; }
 
   /* UX Woman confidence table: each finding stacks, with its column names
      shown inline, instead of a table scrolling off the right edge. */
@@ -4198,7 +4196,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 .rp-override .rp-more > summary, .rp-outcomeStage .rp-more > summary, .rp-cinema .rp-more > summary,
 .rp-override .rp-deepDive__state, .rp-outcomeStage .rp-deepDive__state { color: var(--ink-on-dark); }
 /* Grove captions measured 3.84:1 and 4.06:1: darker ink at a readable size. */
-.rp-heroNote span { color: var(--coral-text); font-size: var(--ts-label); letter-spacing: 0; }
+.rp-heroNote span { color: var(--muted); font-size: var(--ts-label); letter-spacing: 0; }
 .rp-decision__tag--new { color: var(--ink); }
 /* MSK hero queue: three columns (Patient, Status, Action) like the later
    copies, and on phones the hero grows to show it whole instead of clipping
@@ -4292,7 +4290,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 .about-stage__rule { width: 1px; height: 22px; margin: 0 .3rem; background: color-mix(in srgb, var(--ink) 20%, transparent); }
 .about-stage__dots { display: inline-flex; align-items: center; gap: 6px; padding: 0 .35rem; }
 .about-stage__dots i { display: block; width: 7px; height: 7px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 28%, transparent); }
-.about-stage__dots i.is-on { width: 20px; background: var(--coral); }
+.about-stage__dots i.is-on { width: 20px; background: var(--green); }
 @media (prefers-reduced-motion: no-preference) { .about-stage__dots i { transition: width .3s cubic-bezier(.3, .9, .3, 1), background-color .3s; } .about-stage__controls button { transition: background-color .2s; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .about-stage__word:hover, .about-stage__cue[data-cue="me"]:hover { font-weight: 500; }
@@ -4301,7 +4299,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
    the way it sounds. Underline is a background (not text-decoration) so it still shows
    under the per-letter spans. */
 .about-stage__cue { display: inline-block; position: relative; padding: 0 0 .08em; margin: 0; border: 0; border-radius: 3px; font: inherit; color: inherit;
-  letter-spacing: inherit; cursor: pointer; background: linear-gradient(var(--coral), var(--coral)) left bottom / 100% 2px no-repeat; }
+  letter-spacing: inherit; cursor: pointer; background: linear-gradient(var(--green), var(--green)) left bottom / 100% 2px no-repeat; }
 .about-stage__cue:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 /* 44px touch target without moving the prose: the cue's hit area reaches
    8px above and below the 28px word (2026-11-22, measured at 390). */
@@ -4931,7 +4929,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
   flex: 0 0 2ch;
   font-family: var(--display, var(--sans));
   font-weight: 700;
-  color: var(--coral-text, var(--coral));
+  color: var(--green);
 }
 .rp-chapters__list a:hover { background: var(--paper-2); }
 /* Weight and fill carry the state, so it survives grayscale and color-vision
@@ -5098,7 +5096,7 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer__baseRow { width: 100%
    copyright below 4.5:1 where a light patch of the painting shows through. */
 body:has(.riso-page .rp-section > .rp-close) .site-footer__base p { opacity: 1; color: var(--ink-on-dark); }
 body:has(.riso-page .rp-section > .rp-close) .site-footer__links a { color: var(--ink-on-dark); }
-body:has(.riso-page .rp-section > .rp-close) .site-footer__links .rp-ext::after { color: var(--coral-on-dark); }
+body:has(.riso-page .rp-section > .rp-close) .site-footer__links .rp-ext::after { color: var(--mint-on-dark); }
 @media (max-width: 700px) {
   body:has(.riso-page .rp-section > .rp-close) .site-footer__baseRow { gap: .5rem; }
 }
@@ -5175,7 +5173,7 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button 
 .rp-ext::after { display: inline-block; transition: transform .18s ease; }
 a:hover > .rp-ext::after, a.rp-ext:hover::after, a:focus-visible > .rp-ext::after, a.rp-ext:focus-visible::after { transform: translate(2px, -3px); }
 @media (prefers-reduced-motion: reduce) { .rp-ext::after { transition: none; } }
-body:has(.riso-page .rp-section > .rp-close) .site-footer :is(.rp-copyEmail__address, .site-footer__links a):hover { color: var(--coral-on-dark); }
+body:has(.riso-page .rp-section > .rp-close) .site-footer :is(.rp-copyEmail__address, .site-footer__links a):hover { color: var(--mint-on-dark); }
 
 /* Underlines, second pass: the editorial sheet's footer rule and the base link
    rule are more specific than the block above, so these repeat the selectors at
@@ -5250,20 +5248,20 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer :is(.rp-copyEmail__add
 :is(.flagship-page, .spanish-riso-case) :is(.fp-roleRail__summaryLabel, .rp-stat__source, .fp-proofLink b, .rp-credential__link):hover { color: var(--green); }
 
 /* Red arrows and copy button again, and a tighter tooltip (2026-11-24). */
-.rp-ext::after { color: var(--coral); }
+.rp-ext::after { color: var(--green); }
 .rp-cta:not(.rp-cta--ghost) .rp-ext::after { color: currentColor; }
-.rp-copyEmail__button { color: var(--coral); border-color: var(--coral); }
-.rp-copyEmail__button:hover { background: color-mix(in srgb, var(--coral) 10%, transparent); }
+.rp-copyEmail__button { color: var(--green); border-color: var(--green); }
+.rp-copyEmail__button:hover { background: color-mix(in srgb, var(--green) 10%, transparent); }
 .rp-copyEmail__button.is-copied { color: var(--green); border-color: var(--green); }
 .rp-copyEmail__button::after { bottom: calc(100% + 2px); }
-body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button { color: var(--coral-on-dark); border-color: color-mix(in srgb, var(--coral-on-dark) 70%, transparent); }
+body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button { color: var(--mint-on-dark); border-color: color-mix(in srgb, var(--mint-on-dark) 70%, transparent); }
 body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button.is-copied { color: var(--ink-on-dark); border-color: var(--ink-on-dark); }
-.dark-mode .rp-copyEmail__button { color: var(--coral-on-dark, var(--coral)); border-color: var(--coral-on-dark, var(--coral)); }
+.dark-mode .rp-copyEmail__button { color: var(--green); border-color: var(--green); }
 /* The footer is always a dark strip and sits outside .riso-page, where --coral is
    not defined, so its arrows and copy button take the on-dark coral directly. */
-.site-footer .rp-ext::after { color: var(--coral-on-dark); }
-.site-footer .rp-copyEmail__button { color: var(--coral-on-dark); border-color: color-mix(in srgb, var(--coral-on-dark) 70%, transparent); }
-.site-footer .rp-copyEmail__button:hover { background: color-mix(in srgb, var(--coral-on-dark) 14%, transparent); }
+.site-footer .rp-ext::after { color: var(--mint-on-dark); }
+.site-footer .rp-copyEmail__button { color: var(--mint-on-dark); border-color: color-mix(in srgb, var(--mint-on-dark) 70%, transparent); }
+.site-footer .rp-copyEmail__button:hover { background: color-mix(in srgb, var(--mint-on-dark) 14%, transparent); }
 .site-footer .rp-copyEmail__button.is-copied { color: var(--ink-on-dark, #f5efe6); border-color: currentColor; }
 
 /* Grove's hero video is a real phone now, not a paper tray inside a bezel. The
