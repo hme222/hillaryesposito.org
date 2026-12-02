@@ -87,7 +87,7 @@
 .dark-mode .rp-grain { mix-blend-mode: screen; opacity: .14; }
 
 .rp-eyebrow { display: inline-flex; align-items: center; gap: .5rem; background: var(--ink); color: var(--paper);
-  font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .14em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 0; }
+  font-family: var(--label); font-size: var(--fs-small); letter-spacing: .14em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 0; }
 .rp-eyebrow { max-width: 100%; }
 /* Home's eyebrow is long enough to wrap on phones; balance keeps the last
    line from being one stranded word ("training", "MSK"). */
@@ -101,7 +101,7 @@
 .fp-contextLine {
   margin: 0;
   color: var(--ink-2);
-  font: 650 .9375rem/1.45 var(--sans);
+  font: 650 var(--fs-small)/1.45 var(--sans);
   letter-spacing: -.005em;
   text-wrap: balance;
 }
@@ -109,7 +109,7 @@
 .rp-contextLine .rp-eyebrow__status { color: var(--green); }
 .rp-contextLine .rp-eyebrow__status::before { content: "•"; margin-right: .7rem; color: var(--muted); }
 .rp-cta { display: inline-flex; align-items: center; gap: .5rem; background: var(--green); color: var(--on-green);
-  font-family: var(--label); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
+  font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
   min-height: 44px; padding: .68rem 1.1rem; border-radius: 0; text-decoration: none; box-shadow: 5px 5px 0 color-mix(in srgb, var(--green) 16%, transparent); }
 /* One hover grammar for filled and ghost CTAs: a riso registration shift. The
    plate lifts a pixel up-left and leaves an ink offset behind it. The old
@@ -165,7 +165,7 @@
 .flagship-page--msk .rp-humanLine { order: 3; }
 .flagship-page--msk .rp-heroEvidence { order: 4; }
 .flagship-page--msk .rp-hero__ctas { order: 5; }
-.rp-h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.0; letter-spacing: -.024em; font-weight: 800; margin: .8rem 0 0; text-wrap: balance; }
+.rp-h1 { font-size: var(--fs-large); line-height: 1.0; letter-spacing: -.024em; font-weight: 800; margin: .8rem 0 0; text-wrap: balance; }
 
 /* Case-study hero headlines stranded their last word on every flagship and on
    Grove. The cause was not wrapping: `.rp-clearing` caps at 40ch and `ch`
@@ -180,8 +180,8 @@
    sets in three lines. Logistics carries the longest title, so it keeps the
    old ceiling and stays at three lines instead of four. */
 .riso-page:not(.riso-home) .rp-hero .rp-clearing { max-width: min(50rem, 100%); }
-.riso-page:not(.riso-home) .rp-hero .rp-h1 { font-size: clamp(2rem, 3.6vw, 3.25rem); max-width: 100%; }
-.riso-page.flagship-page--logistics .rp-hero .rp-h1 { font-size: clamp(1.75rem, 3.1vw, 2.75rem); }
+.riso-page:not(.riso-home) .rp-hero .rp-h1 { font-size: var(--fs-large); max-width: 100%; }
+.riso-page.flagship-page--logistics .rp-hero .rp-h1 { font-size: var(--fs-large); }
 @media (min-width: 761px) {
   .riso-page:not(.riso-home) .rp-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
   .riso-page:not(.riso-home) .rp-hero::after { left: 57.5%; }
@@ -191,13 +191,9 @@
    Source order remains title-first for assistive technology; only the wider
    visual composition changes. Mobile keeps the orientation-first text order. */
 @media (min-width: 761px) {
-  .riso-page.flagship-page--mobbin .rp-hero,
   .riso-page.flagship-page--uxwoman .rp-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
-  .riso-page.flagship-page--mobbin .rp-hero::after,
   .riso-page.flagship-page--uxwoman .rp-hero::after { left: 42.5%; }
-  .flagship-page--mobbin .rp-hero__content,
   .flagship-page--uxwoman .rp-hero__content { grid-column: 2; grid-row: 1; }
-  .flagship-page--mobbin .rp-hero__media,
   .flagship-page--uxwoman .rp-hero__media { grid-column: 1; grid-row: 1; }
 }
 /* Phones: the hero column is ~310px, about 15 characters of a 32px title, so
@@ -208,8 +204,8 @@
    ("Memorial Sloan Kettering", 1100px at a 100px reference) in the plate,
    about 100vw minus 4rem of padding, so a proper name never splits. */
 @media (max-width: 760px) {
-  .riso-page:not(.riso-home) .rp-hero .rp-h1 { font-size: clamp(1.4rem, calc((100vw - 4.5rem) / 11.4), 2rem); }
-  .riso-page.flagship-page--logistics .rp-hero .rp-h1 { font-size: clamp(1.4rem, calc((100vw - 4.5rem) / 12.6), 1.75rem); }
+  .riso-page:not(.riso-home) .rp-hero .rp-h1 { font-size: var(--fs-large); }
+  .riso-page.flagship-page--logistics .rp-hero .rp-h1 { font-size: var(--fs-large); }
   .riso-page:not(.riso-home) .rp-hero__content { padding-inline: 1rem; }
 }
 .rp-keep { white-space: nowrap; }
@@ -229,14 +225,16 @@
    `container-type` on .rp-clearing itself applies inline-size containment to
    the whole plate, which collapses it — the hero loses its width entirely. */
 .rp-h1Fit { container-type: inline-size; display: block; width: 100%; }
-.rp-sub { font-size: clamp(1rem, 1.6vw, 1.18rem); color: var(--ink); margin: 1rem 0 0; max-width: 42ch; }
+.rp-sub { font-size: var(--fs-body); color: var(--ink); margin: 1rem 0 0; max-width: 42ch; }
 /* App.css's `.dark-mode p` (0,1,1) outranked the line above and dimmed the
    lede to --text-3 over translucent clearings — 4.0:1 on the About map. */
 .riso-page .rp-sub { color: var(--ink); }
 /* Pure --green measured 4.54:1 on the translucent hero card, 0.04 over the AA
    floor and moving with the backdrop. Pulled 30% toward --ink (6.0:1 there);
    it still reads green, and flips correctly in dark mode. */
-.rp-sub b { color: color-mix(in srgb, var(--green) 70%, var(--ink)); }
+/* Ink, not green (2026-12-01): green means "you can click this" now, and the
+   bold limit line is not a link. Weight alone carries the emphasis. */
+.rp-sub b { color: var(--ink); }
 /* The human line: one first-person sentence, set large, under a hero's sub-line.
    Typography is the voice here, so it is type and one rule, nothing else. Source:
    design-docs/case-study-stories (Hillary's own interview answers). */
@@ -249,7 +247,7 @@
 .flagship-page--msk .rp-humanLine {
   margin: var(--pull-gap) 0 0; padding-left: var(--pull-indent); border-left: var(--pull-rule) solid var(--ink);
   max-width: var(--pull-measure); color: var(--ink);
-  font-family: var(--display); font-size: var(--ts-pull); font-weight: 700; line-height: var(--pull-leading);
+  font-family: var(--display); font-size: var(--fs-body); font-weight: 700; line-height: var(--pull-leading);
   letter-spacing: var(--pull-tracking); text-wrap: balance;
 }
 .rp-hero__media { position: relative; height: 100%; display: flex; align-items: center; justify-content: center;
@@ -469,8 +467,8 @@
 .rp-section--alt { background: var(--paper-2); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
 /* Eyebrows stay green on the paper-2 bands too (4.8:1), so the role reads
    the same everywhere (2026-11-23, I4-S4); they used to switch to ink here. */
-.rp-kicker { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .12em; text-transform: uppercase; color: var(--green); font-weight: 700; } /* green, not coral: 2026-11-22 coral pass */
-.rp-title { font-size: var(--ts-h2); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .5rem 0 0; text-wrap: balance; }
+.rp-kicker { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .12em; text-transform: uppercase; color: var(--green); font-weight: 700; } /* green, not coral: 2026-11-22 coral pass */
+.rp-title { font-size: var(--fs-large); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .5rem 0 0; text-wrap: balance; }
 
 /* ---------- homepage opening film ---------- */
 .rp-openingFilm {
@@ -549,7 +547,7 @@
   background: rgba(20, 21, 14, .42);
   color: #f7f4e8;
   font-family: var(--label);
-  font-size: .72rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -940,7 +938,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-heroEvidence > div:last-child,
 .rp-heroEvidence > div:nth-child(odd):nth-last-child(2) { border-bottom: 0; }
 .rp-heroEvidence dt {
-  font: 700 var(--rp-type-floor)/1.25 var(--label);
+  font: 700 var(--fs-small)/1.25 var(--label);
   letter-spacing: .08em;
   text-transform: uppercase;
   /* Over a translucent clearing the plain coral measured 4.08–4.45:1. */
@@ -949,7 +947,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-heroEvidence dd {
   margin: .28rem 0 0;
   color: var(--ink);
-  font-size: clamp(var(--rp-type-floor), 1.25vw, .86rem);
+  font-size: var(--fs-small);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -968,12 +966,12 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   border: 0;
 }
 .rp-heroEvidence--workflow dt {
-  font: 800 clamp(.78rem, 1.3vw, .9rem)/1.25 var(--sans);
+  font: 800 var(--fs-small)/1.25 var(--sans);
   letter-spacing: 0;
   text-transform: none;
 }
 .rp-heroEvidence--workflow dt::after { content: " →"; color: var(--green); }
-.rp-heroEvidence--workflow dd { margin: 0; font-size: clamp(var(--rp-type-floor), 1.25vw, .86rem); }
+.rp-heroEvidence--workflow dd { margin: 0; font-size: var(--fs-small); }
 
 @media (max-width: 440px) {
   .rp-heroEvidence { grid-template-columns: 1fr; }
@@ -983,10 +981,10 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   .rp-heroEvidence--workflow > div,
   .rp-heroEvidence--workflow > div:nth-child(odd):nth-last-child(2) { border-bottom: 0; }
 }
-.rp-lede { color: var(--ink-2); max-width: 64ch; margin: var(--sp-sm) 0 0; font-size: var(--ts-body); }
+.rp-lede { color: var(--ink-2); max-width: 64ch; margin: var(--sp-sm) 0 0; font-size: var(--fs-body); }
 .rp-lede b { color: var(--ink); }
 /* Supporting paragraphs under a section lede: one lede per section, the rest read as body. */
-.rp-body { color: var(--ink-2); max-width: 64ch; margin: .8rem 0 0; font-size: var(--ts-small); line-height: 1.65; }
+.rp-body { color: var(--ink-2); max-width: 64ch; margin: .8rem 0 0; font-size: var(--fs-small); line-height: 1.65; }
 
 /* ---------- the rebuild sequence (journal spine, not mapped route) ---------- */
 .rp-leg { display: grid; grid-template-columns: 40px 1fr; gap: 1.2rem; align-items: start; padding: 1rem 0; position: relative; }
@@ -1012,7 +1010,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-outcomes--lead { grid-template-columns: 1.45fr 1fr 1fr; }
 .rp-outcomes--lead.rp-outcomes--two { grid-template-columns: 1.45fr 1fr; }
 .rp-outcomes--lead .rp-stat:first-child { border-width: 2px; }
-.rp-outcomes--lead .rp-stat:first-child .rp-stat__n { font-size: clamp(4.5rem, 10vw, 8rem); }
+.rp-outcomes--lead .rp-stat:first-child .rp-stat__n { font-size: var(--fs-large); }
 @media (max-width: 720px) { .rp-outcomes--lead, .rp-outcomes--lead.rp-outcomes--two { grid-template-columns: 1fr; } }
 .rp-stat {
   background: color-mix(in srgb, var(--paper) 74%, transparent);
@@ -1031,14 +1029,14 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* Hillary's role in the number, above the number. Small and unemphatic on
    purpose — it is a qualifier, not a boast, and it has to be readable before
    the eye moves on rather than competing with the figure. */
-.rp-stat__tag { margin: 0 0 .5rem; font-family: var(--label); font-size: var(--rp-type-floor);
+.rp-stat__tag { margin: 0 0 .5rem; font-family: var(--label); font-size: var(--fs-small);
   letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
-.rp-stat__n { font-size: var(--ts-stat); font-weight: 800; letter-spacing: -.015em; color: var(--green); line-height: 1; }
-.rp-stat__l { color: var(--ink-2); margin-top: .5rem; font-size: var(--ts-small); }
+.rp-stat__n { font-size: var(--fs-large); font-weight: 800; letter-spacing: -.015em; color: var(--green); line-height: 1; }
+.rp-stat__l { color: var(--ink-2); margin-top: .5rem; font-size: var(--fs-small); }
 
 /* ---------- closing CTA ---------- */
 .rp-close { text-align: left; }
-.rp-close h2 { font-size: var(--ts-h2); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.rp-close h2 { font-size: var(--fs-large); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
 .rp-close p { color: var(--ink-2); margin: .8rem 0 1.4rem; max-width: 52ch; }
 
 /* ---------- two-column split: words + relevant screen ---------- */
@@ -1070,23 +1068,23 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-strip__frame { aspect-ratio: 9/17.5; border-radius: var(--r-device); border: 1px solid var(--hair); overflow: hidden;
   background: #f5f0ea; box-shadow: 0 2px 6px rgba(0,0,0,.1), 0 16px 34px -14px rgba(0,0,0,.28); }
 .rp-strip__frame img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
-.rp-strip__cap { margin-top: .55rem; font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.rp-strip__cap { margin-top: .55rem; font-family: var(--label); font-size: var(--fs-small); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .rp-gallery__controls { display: none; }
 @media (max-width: 780px) {
   .rp-gallery__controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .65rem;
     border-top: 1px solid var(--hair); margin-top: .55rem; padding-top: .65rem; }
   .rp-gallery__controls button { min-height: 44px; border: 0; background: transparent; color: var(--ink);
-    font-family: var(--label); font-size: .62rem; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+    font-family: var(--label); font-size: var(--fs-small); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
   .rp-gallery__controls button:first-child { text-align: left; }
   .rp-gallery__controls button:last-child { text-align: right; }
   .rp-gallery__controls button:disabled { color: var(--muted); opacity: .45; cursor: default; }
-  .rp-gallery__controls p { font-family: var(--label); font-size: .62rem; color: var(--muted); white-space: nowrap; }
+  .rp-gallery__controls p { font-family: var(--label); font-size: var(--fs-small); color: var(--muted); white-space: nowrap; }
   .rp-gallery__controls b { color: var(--ink); }
 }
 
 /* ---------- reading time ---------- */
 .rp-readtime { display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem;
-  font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  font-family: var(--label); font-size: var(--fs-small); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .rp-readtime b { color: var(--ink); white-space: nowrap; flex: 0 0 auto; }
 .rp-readtime::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 @media (max-width: 360px) {
@@ -1154,14 +1152,14 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-notif { border-radius: var(--r-plate); padding: 1.1rem; border: 1px solid var(--hair); }
 .rp-notif--ai { background: color-mix(in srgb, var(--ink) 4%, var(--paper)); border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
 .rp-notif--me { background: color-mix(in srgb, var(--green) 7%, var(--paper)); border-color: color-mix(in srgb, var(--green) 26%, transparent); }
-.rp-notif__tag { font-family: var(--label); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; margin: 0 0 .8rem; }
+.rp-notif__tag { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; margin: 0 0 .8rem; }
 .rp-notif--ai .rp-notif__tag { color: var(--ink); }
 .rp-notif--me .rp-notif__tag { color: var(--green); }
 .rp-notif__card { background: var(--paper); border: 1px solid var(--hair); border-radius: var(--r-plate); padding: .7rem .85rem; margin-bottom: .55rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
 .rp-notif__card:last-child { margin-bottom: 0; }
-.rp-notif__app { font-family: var(--label); font-size: .56rem; letter-spacing: .06em; color: var(--muted); }
-.rp-notif__msg { font-size: var(--ts-small); margin: .2rem 0 0; color: var(--ink); }
-.rp-pushback__vs { font-family: var(--label); font-size: .72rem; letter-spacing: .12em; color: var(--muted); text-align: center; }
+.rp-notif__app { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .06em; color: var(--muted); }
+.rp-notif__msg { font-size: var(--fs-small); margin: .2rem 0 0; color: var(--ink); }
+.rp-pushback__vs { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .12em; color: var(--muted); text-align: center; }
 @media (max-width: 720px) { .rp-pushback__vs { transform: rotate(90deg); } }
 
 /* ---------- in-progress banner ---------- */
@@ -1170,7 +1168,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* ---------- decision block: Emergent -> redesign ---------- */
 .rp-decision { padding: var(--sp-xl) 0; border-top: 1px solid var(--hair); }
 .rp-decision:first-of-type { border-top: 0; padding-top: clamp(1.5rem, 3vw, 2.5rem); }
-.rp-decision__feature { font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 800; letter-spacing: -.015em; }
+.rp-decision__feature { font-size: var(--fs-body); font-weight: 800; letter-spacing: -.015em; }
 /* Asymmetric on purpose. The old 1fr-arrow-1fr grid read as a before/after pair
    whose second image was missing — three times over — because the redesign
    screens do not exist yet (Phase 2). The screen is evidence; the decision is an
@@ -1179,11 +1177,11 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   align-items: center; max-width: 760px; margin: 0 auto; }
 @media (max-width: 760px) { .rp-decision__pair { grid-template-columns: 1fr; gap: 1.5rem; } }
 .rp-decision__col { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-.rp-decision__tag { font-family: var(--label); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.rp-decision__tag { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
 .rp-decision__tag--old { color: var(--muted); }
 .rp-decision__tag--new { color: var(--green); }
 .rp-decision__col--dir { align-items: flex-start; justify-content: center; text-align: left; }
-.rp-decision__dirText { max-width: 42ch; margin: 0; color: var(--ink-2); font-size: var(--ts-body); line-height: 1.55; }
+.rp-decision__dirText { max-width: 42ch; margin: 0; color: var(--ink-2); font-size: var(--fs-body); line-height: 1.55; }
 .rp-decision__dirText b { color: var(--ink); }
 @media (max-width: 760px) { .rp-decision__col--dir { align-items: center; text-align: center; } }
 
@@ -1192,9 +1190,9 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 @media (max-width: 760px) { .rp-foundation { grid-template-columns: 1fr; } }
 .rp-fcard { border: 1px solid var(--hair); border-radius: var(--r-plate); padding: 1.3rem; background: var(--paper);
   border-left: 3px solid var(--green); }
-.rp-fcard__k { font-family: var(--label); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
-.rp-fcard__t { font-size: var(--ts-body); font-weight: 700; margin: .4rem 0 .3rem; }
-.rp-fcard__d { font-size: var(--ts-small); color: var(--muted); }
+.rp-fcard__k { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.rp-fcard__t { font-size: var(--fs-body); font-weight: 700; margin: .4rem 0 .3rem; }
+.rp-fcard__d { font-size: var(--fs-small); color: var(--muted); }
 /* principle cards reflect Grove's palette */
 .rp-foundation .rp-fcard:nth-child(2) { border-left-color: var(--grove-amber); }
 .rp-foundation .rp-fcard:nth-child(2) .rp-fcard__k { color: var(--ink); }
@@ -1205,8 +1203,8 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-decisionRecord { max-width: 760px; margin: 1.7rem 0 0; border-top: 2px solid var(--ink); }
 .rp-decisionRecord > div { display: grid; grid-template-columns: minmax(8rem, .7fr) minmax(0, 2fr); gap: 1rem;
   padding: .9rem 0; border-bottom: 1px solid var(--hair); }
-.rp-decisionRecord dt { font: 700 .72rem/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
-.rp-decisionRecord dd { margin: 0; font-size: var(--ts-small); line-height: 1.45; color: var(--ink); }
+.rp-decisionRecord dt { font: 700 var(--fs-small)/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
+.rp-decisionRecord dd { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink); }
 @media (max-width: 560px) { .rp-decisionRecord > div { grid-template-columns: 1fr; gap: .3rem; } }
 @media (min-width: 900px) {
   .rp-decisionRecord--grove {
@@ -1227,8 +1225,8 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 
 /* ---------- full-bleed pull quote ---------- */
 .rp-quote { background: var(--green); color: var(--ink-on-dark); padding: var(--sp-xl) var(--sp-gutter); text-align: center; }
-.rp-quote blockquote { max-width: 18ch; margin: 0 auto; font-size: clamp(1.9rem,5.4vw,3.6rem); font-weight: 800; letter-spacing: -.018em; line-height: 1.14; text-wrap: balance; }
-.rp-quote cite { display: block; margin-top: 1.5rem; font-family: var(--label); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: #fff; }
+.rp-quote blockquote { max-width: 18ch; margin: 0 auto; font-size: var(--fs-large); font-weight: 800; letter-spacing: -.018em; line-height: 1.14; text-wrap: balance; }
+.rp-quote cite { display: block; margin-top: 1.5rem; font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: #fff; }
 /* hand-drawn underline that draws in on scroll */
 .rp-underline { position: relative; white-space: nowrap; }
 .rp-underline svg { position: absolute; left: -3%; bottom: -.4em; width: 106%; height: .38em; overflow: visible; }
@@ -1238,15 +1236,15 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* ---------- accordion (progressive disclosure) ---------- */
 .rp-accordion { margin-top: 1.7rem; border-top: 1px solid var(--hair); max-width: 720px; }
 .rp-acc { border-bottom: 1px solid var(--hair); }
-.rp-acc summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; font-weight: 700; font-size: var(--ts-body); }
+.rp-acc summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; font-weight: 700; font-size: var(--fs-body); }
 .rp-acc summary::-webkit-details-marker { display: none; }
-.rp-acc summary::before { content: "+"; font-family: var(--label); color: var(--ink); font-size: var(--ts-lead); width: 1ch; }
+.rp-acc summary::before { content: "+"; font-family: var(--label); color: var(--ink); font-size: var(--fs-body); width: 1ch; }
 .rp-acc[open] summary::before { content: "\2013"; }
 .rp-acc summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
-.rp-acc__num { font-family: var(--label); font-size: .72rem; color: var(--green); }
+.rp-acc__num { font-family: var(--label); font-size: var(--fs-small); color: var(--green); }
 /* Marks a call being made now rather than one already in the build — the same
    labeling discipline as the recreated-artifact and AI-built tags. */
-.rp-acc__next { margin-left: auto; font-family: var(--label); font-size: .56rem; letter-spacing: .09em;
+.rp-acc__next { margin-left: auto; font-family: var(--label); font-size: var(--fs-small); letter-spacing: .09em;
   text-transform: uppercase; font-weight: 700; color: var(--ink); white-space: nowrap;
   border: 1px solid var(--ink); border-radius: 999px; padding: .16rem .5rem; }
 .rp-override .rp-acc__next { color: #fff; border-color: #fff; }
@@ -1256,23 +1254,23 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
    explicitly; the same fix applies to .fp-roleRail__method on MSK. */
 .rp-acc:not([open]) > .rp-acc__body { display: none; }
 .rp-acc__body { padding: 0 0 1.3rem 2.15rem; display: grid; gap: .4rem; }
-.rp-acc__line { font-size: var(--ts-small); }
-.rp-acc__line b { font-family: var(--label); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; margin-right: .55rem; }
+.rp-acc__line { font-size: var(--fs-small); }
+.rp-acc__line b { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .06em; text-transform: uppercase; margin-right: .55rem; }
 .rp-acc__ai b { color: var(--ink); } .rp-acc__me b { color: var(--green); }
 
 /* CaseStudyReel: a user-started video in a 16:9 plate. The frame takes the
    wrap's width up to 860px so it never overflows at 320, and the disclosure
    below reuses the .rp-acc summary styling. */
 .rp-reel { max-width: 860px; margin: var(--sp-sm) 0 0; }
-.rp-reel__kicker { margin: 0 0 .6rem; font-family: var(--label); font-size: var(--rp-type-floor); font-weight: 700;
+.rp-reel__kicker { margin: 0 0 .6rem; font-family: var(--label); font-size: var(--fs-small); font-weight: 700;
   letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .rp-reel__plate { border: 1px solid var(--hair); border-radius: var(--r-plate); overflow: hidden; background: var(--ink); }
 .rp-reel__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.rp-reel__caption { margin: .7rem 0 0; max-width: 62ch; color: var(--muted); font-size: var(--ts-small); line-height: 1.5; }
+.rp-reel__caption { margin: .7rem 0 0; max-width: 62ch; color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
 .rp-reel__transcript { margin-top: .4rem; }
-.rp-reel__transcript summary { font-size: var(--ts-small); min-height: 44px; }
-.rp-reel__lines { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; font-size: var(--ts-small); line-height: 1.45; }
-.rp-reel__note { margin: .4rem 0 0; color: var(--muted); font-size: var(--ts-label); }
+.rp-reel__transcript summary { font-size: var(--fs-small); min-height: 44px; }
+.rp-reel__lines { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; font-size: var(--fs-small); line-height: 1.45; }
+.rp-reel__note { margin: .4rem 0 0; color: var(--muted); font-size: var(--fs-small); }
 
 /* Credential thumbnail (CaseStudyCredential). Backs an outcome claim, so it
    stays thumbnail-sized beside the tiles and never out-weighs the numbers. */
@@ -1280,8 +1278,8 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-credential__plate { padding: .45rem; border: 1px solid var(--hair); border-radius: var(--r-plate);
   background: color-mix(in srgb, var(--paper) 74%, transparent); }
 .rp-credential__img { display: block; width: 100%; height: auto; }
-.rp-credential__caption { margin: .6rem 0 0; color: var(--muted); font-size: var(--rp-type-floor); line-height: 1.45; text-wrap: pretty; }
-.rp-credential__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: var(--ts-label);
+.rp-credential__caption { margin: .6rem 0 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.45; text-wrap: pretty; }
+.rp-credential__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: var(--fs-small);
   font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .rp-credential__link:hover { text-decoration-thickness: 2px; }
 .rp-credential__link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
@@ -1296,7 +1294,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   .rp-outcomesRow { grid-template-columns: minmax(0, 1fr); }
   .rp-outcomesRow .rp-credential { max-width: 180px; }
 }
-.rp-acc__why { color: var(--muted); font-size: var(--ts-small); margin-top: .25rem; }
+.rp-acc__why { color: var(--muted); font-size: var(--fs-small); margin-top: .25rem; }
 
 /* Optional evidence is a deliberate second reading path. The closed state is
    one ruled row; opening it reveals the full artifact at its natural size. */
@@ -1311,13 +1309,13 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   display: block;
   min-width: 0;
 }
-.rp-deepDive__title { min-width: 0; font-size: var(--ts-body); line-height: 1.35; overflow-wrap: anywhere; }
+.rp-deepDive__title { min-width: 0; font-size: var(--fs-body); line-height: 1.35; overflow-wrap: anywhere; }
 .rp-deepDive__state {
   display: inline-grid;
   place-items: center;
   min-width: 44px;
   min-height: 44px;
-  font: 600 .8125rem/1 var(--shell-sans);
+  font: 600 var(--fs-small)/1 var(--shell-sans);
   color: var(--ink);
 }
 .rp-deepDive__stateClosed::after { content: " +"; }
@@ -1357,8 +1355,8 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   background: var(--paper); border: 1px solid var(--hair); border-radius: var(--r-plate); padding: 1.3rem 1.5rem; }
 @media (max-width: 760px) { .rp-metagrid { grid-template-columns: repeat(2,1fr); } }
 @media (max-width: 460px) { .rp-metagrid { grid-template-columns: 1fr; } }
-.rp-metagrid__k { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.rp-metagrid__v { font-weight: 650; font-size: var(--ts-small); margin-top: .3rem; line-height: 1.4; }
+.rp-metagrid__k { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rp-metagrid__v { font-weight: 650; font-size: var(--fs-small); margin-top: .3rem; line-height: 1.4; }
 /* Linked "what to review" titles carry a persistent coral underline so it's clear
    which items open a case study and which are plain descriptions. */
 
@@ -1366,11 +1364,11 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   border-radius: var(--r-plate); padding: 1.4rem; align-self: start; }
 /* display:block so the label reads the same whether it is authored as a span or
    a p — it appears as both, and an inline span silently dropped its margin. */
-.rp-note__k { display: block; font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0 0 .5rem; }
+.rp-note__k { display: block; font-family: var(--label); font-size: var(--fs-small); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0 0 .5rem; }
 .rp-note p { margin: 0; color: var(--ink-2); }
 /* Sub-heading inside a long section, so dense stretches read as bounded stops
    rather than one undifferentiated scroll. */
-.rp-subhead { font-size: var(--ts-lead); font-weight: 800; margin: clamp(1.75rem, 4.25vw, 3.25rem) 0 0; letter-spacing: -.01em; }
+.rp-subhead { font-size: var(--fs-body); font-weight: 800; margin: clamp(1.75rem, 4.25vw, 3.25rem) 0 0; letter-spacing: -.01em; }
 /* A lede under a subhead belongs to it: keep the pair close (the section-level
    --sp-sm lede gap is for title → lede). */
 .rp-subhead + .rp-lede { margin-top: .6rem; }
@@ -1385,7 +1383,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-cta--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none; }
 .rp-cta--ghost:hover { background: transparent; color: var(--ink); }
 .rp-heroUtility { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .2rem;
-  border: 0; background: transparent; color: var(--muted); font: 700 .75rem/1.3 var(--label);
+  border: 0; background: transparent; color: var(--muted); font: 700 var(--fs-small)/1.3 var(--label);
   letter-spacing: .07em; text-transform: uppercase; text-decoration: underline;
   text-decoration-thickness: 1px; text-underline-offset: .32em; cursor: pointer; }
 .rp-heroUtility:hover { color: var(--ink); text-underline-offset: .48em; }
@@ -1445,10 +1443,10 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-work > div:first-child { transition: transform var(--dur) var(--ease-soft); }
 .rp-work:hover { background: color-mix(in srgb, var(--green) 5%, transparent); }
 .rp-work:hover > div:first-child { transform: translateX(.75rem); }
-.rp-work__n { font-family: var(--label); font-size: var(--rp-type-floor); color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-.rp-work__title { font-size: var(--ts-title); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .3rem 0 .25rem; text-wrap: balance; }
-.rp-work__sub { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
-.rp-work__desc { color: var(--ink-2); margin: .75rem 0 0; max-width: 52ch; font-size: var(--ts-small); }
+.rp-work__n { font-family: var(--label); font-size: var(--fs-small); color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.rp-work__title { font-size: var(--fs-large); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .3rem 0 .25rem; text-wrap: balance; }
+.rp-work__sub { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
+.rp-work__desc { color: var(--ink-2); margin: .75rem 0 0; max-width: 52ch; font-size: var(--fs-small); }
 /* Surfaces the MSK "simple button" decision story as its own hook — a small
    annotation riding the bottom edge of the row it belongs to, not a full
    peer row of its own. */
@@ -1459,7 +1457,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   margin: 0;
   padding: 0 .25rem clamp(1rem, 2vw, 1.4rem);
   border-bottom: 1px solid var(--hair);
-  font: 700 var(--rp-type-floor)/1.3 var(--label);
+  font: 700 var(--fs-small)/1.3 var(--label);
   letter-spacing: .04em;
   color: var(--coral);
   text-decoration: underline;
@@ -1477,10 +1475,10 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   filter: saturate(.96); transition: transform var(--dur) var(--ease-soft); }
 .rp-work:hover .rp-work__thumb img { transform: scale(1.03); }
 .rp-supportingLink { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
-.rp-supportingLink > span { font: 700 var(--rp-type-floor)/1.3 var(--label); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.rp-supportingLink > span { font: 700 var(--fs-small)/1.3 var(--label); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 /* Same treatment as .rp-work__teaser: the "Supporting practice" kicker
    carries the demotion, not a quieter link style. */
-.rp-supportingLink a { min-height: 44px; display: inline-flex; align-items: center; font: 700 var(--rp-type-floor)/1.3 var(--label);
+.rp-supportingLink a { min-height: 44px; display: inline-flex; align-items: center; font: 700 var(--fs-small)/1.3 var(--label);
   letter-spacing: .04em; color: var(--green); text-decoration: underline; text-underline-offset: .28em; }
 .rp-supportingLink a:hover { color: var(--ink); }
 .riso-home .rp-work {
@@ -1498,14 +1496,14 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 }
 /* The three primary rows carry the hire, so they set the scale; supporting work is quieter. */
 .riso-home .rp-work--primary .rp-work__title {
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: var(--fs-large);
 }
 .riso-home .rp-work--supporting .rp-work__title {
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-size: var(--fs-body);
 }
 .riso-home .rp-work--supporting .rp-work__desc {
   max-width: 58ch;
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
 }
 .riso-home .rp-work--supporting .rp-work__thumb {
   width: min(28vw, 300px);
@@ -1554,7 +1552,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   box-shadow: none;
 }
 .riso-home .rp-work__teaser { color: var(--coral-text); }
-.riso-home .rp-work__desc { font-size: var(--ts-body); }
+.riso-home .rp-work__desc { font-size: var(--fs-body); }
 .riso-home .rp-workGroup--supporting .rp-workGroup__title,
 .riso-home .rp-trustStrip,
 .riso-home .rp-stat__tag,
@@ -1683,7 +1681,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   transform: none;
 }
 .rp-work:hover .rp-work__thumb--knowunity__flow img { transform: none; }
-.rp-work__arrow { font-size: 1.9rem; color: var(--green); transition: transform var(--dur) var(--ease-soft); flex: 0 0 auto; }
+.rp-work__arrow { font-size: var(--fs-large); color: var(--green); transition: transform var(--dur) var(--ease-soft); flex: 0 0 auto; }
 .rp-work:hover .rp-work__arrow { transform: translateX(7px); }
 @media (max-width: 760px) {
   .rp-work { grid-template-columns: 1fr auto; }
@@ -1709,7 +1707,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   .rp-work__arrow {
     display: inline-flex;
     align-self: start;
-    font-size: 1.35rem;
+    font-size: var(--fs-body);
   }
 }
 
@@ -1733,7 +1731,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 }
 .rp-dispatch__label {
   font-family: var(--label);
-  font-size: .62rem;
+  font-size: var(--fs-small);
   line-height: 1.45;
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -1750,7 +1748,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-dispatch__story { min-width: 0; }
 .rp-dispatch__title {
   margin: 0;
-  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-size: var(--fs-large);
   line-height: .94;
   letter-spacing: -.04em;
   text-wrap: balance;
@@ -1758,7 +1756,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-dispatch__question {
   max-width: 25ch;
   margin: 1.25rem 0 0;
-  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-size: var(--fs-body);
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -.018em;
@@ -1771,7 +1769,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   line-height: 1.65;
 }
 .rp-dispatch__body { margin: 1.25rem 0 0; }
-.rp-dispatch__role { margin: 1.1rem 0 0; font-size: var(--ts-small); }
+.rp-dispatch__role { margin: 1.1rem 0 0; font-size: var(--fs-small); }
 .rp-dispatch__finding {
   display: grid;
   grid-template-columns: minmax(120px, .34fr) minmax(0, 1fr);
@@ -1792,12 +1790,12 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-dispatch__ruleText {
   margin-block: .4rem .35rem !important;
   color: var(--ink);
-  font-size: var(--ts-heading);
+  font-size: var(--fs-large);
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -.02em;
 }
-.rp-dispatch__rule > p:last-child { color: var(--ink-2); font-size: var(--ts-small); line-height: 1.55; }
+.rp-dispatch__rule > p:last-child { color: var(--ink-2); font-size: var(--fs-small); line-height: 1.55; }
 .rp-dispatch__actions { margin-top: 1.5rem; }
 .rp-dispatch__sources {
   display: flex;
@@ -1811,7 +1809,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   min-height: 44px;
   color: var(--ink-2);
   font-family: var(--label);
-  font-size: .62rem;
+  font-size: var(--fs-small);
   line-height: 1.45;
   letter-spacing: .055em;
   text-transform: uppercase;
@@ -1884,7 +1882,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 }
 .rp-dispatch__findingStat strong {
   color: var(--ink);
-  font-size: var(--ts-stat);
+  font-size: var(--fs-large);
   line-height: .9;
   letter-spacing: -.035em;
 }
@@ -1892,7 +1890,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   max-width: 18ch;
   color: var(--muted);
   font-family: var(--label);
-  font-size: .58rem;
+  font-size: var(--fs-small);
   line-height: 1.35;
   letter-spacing: .065em;
   text-transform: uppercase;
@@ -2105,7 +2103,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   color: var(--paper);
   background: var(--ink);
   font-family: var(--label);
-  font-size: .48rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: .04em;
@@ -2120,7 +2118,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   text-align: right;
   color: var(--muted);
   font-family: var(--label);
-  font-size: var(--rp-type-floor);
+  font-size: var(--fs-small);
   line-height: 1.3;
   letter-spacing: .04em;
 }
@@ -2146,13 +2144,13 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
      box stranded "Home" at every width. */
   max-width: 14ch;
   margin-top: .45rem;
-  font-size: var(--ts-title);
+  font-size: var(--fs-large);
   line-height: .96;
 }
 .rp-dispatch__cover .rp-dispatch__question {
   max-width: 36ch;
   margin-top: .8rem;
-  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-size: var(--fs-body);
 }
 .rp-dispatch__toggle {
   display: inline-flex;
@@ -2166,7 +2164,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   border-bottom: 1px solid var(--ink);
   border-radius: 0;
   font-family: var(--label);
-  font-size: .62rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: .06em;
@@ -2183,7 +2181,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   border: 1px solid var(--ink);
   border-radius: 50%;
   color: var(--green);
-  font-size: var(--ts-body);
+  font-size: var(--fs-body);
   font-weight: 500;
   line-height: 1;
   transition: transform 220ms var(--ease-soft), background-color 220ms var(--ease-soft);
@@ -2285,7 +2283,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   left: 2%;
   color: var(--ink);
   font-family: var(--label);
-  font-size: .58rem;
+  font-size: var(--fs-small);
   letter-spacing: .08em;
   writing-mode: vertical-rl;
 }
@@ -2296,7 +2294,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   margin-top: .7rem;
   color: var(--muted);
   font-family: var(--label);
-  font-size: .58rem;
+  font-size: var(--fs-small);
   line-height: 1.45;
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -2350,11 +2348,11 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
     /* 9ch stranded "Home" on its own line; the title is 13 characters. */
     max-width: 14ch;
     /* 12vw set it larger on a phone than the desktop title. */
-    font-size: clamp(2rem, 8vw, 2.5rem);
+    font-size: var(--fs-large);
   }
   .rp-dispatch__cover .rp-dispatch__question {
     max-width: 31ch;
-    font-size: var(--ts-body);
+    font-size: var(--fs-body);
   }
   .rp-dispatch__toggle { justify-self: start; }
   .rp-dispatch__collageField { aspect-ratio: .9 / 1; }
@@ -2408,7 +2406,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   text-decoration-color: var(--hair);
   text-underline-offset: .25em;
   font-family: var(--label);
-  font-size: var(--rp-type-floor);
+  font-size: var(--fs-small);
   line-height: 1.4;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -2422,7 +2420,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   margin: .55rem auto 0;
   padding: .7rem var(--sp-gutter);
   font-family: var(--label);
-  font-size: var(--rp-type-floor);
+  font-size: var(--fs-small);
   line-height: 1.55;
   color: var(--ink-2);
   border-block: 1px solid var(--hair);
@@ -2454,7 +2452,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   gap: .5rem;
 }
 .rp-breadcrumb { max-width: none; margin: 0; padding: 0;
-  font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  font-family: var(--label); font-size: var(--fs-small); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
   display: flex; align-items: center; flex-wrap: nowrap; gap: .5rem;
   flex: 1 1 auto; min-width: 0;
   overflow-x: auto; scrollbar-width: none; }
@@ -2469,7 +2467,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-breadcrumb__name { font-weight: 700; }
 .rp-breadcrumb span { color: var(--ink); }
 @media (max-width: 400px) {
-  .rp-breadcrumb { font-size: var(--rp-type-floor); letter-spacing: .04em; }
+  .rp-breadcrumb { font-size: var(--fs-small); letter-spacing: .04em; }
 }
 /* Long final crumbs ("Memorial Sloan Kettering", "Logística médica del
    Ejército") were cut off inside a scroller with a hidden scrollbar and no
@@ -2486,13 +2484,13 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-type { display: grid; grid-template-columns: 130px 1fr; gap: 1rem; align-items: baseline;
   border-top: 1px solid var(--hair); padding-top: 1rem; }
 .rp-type:first-child { border-top: 0; padding-top: 0; }
-.rp-type__label { font-family: var(--label); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.rp-type__sampleLabel { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .14em; text-transform: uppercase; }
+.rp-type__label { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rp-type__sampleLabel { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .14em; text-transform: uppercase; }
 @media (max-width: 520px) { .rp-type { grid-template-columns: 1fr; gap: .3rem; } }
 
 /* ---------- "no invented numbers" disclaimer ---------- */
 .rp-disclaimer { display: inline-flex; align-items: center; gap: .5rem; margin: 1rem 0 0; font-family: var(--label);
-  font-size: var(--rp-type-floor); letter-spacing: 0; text-transform: none; color: var(--muted); }
+  font-size: var(--fs-small); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .rp-disclaimer::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 
 
@@ -2503,17 +2501,17 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* The hover used to widen `gap` as well, which forces layout for a cue the
    arrow was already giving on the compositor. The arrow now carries it alone,
    travelling slightly further to keep the same sense of the row opening up. */
-.rp-next__eyebrow { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .09em; text-transform: uppercase; color: var(--on-green); }
-.rp-next__title { font-size: var(--ts-title); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .35rem 0 0; color: var(--on-green); text-wrap: pretty; }
-.rp-next__tag { font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .05em; text-transform: uppercase; color: var(--on-green); }
+.rp-next__eyebrow { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .09em; text-transform: uppercase; color: var(--on-green); }
+.rp-next__title { font-size: var(--fs-large); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .35rem 0 0; color: var(--on-green); text-wrap: pretty; }
+.rp-next__tag { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .05em; text-transform: uppercase; color: var(--on-green); }
 /* The legacy `.dark-mode p` rule in App.css outranks these single-class
    selectors and painted peach text on the coral band (1.54:1). */
 .dark-mode .rp-next p { color: var(--on-green); }
-.rp-next__arrow { font-size: 1.8rem; color: var(--on-green); transition: transform var(--dur) var(--ease-soft); flex: 0 0 auto; }
+.rp-next__arrow { font-size: var(--fs-large); color: var(--on-green); transition: transform var(--dur) var(--ease-soft); flex: 0 0 auto; }
 .rp-next:hover .rp-next__arrow { transform: translateX(10px); }
 
 /* ---------- phase eyebrow ---------- */
-.rp-phase { font-family: var(--label); font-size: var(--ts-label); letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
+.rp-phase { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
   color: var(--green); display: inline-flex; align-items: center; gap: .5rem; }
 .rp-phase span { color: var(--muted); font-weight: 400; }
 
@@ -2527,10 +2525,10 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-swatch:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .rp-swatch__chip { display: block; height: 58px; }
 .rp-swatch__meta { display: block; padding: .55rem .65rem .65rem; }
-.rp-swatch__name { display: block; font-size: var(--ts-label); font-weight: 700; margin-bottom: .12rem; }
-.rp-swatch__hex { font-family: var(--label); font-size: .66rem; color: var(--muted); letter-spacing: .02em; }
+.rp-swatch__name { display: block; font-size: var(--fs-small); font-weight: 700; margin-bottom: .12rem; }
+.rp-swatch__hex { font-family: var(--label); font-size: var(--fs-small); color: var(--muted); letter-spacing: .02em; }
 .rp-swatch.is-copied .rp-swatch__hex { color: var(--green); }
-.rp-swatch__use { display: block; margin-top: .3rem; font-size: var(--ts-label); color: var(--muted); line-height: 1.35; }
+.rp-swatch__use { display: block; margin-top: .3rem; font-size: var(--fs-small); color: var(--muted); line-height: 1.35; }
 
 
 /* ---------- hover micro-interactions (Carmen-style) ---------- */
@@ -2628,13 +2626,13 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   .rp-chapter__n,
   .rp-chapter__proof small,
   .rp-phase__label,
-  .rp-note__k { font-size: var(--rp-type-floor); }
-  .rp-metagrid__v { font-size: var(--ts-label); }
+  .rp-note__k { font-size: var(--fs-small); }
+  .rp-metagrid__v { font-size: var(--fs-small); }
   .rp-cta,
   .rp-heroUtility,
   .rp-eyebrow,
   .rp-stat__source,
-  .site-footer__label { font-size: var(--rp-type-floor); }
+  .site-footer__label { font-size: var(--fs-small); }
   .msk-dashboard-mockup--compact .msk-dashboard-mockup__eyebrow,
   .msk-dashboard-mockup--compact .msk-dashboard-mockup__timestamp,
   .msk-dashboard-mockup--compact .msk-dashboard-mockup__role,
@@ -2645,7 +2643,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   .msk-dashboard-mockup--compact .msk-dashboard-action,
   .msk-dashboard-mockup--compact .msk-dashboard-mockup__mrn small,
   .msk-dashboard-mockup--compact .msk-dashboard-mockup__legend,
-  .msk-dashboard-mockup--compact .msk-dashboard-mockup__rule { font-size: var(--rp-type-floor); }
+  .msk-dashboard-mockup--compact .msk-dashboard-mockup__rule { font-size: var(--fs-small); }
 }
 
 
@@ -2655,8 +2653,8 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   background: color-mix(in srgb, var(--paper) 94%, transparent);
   background-image: repeating-linear-gradient(to bottom, transparent 0 23px, color-mix(in srgb, var(--hair) 44%, transparent) 23px 24px);
   box-shadow: 0 12px 28px -16px rgba(0,0,0,.38); transform: rotate(var(--note-tilt, -1deg)); }
-.rp-heroNote span { display: block; font-family: var(--label); font-size: .53rem; letter-spacing: .1em; color: var(--muted); }
-.rp-heroNote b { display: block; margin-top: .28rem; font-size: .74rem; line-height: 1.55; color: var(--ink); }
+.rp-heroNote span { display: block; font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; color: var(--muted); }
+.rp-heroNote b { display: block; margin-top: .28rem; font-size: var(--fs-small); line-height: 1.55; color: var(--ink); }
 .rp-heroNote--reminder { left: 2%; bottom: 10%; }
 @media (max-width: 1000px) {
   .rp-heroNote--reminder { left: 3%; bottom: 7%; max-width: 170px; }
@@ -2666,7 +2664,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 }
 @media (max-width: 420px) {
   .rp-heroNote--reminder { left: 4%; padding: .5rem .6rem; max-width: 132px; }
-  .rp-heroNote--reminder b { font-size: .66rem; }
+  .rp-heroNote--reminder b { font-size: var(--fs-small); }
 }
 
 
@@ -2721,9 +2719,9 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-cinema__artifact { width: min(320px, 100%); padding: 1rem 1.05rem; color: #20241c; /* plate is always light: bind ink to the plate, not the theme */
   background: color-mix(in srgb, var(--ink-on-dark) 94%, transparent); border: 1px solid color-mix(in srgb, var(--ink-on-dark) 62%, transparent); border-radius: var(--r-plate);
   box-shadow: none; }
-.rp-cinema__artifact span { font-family: var(--label); font-size: .58rem; letter-spacing: .09em; text-transform: uppercase; color: #596253; }
-.rp-cinema__artifact b { display: block; margin-top: .35rem; font-size: var(--ts-body); line-height: 1.3; }
-.rp-cinema__artifact p { margin-top: .25rem; font-size: .78rem; line-height: 1.45; color: #354840; }
+.rp-cinema__artifact span { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .09em; text-transform: uppercase; color: #596253; }
+.rp-cinema__artifact b { display: block; margin-top: .35rem; font-size: var(--fs-body); line-height: 1.3; }
+.rp-cinema__artifact p { margin-top: .25rem; font-size: var(--fs-small); line-height: 1.45; color: #354840; }
 /* Copy owns column 1 and every visual owns columns 2–3, each on its own row.
    Explicit placement rather than source order, because the plates are authored
    before the bridge on every case study — and because a cell each is what makes
@@ -2736,8 +2734,8 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* Tiny residual rotations keep the collage feel. At the old ±2deg, against a
    column edge, they read as knocked over rather than placed. */
 /* Flat plates: no tilt, no drop shadow (2026-11-22, one shape language). */
-.rp-cinema__bridge .rp-kicker { color: var(--mint-on-dark); }
-.rp-cinema__bridge h2 { margin: .45rem 0 0; font-size: var(--ts-h2); line-height: 1.1; letter-spacing: -.021em; text-wrap: balance; }
+.rp-cinema__bridge .rp-kicker { color: var(--ink-on-dark); }
+.rp-cinema__bridge h2 { margin: .45rem 0 0; font-size: var(--fs-large); line-height: 1.1; letter-spacing: -.021em; text-wrap: balance; }
 .rp-cinema__bridge > p:last-child { margin-top: .85rem; max-width: 44ch; color: color-mix(in srgb, var(--ink-on-dark) 78%, transparent); }
 @media (max-width: 760px) {
   .rp-cinema { min-height: auto; padding: 4.5rem 1rem 3rem; }
@@ -2756,7 +2754,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-override { background: var(--forest); color: var(--ink-on-dark); border-top: 1px solid color-mix(in srgb, var(--ink-on-dark) 18%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--ink-on-dark) 18%, transparent); }
 .rp-override .rp-title, .rp-override .rp-lede, .rp-override .rp-acc__line { color: var(--ink-on-dark); }
 .rp-override .rp-lede, .rp-override .rp-body, .rp-override .rp-acc__why { color: color-mix(in srgb, var(--ink-on-dark) 76%, transparent); }
-.rp-override .rp-kicker { color: var(--mint-on-dark); }
+.rp-override .rp-kicker { color: var(--ink-on-dark); }
 .rp-override .rp-notif--ai .rp-notif__tag { color: var(--ink-on-dark); }
 .rp-override .rp-notif--me .rp-notif__tag, .rp-override .rp-acc__num, .rp-override .rp-acc__me b { color: var(--mint-on-dark); }
 .rp-override .rp-pushback__vs { color: color-mix(in srgb, var(--ink-on-dark) 62%, transparent); }
@@ -2787,17 +2785,17 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* ---------- live Grove system lab ---------- */
 .rp-lab { margin-top: var(--sp-lg); display: grid; gap: var(--sp-2xl); }
 .rp-lab__intro { max-width: 680px; }
-.rp-lab__intro h3 { margin: .45rem 0 0; font-size: var(--ts-heading); line-height: 1.1; letter-spacing: -.018em; }
+.rp-lab__intro h3 { margin: .45rem 0 0; font-size: var(--fs-large); line-height: 1.1; letter-spacing: -.018em; }
 .rp-lab__intro > p:last-child { margin-top: .7rem; color: var(--ink-2); max-width: 60ch; }
 .rp-lab .rp-swatches { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 1.5rem; }
 .rp-lab .rp-swatch { width: auto; min-height: 210px; }
-.rp-swatch__avoid { display: block; margin-top: .28rem; font-size: .68rem; color: var(--muted); line-height: 1.35; }
-.rp-swatch__use b, .rp-swatch__avoid b { font-family: var(--label); font-size: var(--ts-label); letter-spacing: .04em; text-transform: uppercase; }
+.rp-swatch__avoid { display: block; margin-top: .28rem; font-size: var(--fs-small); color: var(--muted); line-height: 1.35; }
+.rp-swatch__use b, .rp-swatch__avoid b { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .04em; text-transform: uppercase; }
 .rp-neutral { display: grid; grid-template-columns: repeat(6,1fr); margin-top: 1rem; overflow: hidden; border: 1px solid var(--hair); border-radius: var(--r-plate); }
 .rp-neutral > span { min-height: 62px; display: flex; align-items: end; padding: .35rem; }
-.rp-neutral > span > span { font-family: var(--label); font-size: .52rem; color: #fff; }
+.rp-neutral > span > span { font-family: var(--label); font-size: var(--fs-small); color: #fff; }
 .rp-neutral > span:nth-child(n + 4) > span { color: #20241c; }
-.rp-tokenRecipe { margin-top: .65rem; font-family: var(--label); font-size: .62rem; letter-spacing: .04em; color: var(--muted); }
+.rp-tokenRecipe { margin-top: .65rem; font-family: var(--label); font-size: var(--fs-small); letter-spacing: .04em; color: var(--muted); }
 .rp-demo { margin-top: 1.5rem; padding: clamp(1rem,3vw,2rem); border: 1px solid var(--hair); border-radius: var(--r-plate);
   background-color: color-mix(in srgb,var(--paper) 92%,white); background-image:
   linear-gradient(color-mix(in srgb,var(--hair) 34%,transparent) 1px, transparent 1px),
@@ -2805,14 +2803,14 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   background-size: 24px 24px; }
 .rp-demo__tabs { width: fit-content; display: flex; padding: 4px; gap: 3px; border: 1px solid var(--hair); border-radius: var(--r-control); background: var(--paper); }
 .rp-demo__tabs button { min-height: 44px; padding: .55rem 1rem; border: 0; border-radius: var(--r-control); background: transparent;
-  color: var(--muted); font: 700 .72rem/1 var(--label); letter-spacing: .03em; cursor: pointer; }
+  color: var(--muted); font: 700 var(--fs-small)/1 var(--label); letter-spacing: .03em; cursor: pointer; }
 .rp-demo__tabs button[aria-selected="true"] { color: var(--paper); background: var(--ink); }
 .rp-demo__tabs button:focus-visible, .rp-demoCard button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .rp-demo__panel { min-height: 320px; display: grid; place-items: center; padding: clamp(1.4rem,5vw,3.5rem) 0; outline: 0; }
 .rp-demo__panel[hidden] { display: none; }
 .rp-demoCard { width: min(460px,100%); padding: clamp(1.2rem,4vw,2rem); border: 1px solid var(--hair); border-radius: var(--r-plate);
   background: #f5f0ea; color: #20241c; box-shadow: 0 18px 48px -26px rgba(0,0,0,.42); }
-.rp-demoCard__eyebrow { font-family: var(--label); font-size: .6rem; letter-spacing: .09em; text-transform: uppercase; color: #66705f; }
+.rp-demoCard__eyebrow { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .09em; text-transform: uppercase; color: #66705f; }
 .rp-demoCard__swap { display: grid; }
 .rp-demoCard__swap > div { grid-area: 1 / 1; }
 .rp-demoCard__swap > .is-off { visibility: hidden; }
@@ -2821,24 +2819,24 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-demoCard h4, .dark-mode .rp-demoCard h4 { color: #20241c; }
 .dark-mode .rp-demoCard p { color: #45503f; }
 .dark-mode .rp-demoSelect select { background: #f5f0ea; color: #20241c; border-color: #c2cbb8; }
-.rp-demoCard h4 { margin: .55rem 0 0; font-size: clamp(1.25rem,3vw,1.7rem); line-height: 1.08; letter-spacing: -.015em; }
+.rp-demoCard h4 { margin: .55rem 0 0; font-size: var(--fs-large); line-height: 1.08; letter-spacing: -.015em; }
 .rp-demoCard p { margin-top: .55rem; color: #45503f; }
 .rp-demoCard button { min-height: 44px; margin-top: 1.15rem; padding: .65rem 1rem; border: 0; border-radius: var(--r-plate);
-  background: #3a6b2e; color: #fff; font: 700 .72rem/1 var(--label); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
+  background: #3a6b2e; color: #fff; font: 700 var(--fs-small)/1 var(--label); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
 .rp-demoCard.is-done { border-color: #3a6b2e; }
 .rp-demoSources { margin-top: 1rem; padding: .85rem 1rem; border-left: 3px solid #3a6b2e; background: rgba(58,107,46,.07); border-radius: 0; }
 .rp-demoSources[hidden] { display: none; }
-.rp-demoSources p { margin: 0; font-size: var(--ts-label); color: #45503f; }
+.rp-demoSources p { margin: 0; font-size: var(--fs-small); color: #45503f; }
 .rp-demoSelect { display: grid; gap: .3rem; margin: .9rem 0 1rem; max-width: 320px; }
-.rp-demoSelect span { font-family: var(--label); font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; color: #66705f; }
+.rp-demoSelect span { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .08em; text-transform: uppercase; color: #66705f; }
 .rp-demoSelect select { width: 100%; min-height: 44px; padding: .55rem 2.2rem .55rem .7rem; border: 1px solid #c2cbb8;
-  border-radius: var(--r-plate); background: #f5f0ea; color: #20241c; font: .78rem/1.2 var(--label); }
+  border-radius: var(--r-plate); background: #f5f0ea; color: #20241c; font: var(--fs-small)/1.2 var(--label); }
 .rp-demoSelect select:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .rp-demoCard--safety { border-left: 5px solid var(--grove-rose); }
 .rp-demoCard--safety.is-checked { border-left-color: #3a6b2e; }
 .rp-confidence { display: grid; gap: .6rem; margin-top: 1rem; }
 .rp-confidence span { position: relative; display: block; overflow: hidden; padding: .55rem .65rem; border: 1px solid #c2cbb8; border-radius: var(--r-plate);
-  font: .7rem/1.3 var(--label); isolation: isolate; }
+  font: var(--fs-small)/1.3 var(--label); isolation: isolate; }
 .rp-confidence span::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: calc(var(--confidence) * 100%);
   background: color-mix(in srgb,#3a6b2e 18%,transparent); }
 @media (max-width: 760px) {
@@ -2854,7 +2852,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   .rp-demo__tabs button {
     min-width: 0;
     padding-inline: 0.35rem;
-    font-size: 0.6rem;
+    font-size: var(--fs-small);
     letter-spacing: 0;
     white-space: nowrap;
   }
@@ -2905,12 +2903,12 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-decisionStory__steps li { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .75rem;
   padding: .85rem 0 .85rem 1rem; border-left: 3px solid var(--ink); }
 .rp-decisionStory--quiet .rp-decisionStory__steps li { grid-template-columns: minmax(0, 1fr); }
-.rp-decisionStory__n { font-family: var(--label); font-size: var(--ts-label); line-height: 1.6; color: var(--green); }
-.rp-decisionStory__steps h3 { margin: 0; font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+.rp-decisionStory__n { font-family: var(--label); font-size: var(--fs-small); line-height: 1.6; color: var(--green); }
+.rp-decisionStory__steps h3 { margin: 0; font-size: var(--fs-body);
   line-height: 1.2; letter-spacing: -.012em; }
-.rp-decisionStory__steps p { margin: .3rem 0 0; font-size: var(--ts-small); line-height: 1.45; color: var(--ink-2); }
+.rp-decisionStory__steps p { margin: .3rem 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); }
 .rp-decisionStory__logline { display: flex; align-items: baseline; gap: .5rem; margin-top: .4rem; }
-.rp-decisionStory__logline b { font-size: var(--ts-label); color: var(--ink); }
+.rp-decisionStory__logline b { font-size: var(--fs-small); color: var(--ink); }
 
 .rp-decisionStory__visual { position: relative; overflow: hidden;
   border: 1px solid var(--hair); border-radius: var(--r-plate); padding: clamp(1rem, 2.5vw, 1.6rem);
@@ -2960,7 +2958,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-outcomeStage .rp-phase__label { color: color-mix(in srgb, var(--ink-on-dark) 78%, transparent); }
 /* Fixed dark stage: kickers take the panel's dark-surface coral, as
    .rp-override does — the page coral measured 1.87–2.35:1 here. */
-.rp-outcomeStage .rp-kicker { color: var(--mint-on-dark); }
+.rp-outcomeStage .rp-kicker { color: var(--ink-on-dark); }
 .rp-outcomeStage .rp-stat { background: color-mix(in srgb, var(--ink-on-dark) 8%, transparent); border-color: color-mix(in srgb, var(--ink-on-dark) 22%, transparent); backdrop-filter: blur(8px); }
 .rp-outcomeStage .rp-stat__tag { color: color-mix(in srgb, var(--ink-on-dark) 66%, transparent); }
 .rp-outcomeStage .rp-stat__n { color: #d8e9c7; }
@@ -2976,19 +2974,19 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-cta:not(.rp-cta--ghost) .rp-ext::after { color: currentColor; }
 .rp-routeRecap { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem .75rem; margin-top: var(--sp-sm);
   padding-top: 1.1rem; border-top: 1px solid color-mix(in srgb, var(--ink-on-dark) 22%, transparent); font-family: var(--label);
-  font-size: var(--rp-type-floor); letter-spacing: .025em; color: color-mix(in srgb, var(--ink-on-dark) 76%, transparent); }
+  font-size: var(--fs-small); letter-spacing: .025em; color: color-mix(in srgb, var(--ink-on-dark) 76%, transparent); }
 
 .rp-routeRecap i { color: color-mix(in srgb, var(--ink-on-dark) 60%, transparent); font-style: normal; }
 .rp-routeRecap strong { color: var(--ink-on-dark); }
 .rp-routeVerdict { max-width: 68ch; margin: var(--sp-sm) 0 0; padding: 1.2rem 0 0 1rem;
   border-top: 1px solid color-mix(in srgb, var(--ink-on-dark) 22%, transparent); border-left: 3px solid var(--mint-on-dark);
-  color: color-mix(in srgb, var(--ink-on-dark) 80%, transparent); font-size: var(--ts-small); line-height: 1.6; }
-.rp-routeVerdict b { display: block; margin-bottom: .25rem; color: var(--ink-on-dark); font-size: var(--ts-lead); }
+  color: color-mix(in srgb, var(--ink-on-dark) 80%, transparent); font-size: var(--fs-small); line-height: 1.6; }
+.rp-routeVerdict b { display: block; margin-bottom: .25rem; color: var(--ink-on-dark); font-size: var(--fs-body); }
 /* Above the numbers rather than after them: an orientation line, not a finale.
    No top rule and no emphasised final step — nothing here should read as the
    conclusion the section is building to. */
 .rp-routeRecap--lede { margin: .9rem 0 0; padding-top: 0; border-top: 0;
-  font-size: var(--rp-type-floor); color: color-mix(in srgb, var(--ink-on-dark) 60%, transparent); }
+  font-size: var(--fs-small); color: color-mix(in srgb, var(--ink-on-dark) 60%, transparent); }
 @media (max-width: 560px) {
   .rp-routeRecap { display: grid; grid-template-columns: 1fr; }
   .rp-routeRecap i { transform: rotate(90deg); width: min-content; margin-left: .35rem; }
@@ -3015,7 +3013,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   max-width: 1080px; margin: 0 auto; padding: .85rem var(--sp-gutter);
   display: flex; flex-wrap: wrap; gap: .45rem 1.5rem; list-style: none;
   border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
-  font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .06em;
+  font-family: var(--label); font-size: var(--fs-small); letter-spacing: .06em;
   text-transform: uppercase; color: var(--ink-2);
 }
 
@@ -3029,21 +3027,21 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-surveyStats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.4rem 0 0; }
 @media (max-width: 760px) { .rp-surveyStats { grid-template-columns: 1fr; } }
 .rp-surveyStats > div { padding: 1.1rem; border: 1px solid var(--hair); background: var(--paper-2); }
-.rp-surveyStats dt { font-size: var(--ts-stat); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--green); }
-.rp-surveyStats dd { margin: .55rem 0 0; font-size: var(--ts-small); line-height: 1.5; color: var(--ink-2); }
+.rp-surveyStats dt { font-size: var(--fs-large); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--green); }
+.rp-surveyStats dd { margin: .55rem 0 0; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
 
 .rp-rank { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .5rem; }
 .rp-rank li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 3.2rem 4rem; gap: .9rem;
   align-items: center; padding: .55rem 0; border-top: 1px solid var(--hair); }
 .rp-rank li:first-child { border-top: 0; }
-.rp-rank__label { font-size: var(--ts-small); }
+.rp-rank__label { font-size: var(--fs-small); }
 .rp-rank__track { height: 8px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
 .rp-rank__track i { display: block; height: 100%; background: color-mix(in srgb, var(--ink) 26%, transparent); }
 .rp-rank li.is-core .rp-rank__track i { background: var(--green); }
-.rp-rank__pct { font-family: var(--label); font-size: .8rem; text-align: right; }
+.rp-rank__pct { font-family: var(--label); font-size: var(--fs-small); text-align: right; }
 /* Grove: the features that waited, behind the shared .rp-acc disclosure. */
 .rp-rankMore { margin-top: .9rem; border-top: 1px solid var(--hair); max-width: none; }
-.rp-rankMore summary { min-height: 44px; padding-block: .6rem; font-size: var(--ts-small); }
+.rp-rankMore summary { min-height: 44px; padding-block: .6rem; font-size: var(--fs-small); }
 .rp-rankMore > .rp-rank { margin: 0 0 1rem; }
 @media (max-width: 700px) {
   .rp-rank li { grid-template-columns: minmax(0, 1fr) 3rem; grid-template-areas: "label pct" "track tier"; }
@@ -3060,17 +3058,17 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
    credential. */
 .rp-nowReading { max-width: 62ch; margin: 1.6rem 0 0; padding-left: .9rem;
   border-left: 2px solid color-mix(in srgb, var(--green) 55%, transparent); }
-.rp-nowReading span { display: block; font-family: var(--label); font-size: .58rem;
+.rp-nowReading span { display: block; font-family: var(--label); font-size: var(--fs-small);
   letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.rp-nowReading b { display: block; margin-top: .3rem; font-size: var(--ts-small);
+.rp-nowReading b { display: block; margin-top: .3rem; font-size: var(--fs-small);
   font-weight: 600; line-height: 1.5; color: var(--ink-2); }
 @media (forced-colors: active) { .rp-nowReading { border-left-color: CanvasText; } }
 
 .rp-testimonial { margin: 2.2rem 0 0; padding: 1.5rem 1.6rem; border: 1px solid var(--hair); border-left: 3px solid var(--ink); background: var(--paper); }
-.rp-testimonial blockquote { margin: 0; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.5; letter-spacing: -.012em; }
+.rp-testimonial blockquote { margin: 0; font-size: var(--fs-body); line-height: 1.5; letter-spacing: -.012em; }
 .rp-testimonial figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin-top: 1rem; }
-.rp-testimonial figcaption b { font-size: var(--ts-small); }
-.rp-testimonial figcaption span { font-family: var(--label); font-size: .66rem; letter-spacing: .06em; color: var(--muted); }
+.rp-testimonial figcaption b { font-size: var(--fs-small); }
+.rp-testimonial figcaption span { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .06em; color: var(--muted); }
 
 /* ---------- forced colors (Windows High Contrast) ---------- */
 /* The new visual system had no forced-colors handling at all. In that mode the
@@ -3183,7 +3181,7 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
 .rp-split--noMedia .rp-split__text { max-width: 62ch; }
 .rp-chapter__n {
   display: flex; align-items: baseline; gap: .75rem;
-  font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .08em;
+  font-family: var(--label); font-size: var(--fs-small); letter-spacing: .08em;
   text-transform: uppercase; color: var(--ink);
 }
 .rp-chapter__n span { color: var(--muted); }
@@ -3202,14 +3200,14 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
   border-bottom: 1px solid var(--hair);
 }
 .about-evidenceLedger > div { padding: .9rem 0 .85rem; }
-.about-evidenceLedger dt { font-size: clamp(1.2rem, 2.4vw, 1.8rem); font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
-.about-evidenceLedger dd { margin: .25rem 0 0; font: 700 var(--rp-type-floor)/1.35 var(--label); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.about-evidenceLedger dt { font-size: var(--fs-large); font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+.about-evidenceLedger dd { margin: .25rem 0 0; font: 700 var(--fs-small)/1.35 var(--label); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 /* The callout is the chapter's one line worth remembering — a ruled aside, not
    a tinted card. */
 .rp-chapter__callout {
   margin-top: 1.2rem; padding-left: 1rem;
   border-left: 2px solid var(--ink);
-  font-size: var(--ts-body); line-height: 1.5; color: var(--ink);
+  font-size: var(--fs-body); line-height: 1.5; color: var(--ink);
 }
 .rp-chapter__proof {
   display: inline-flex; align-items: center; gap: .7rem;
@@ -3218,8 +3216,8 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
   color: var(--ink); text-decoration: none;
 }
 .rp-chapter__proof:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
-.rp-chapter__proof b { display: block; font-size: var(--ts-small); }
-.rp-chapter__proof small { display: block; margin-top: .15rem; font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .06em; color: var(--muted); }
+.rp-chapter__proof b { display: block; font-size: var(--fs-small); }
+.rp-chapter__proof small { display: block; margin-top: .15rem; font-family: var(--label); font-size: var(--fs-small); letter-spacing: .06em; color: var(--muted); }
 /* About's "My pattern" list: one compact proof link under each item — same
    coral-edged link, a single line instead of a title + source pair. */
 .rp-chapter__proof--inline { display: flex; width: fit-content; margin-top: .55rem; padding: .45rem .8rem; }
@@ -3239,7 +3237,7 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
 .rp-patternList li::before {
   content: counter(rp-step, decimal-leading-zero);
   position: absolute; left: 0; top: .15em;
-  font-family: var(--label); font-size: .68rem; color: var(--ink);
+  font-family: var(--label); font-size: var(--fs-small); color: var(--ink);
 }
 /* Each point sits beside the case-study artifact it links to (reused, not
    redrawn). One plate for all four so they read as a set: the components' own
@@ -3255,8 +3253,8 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
 .rp-patternList__visual .fp-sustainmentFig { margin: 0; padding: 0; border: 0; background: transparent; max-width: none; }
 /* Status board: tighter rows and type; the "recreated, no real data" note stays. */
 .rp-patternList .fp-statusBoard__head { margin-bottom: .5rem; gap: .5rem 1rem; }
-.rp-patternList .fp-statusBoard__note { font-size: .75rem; max-width: none; }
-.rp-patternList .fp-statusBoard table { font-size: var(--ts-label); }
+.rp-patternList .fp-statusBoard__note { font-size: var(--fs-small); max-width: none; }
+.rp-patternList .fp-statusBoard table { font-size: var(--fs-small); }
 .rp-patternList .fp-statusBoard thead th { padding: .25rem .6rem .25rem 0; }
 .rp-patternList .fp-statusBoard tbody th,
 .rp-patternList .fp-statusBoard tbody td { padding: .28rem .6rem .28rem 0; }
@@ -3270,7 +3268,7 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
   .rp-patternList .fp-blueprint__key { display: grid; }
   /* Coral at label size measured 4.3:1 on this plate; --coral-text is the label-size coral. */
   .rp-patternList .fp-blueprint__key dt { color: var(--ink); }
-  .rp-patternList .fp-mechanism text { font-size: 11px; }
+  .rp-patternList .fp-mechanism text { font-size: var(--fs-small); }
 }
 @media (min-width: 900px) {
   .rp-patternList li { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); column-gap: 2.5rem; align-items: start; }
@@ -3288,7 +3286,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
   .rp-split--flip .rp-split__media { order: 0; }
   .rp-chapter .rp-subhead { max-width: none; }
   .about-evidenceLedger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about-evidenceLedger dd { font-size: .75rem; }
+  .about-evidenceLedger dd { font-size: var(--fs-small); }
 }
 
 /* ---------- badge ---------- */
@@ -3306,7 +3304,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
   border: 1px solid var(--hair);
   border-radius: var(--r-control);
   font-family: var(--label);
-  font-size: var(--rp-type-floor);
+  font-size: var(--fs-small);
   letter-spacing: .09em;
   text-transform: uppercase;
   color: var(--muted);
@@ -3328,7 +3326,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
 }
 .rp-phase__seg.is-done { height: 5px; background: var(--green); }
 .rp-phase__label {
-  font-family: var(--label); font-size: var(--rp-type-floor); letter-spacing: .07em;
+  font-family: var(--label); font-size: var(--fs-small); letter-spacing: .07em;
   text-transform: uppercase; color: var(--muted);
 }
 .rp-phase--compact .rp-phase__seg { width: 10px; }
@@ -3343,7 +3341,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
      accessible name ("Try the prototype ↗"). */
   content: "↗" / "";
   margin-left: .3em;
-  font-size: .85em;
+  font-size: inherit;
   line-height: 1;
   color: var(--green);
 }
@@ -3372,7 +3370,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
   width: max-content; max-width: min(17rem, calc(100vw - 2rem));
   padding: .55rem .7rem; border-radius: var(--r-plate);
   background: var(--ink); color: var(--paper);
-  font-family: var(--sans); font-size: var(--ts-label); font-weight: 400;
+  font-family: var(--sans); font-size: var(--fs-small); font-weight: 400;
   font-style: normal; line-height: 1.45; letter-spacing: normal; text-transform: none;
   text-align: left; white-space: normal;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 28%, transparent);
@@ -3392,10 +3390,10 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
   background: color-mix(in srgb, var(--ink) 3%, var(--paper));
 }
 .rp-careerNote .rp-note__k {
-  margin-bottom: .3rem; font-family: var(--sans); font-size: var(--ts-small); font-weight: 700;
+  margin-bottom: .3rem; font-family: var(--sans); font-size: var(--fs-small); font-weight: 700;
   letter-spacing: -.005em; text-transform: none; line-height: 1.35;
 }
-.rp-careerNote p:not(.rp-note__k) { font-size: var(--ts-small); line-height: 1.5; }
+.rp-careerNote p:not(.rp-note__k) { font-size: var(--fs-small); line-height: 1.5; }
 
 /* Portfolio evidence is read under time pressure. Keep annotations, decision
    logs, and prototype controls at the same 13px minimum as the core metadata
@@ -3420,7 +3418,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
 .rp-nowReading span,
 .rp-testimonial figcaption span,
 .rp-patternList li::before {
-  font-size: var(--rp-type-floor);
+  font-size: var(--fs-small);
 }
 
 .rp-decisionRecord dt,
@@ -3434,20 +3432,20 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
 .rp-type > span,
 .rp-fcard__k,
 .rp-dispatchTrain__placard {
-  font-size: var(--rp-type-floor);
+  font-size: var(--fs-small);
   text-transform: none;
   letter-spacing: 0;
 }
 
 .rp-gallery__controls button,
 .rp-gallery__controls p {
-  font-size: var(--rp-type-floor);
+  font-size: var(--fs-small);
 }
 
 @media (max-width: 430px) {
   .rp-demo__tabs button,
   .rp-heroNote--reminder b {
-    font-size: var(--rp-type-floor);
+    font-size: var(--fs-small);
   }
 }
 
@@ -3517,7 +3515,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
   .flagship-page--msk .rp-clearing { max-width: 46rem; }
   .flagship-page--msk .rp-h1 {
     max-width: 12ch;
-    font-size: clamp(2.9rem, 7.5vw, 4.5rem);
+    font-size: var(--fs-large);
   }
   .flagship-page--msk .rp-hero__media {
     grid-column: 1;
@@ -3553,7 +3551,7 @@ body:has(.riso-home) .site-footer__eyebrow,
 body:has(.riso-home) .site-footer__label,
 body:has(.flagship-page--msk) .site-footer__eyebrow,
 body:has(.flagship-page--msk) .site-footer__label {
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -3570,7 +3568,7 @@ body:has(.flagship-page--msk) .msk-dashboard-mockup {
 .riso-home .rp-h1Phrase { white-space: normal; }
 .riso-home .rp-h1 {
   max-width: 20ch;
-  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  font-size: var(--fs-large);
 }
 .riso-home .rp-trustStrip { max-width: 1280px; justify-content: space-between; }
 .riso-home .msk-dashboard-mockup,
@@ -3578,7 +3576,7 @@ body:has(.flagship-page--msk) .msk-dashboard-mockup {
 .riso-home .rp-stat__tag,
 .flagship-page--msk .rp-stat__tag {
   margin: .55rem 0 0;
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -3597,14 +3595,14 @@ body:has(.flagship-page--msk) .msk-dashboard-mockup {
 }
 .riso-home p,
 .riso-home li,
-.riso-home blockquote { font-size: max(1rem, var(--rp-type-floor)); }
+.riso-home blockquote { font-size: var(--fs-small); }
 /* Case-study reading text: 17px on every case (MSK used to force 16px onto
    every p, labels included), held under 80 characters a line. Classed
    paragraphs (kickers, captions, stats) keep their own role sizes. */
 .flagship-page :is(p, li, blockquote):not([class]),
 .flagship-page .rp-lede,
 .flagship-page .rp-body {
-  font-size: var(--ts-read);
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 .flagship-page .rp-wrap > :is(p, ul, ol):not([class]),
@@ -3613,7 +3611,7 @@ body:has(.flagship-page--msk) .msk-dashboard-mockup {
 
 .riso-home .rp-work--supporting .rp-work__desc,
 .riso-home .rp-careerNote p:not(.rp-note__k),
-.riso-home .rp-stat__l { font-size: var(--ts-body); }
+.riso-home .rp-stat__l { font-size: var(--fs-body); }
 
 .riso-home .rp-dispatchTrain__vehicle { box-shadow: none; }
 .riso-home .rp-dispatch__masthead::before,
@@ -3631,10 +3629,10 @@ body:has(.flagship-page--msk) .msk-dashboard-mockup {
 @media (max-width: 600px) {
   .riso-home .rp-h1 {
     max-width: 20ch;
-    font-size: clamp(1.75rem, 7.1vw, 2rem);
+    font-size: var(--fs-large);
   }
   .riso-home .rp-work__title,
-  .riso-home .rp-close h2 { font-size: 1.45rem; }
+  .riso-home .rp-close h2 { font-size: var(--fs-body); }
 }
 
 /* ---------- 2026-11-03 one type system, one chrome ---------- */
@@ -3688,16 +3686,24 @@ body .site-footer__label {
    small tracked caps in green, used for each chapter's name over its H2 and
    for list labels ("Selected work."), so the H2s can differ by role instead
    of all reading as peers. Every eyebrow word already exists on the page (the
-   chapter chip shows the same names). */
+   chapter chip shows the same names).
+   2026-12-01 (Hillary, frontend-design review item 5): sentence case in ink,
+   no tracking. Labels are not actions under the red/green rule, and caps over
+   every heading read as template chrome. Dark bands keep --ink-on-dark. */
 .riso-page .rp-kicker {
   margin: 0 0 .6rem;
   font-family: var(--sans);
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: .07em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-2);
 }
+.riso-page .rp-override .rp-kicker,
+.riso-page .rp-outcomeStage .rp-kicker,
+.riso-page .rp-cinema__bridge .rp-kicker,
+.riso-page .fp-receipt__copy .rp-kicker { color: var(--ink-on-dark); }
 /* Home and MSK force the display face onto every heading with !important
    (above); the list label is an h2 for structure but a label by role. */
 body:has(.riso-home) .riso-home h2.rp-kicker { font-family: var(--sans) !important; }
@@ -3707,12 +3713,12 @@ body:has(.riso-home) .riso-home h2.rp-kicker { font-family: var(--sans) !importa
 .riso-page .fp-receipt h2,
 .riso-page .rp-cinema__bridge h2 { font-weight: 800; }
 /* The closing ask is a size above the chapter headings. */
-.riso-page .rp-section > .rp-close > h2 { font-size: var(--ts-close); text-wrap: balance; }
+.riso-page .rp-section > .rp-close > h2 { font-size: var(--fs-large); text-wrap: balance; }
 /* Minor H3s: one size. */
 .riso-page :is(.fp-redesigns h3, .fp-themes h3, .fp-readerNeeds__title, .fp-findings h3, .fp-workSplit h3, .rp-decisionStory__steps h3, .rp-subhead) {
-  font-size: var(--ts-h3);
+  font-size: var(--fs-body);
 }
-.riso-page .fp-redesigns--logistics article:first-child h3 { font-size: var(--ts-h3); }
+.riso-page .fp-redesigns--logistics article:first-child h3 { font-size: var(--fs-body); }
 
 /* Page-level labels (read times, badges, captions, definition terms, log tags)
    follow the same sentence-case rule as the chrome above. Labels inside product
@@ -3772,7 +3778,7 @@ body:has(.riso-home) .riso-home h2.rp-kicker { font-family: var(--sans) !importa
 .rp-type:nth-child(3) > .rp-type__sampleLabel { font-family: "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
 
 /* One next-case band: MSK's title collapsed to body size under its scope. */
-.flagship-page--msk .rp-next__tag { font-size: var(--rp-type-floor); }
+.flagship-page--msk .rp-next__tag { font-size: var(--fs-small); }
 
 /* Round-three fixes. */
 @media (max-width: 600px) {
@@ -3783,14 +3789,14 @@ body:has(.riso-home) .riso-home h2.rp-kicker { font-family: var(--sans) !importa
 /* MSK hero lines up with the other five: plate top meets the artifact label top. */
 .flagship-page--msk .rp-hero { align-items: start; }
 
-.flagship-page--msk .rp-next .rp-next__title { font-size: var(--ts-title); }
+.flagship-page--msk .rp-next .rp-next__title { font-size: var(--fs-large); }
 
 /* Home folds: a closed ruled row with a one-line summary. The hint shows on
    hover or keyboard focus only; everything in it is also in the opened body. */
-.rp-fold__summary { display: block; margin-top: .2rem; color: var(--ink-2); font-size: var(--ts-small); line-height: 1.4; }
+.rp-fold__summary { display: block; margin-top: .2rem; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.4; }
 .rp-fold__hint {
   display: block; max-height: 0; overflow: hidden; opacity: 0; color: var(--muted);
-  font-size: var(--ts-small); line-height: 1.4;
+  font-size: var(--fs-small); line-height: 1.4;
   transition: max-height .2s ease, opacity .2s ease, margin-top .2s ease;
 }
 .rp-fold > summary:focus-visible .rp-fold__hint { max-height: 4rem; opacity: 1; margin-top: .25rem; }
@@ -3803,46 +3809,70 @@ body:has(.riso-home) .riso-home h2.rp-kicker { font-family: var(--sans) !importa
 @media (prefers-reduced-motion: reduce) {
   .rp-fold__hint { transition: none; }
 }
-.rp-fold__body .rp-careerNote { margin-top: 0; font-size: var(--ts-small); line-height: 1.5; }
+.rp-fold__body .rp-careerNote { margin-top: 0; font-size: var(--fs-small); line-height: 1.5; }
 
 /* Decorative stock photo: hotlinked, labeled as stock, credited under the image. */
 
 /* Closed-row titles read as section headings: display face, one step up. */
-.rp-deepDive__title { font-weight: 800; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.01em; }
-@media (max-width: 600px) { .rp-deepDive__title { font-size: 1.25rem; } }
+.rp-deepDive__title { font-weight: 800; font-size: var(--fs-body); line-height: 1.1; letter-spacing: -.01em; }
+@media (max-width: 600px) { .rp-deepDive__title { font-size: var(--fs-body); } }
 
-/* Availability sits directly under the photo as a small pill: the media
-   column stacks, so the pill centers beneath the picture, never beside it. */
+/* The availability pill sits under the portrait on wider screens. */
 .riso-home .rp-hero__media { flex-direction: column; }
 body .riso-home .rp-hero__media .rp-headshot { width: min(260px, 70%); }
 /* No status dot (2026-12-01): the dot was the generic "Available" tell; the words carry it. */
 .rp-heroStatus {
   display: inline-flex; align-items: center; gap: .55rem; margin: .9rem 0 0; padding: .4rem .8rem;
   background: var(--paper-2); color: var(--ink); border: 1px solid var(--hair); border-radius: 999px;
-  font-family: var(--shell-sans); font-size: var(--ts-label); font-weight: 600; line-height: 1.3;}
+  font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 600; line-height: 1.3;}
+
+/* On phones, pair the full 4:5 portrait with the status in one compact row.
+   The case-study result needs the space below the intro. */
+@media (max-width: 600px) {
+  .riso-home > .rp-hero {
+    min-height: 0;
+    align-content: start;
+  }
+  .riso-home > .rp-hero > .rp-hero__content { padding-bottom: .4rem; }
+  .riso-home > .rp-hero > .rp-hero__content .rp-clearing { width: 100%; max-width: 100%; }
+  .riso-home > .rp-hero > .rp-hero__media {
+    flex-direction: row;
+    gap: var(--space-1);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: .25rem var(--sp-gutter) .5rem;
+  }
+  body .riso-home > .rp-hero > .rp-hero__media .rp-headshot {
+    flex: 0 0 auto;
+    width: min(5.5rem, 30%);
+    max-height: none;
+  }
+  .riso-home .rp-heroStatus { margin: 0; }
+}
 
 /* Email address as selectable text with a Copy button. */
 .rp-copyEmail { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin-top: 1.25rem; }
-.rp-copyEmail__label { color: var(--muted); font-size: var(--ts-small); }
-.rp-copyEmail__address { font: 600 1rem/1.3 var(--shell-sans); color: var(--ink); user-select: all; overflow-wrap: anywhere; }
+.rp-copyEmail__label { color: var(--muted); font-size: var(--fs-small); }
+.rp-copyEmail__address { font: 600 var(--fs-small)/1.3 var(--shell-sans); color: var(--ink); user-select: all; overflow-wrap: anywhere; }
 .rp-copyEmail__button {
   min-height: 44px; min-width: 44px; padding: .4rem .9rem; cursor: pointer;
-  font: 700 .8125rem/1 var(--shell-sans); color: var(--ink); background: transparent;
+  font: 700 var(--fs-small)/1 var(--shell-sans); color: var(--ink); background: transparent;
   border: 1px solid var(--ink); border-radius: var(--r-control, 3px);
 }
 .rp-copyEmail__button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.rp-copyEmail__status { min-width: 8ch; color: var(--ink-2); font-size: var(--ts-label); }
+.rp-copyEmail__status { min-width: 8ch; color: var(--ink-2); font-size: var(--fs-small); }
 
 /* ---------- Home headline: the name, large, then the role ---------- */
-.riso-home .rp-h1.rp-nameSplash { max-width: none; font-size: var(--ts-body); line-height: 1; letter-spacing: 0; }
+.riso-home .rp-h1.rp-nameSplash { max-width: none; font-size: var(--fs-body); line-height: 1; letter-spacing: 0; }
 .riso-home .rp-nameSplash__name {
   display: block; font-family: var(--shell-display) !important; font-weight: 800;
-  font-size: clamp(3.25rem, 9.5vw, 7.5rem); line-height: .9; letter-spacing: -.035em;
+  font-size: var(--fs-hero); line-height: .9; letter-spacing: -.035em;
 }
 .riso-home .rp-nameSplash__word { display: block; }
 .riso-home .rp-nameSplash__role {
   display: block; margin-top: 1rem; font-family: var(--shell-display) !important; font-weight: 700;
-  font-size: clamp(1.5rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -.015em; color: var(--green);
+  font-size: var(--fs-large); line-height: 1.1; letter-spacing: -.015em; color: var(--green);
 }
 .dark-mode .riso-home .rp-nameSplash__role { color: var(--green); }
 /* Home forces the body face onto every descendant with !important, so the
@@ -3856,7 +3886,7 @@ body:has(.riso-home) .riso-home .rp-nameSplash__word {
 /* ---------- Home work: an index ----------
    No numbers and no per-row arrow (2026-11-22): the cases are not a
    sequence, and the whole row is already the link. */
-.rp-index__total { margin: 0 0 .75rem; color: var(--muted); font-size: var(--ts-small); }
+.rp-index__total { margin: 0 0 .75rem; color: var(--muted); font-size: var(--fs-small); }
 .rp-index__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .rp-index__list li { border-bottom: 1px solid var(--hair); }
 .rp-index__row {
@@ -3867,14 +3897,16 @@ body:has(.riso-home) .riso-home .rp-nameSplash__word {
 /* Work titles are project labels (2026-11-19), longer than the old outcome
    lines, so they take the card-heading size: at the old display size
    "Medicaid requirements" split mid-word in the 370px column at 1440. */
-.rp-index__title { display: block; font-weight: 800; font-size: var(--ts-heading); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
-.rp-index__sub { display: block; margin-top: .35rem; color: var(--ink-2); font-size: var(--ts-small); line-height: 1.4; }
+.rp-index__title { display: block; font-weight: 800; font-size: var(--fs-large); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+.rp-index__sub { display: block; margin-top: .35rem; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.4; }
+.rp-index__result { display: block; margin-top: .55rem; color: var(--ink); font-size: var(--fs-body); line-height: 1.5; }
+.rp-index__result strong { color: var(--coral-text); }
 .rp-index__desc {
-  display: block; max-height: 0; overflow: hidden; opacity: 0; color: var(--muted); font-size: var(--ts-small); line-height: 1.45; max-width: 62ch;
+  display: block; max-height: 0; overflow: hidden; opacity: 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.45; max-width: 62ch;
   transition: max-height .2s ease, opacity .2s ease, margin-top .2s ease;
 }
 /* Off-site rows only: the arrow says "leaves this site". */
-.rp-index__arrow { color: var(--ink-2); font-size: 1.25rem; line-height: 1; }
+.rp-index__arrow { color: var(--ink-2); font-size: var(--fs-body); line-height: 1; }
 .rp-index__row:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
 .rp-index__row:focus-visible .rp-index__desc { max-height: 24rem; opacity: 1; margin-top: .5rem; }
 @media (hover: hover) {
@@ -3912,13 +3944,13 @@ body:has(.riso-home) .riso-home .rp-index__title {
 .rp-index__shot--msk .msk-journey--static .msk-journey__track { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .45rem; }
 .rp-index__shot--msk .msk-journey--static .msk-journey__track li { padding: 1.1rem .25rem .55rem; border-radius: var(--r-plate); }
 .rp-index__shot--msk .msk-journey--static .msk-journey__icon { width: 34px; height: 34px; }
-.rp-index__shot--msk .msk-journey--static .msk-journey__track li > b { font-size: var(--ts-label); }
+.rp-index__shot--msk .msk-journey--static .msk-journey__track li > b { font-size: var(--fs-small); }
 /* 2026-11-17: the static LogisticsMoveMap (After) on the Home Logistics card. */
 .rp-index__shot--logistics .log-map--static { width: 100%; padding: 0; border: 0; background: none; box-shadow: none; pointer-events: none; }
 @media (min-width: 900px) {
   .rp-index__shot--msk .msk-journey--static .msk-journey__track li { padding: 2.4rem .3rem 2rem; gap: .5rem; }
   .rp-index__shot--msk .msk-journey--static .msk-journey__icon { width: 46px; height: 46px; }
-  .rp-index__shot--msk .msk-journey--static .msk-journey__track li > b { font-size: var(--ts-small); }
+  .rp-index__shot--msk .msk-journey--static .msk-journey__track li > b { font-size: var(--fs-small); }
 }
 .rp-index__shot--phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: .6rem; box-sizing: border-box; background: var(--paper-2); }
 .rp-index__shot--phones img { justify-self: center; width: auto; max-width: 100%; height: 100%; aspect-ratio: 390 / 844; min-height: 0; border-radius: 8px; object-fit: contain; border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent); background: #080a15; }
@@ -3940,7 +3972,7 @@ body:has(.riso-home) .riso-home .rp-index__title {
 .riso-home #projects > .rp-wrap > .rp-index > .rp-index__list > li:first-child .rp-index__row--visual { align-items: start; }
 /* The "+" fold under the index: the open/close state reads as a plus/minus mark. */
 .riso-home #home-more-work { margin-top: 1rem; }
-.riso-home #home-more-work .rp-deepDive__state { font-size: 1.75rem; line-height: 1; font-weight: 400; }
+.riso-home #home-more-work .rp-deepDive__state { font-size: var(--fs-large); line-height: 1; font-weight: 400; }
 
 /* Name motion (live variable type, no video): each word settles from a light
    weight to 800 once on load; hovering a word eases it lighter and back.
@@ -3963,8 +3995,8 @@ body:has(.riso-home) .riso-home .rp-index__title {
 .rp-copyEmail--compact { margin-top: 0; gap: .35rem .6rem; }
 /* The footer's standalone email link is a real target: 44px tall (panel, 2026-11-10; it measured 178x18). */
 .rp-copyEmail--compact a.rp-copyEmail__address { display: inline-flex; align-items: center; min-height: 44px; }
-.rp-copyEmail--compact .rp-copyEmail__address { font-size: .875rem; }
-.site-footer__baseRow .rp-copyEmail { font-size: .875rem; }
+.rp-copyEmail--compact .rp-copyEmail__address { font-size: var(--fs-small); }
+.site-footer__baseRow .rp-copyEmail { font-size: var(--fs-small); }
 
 /* The role line is now a short sentence; balance keeps it off a stranded last word. */
 .riso-home .rp-nameSplash__role { text-wrap: balance; max-width: 22ch; }
@@ -3980,10 +4012,10 @@ body .riso-home .rp-hero .rp-clearing {
 .rp-more { margin: 1rem 0 0; }
 .rp-more > summary {
   display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; list-style: none;
-  color: var(--ink); font-family: var(--shell-sans); font-size: var(--ts-small); font-weight: 600;
+  color: var(--ink); font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 600;
 }
 .rp-more > summary::-webkit-details-marker { display: none; }
-.rp-more > summary::after { content: "+"; font-size: 1.25rem; line-height: 1; }
+.rp-more > summary::after { content: "+"; font-size: var(--fs-body); line-height: 1; }
 .rp-more[open] > summary::after { content: "−"; }
 .rp-more__open { display: none; }
 .rp-more[open] .rp-more__closed { display: none; }
@@ -4081,7 +4113,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 .rp-workHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
 .rp-reelToggle {
   min-height: 44px; padding: 0 .25rem; border: 0; background: none; cursor: pointer;
-  color: var(--ink-2); font: 600 .9375rem/1 var(--sans); text-decoration: underline; text-underline-offset: 3px;
+  color: var(--ink-2); font: 600 var(--fs-small)/1 var(--sans); text-decoration: underline; text-underline-offset: 3px;
 }
 .rp-reelToggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 @media (max-width: 760px) {
@@ -4093,7 +4125,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 }
 
 /* Grove hero: one quiet line under the demo button saying what the demo is. */
-.rp-heroDemoNote { order: 6; margin: .6rem 0 0; color: var(--muted); font-size: var(--ts-small); line-height: 1.4; }
+.rp-heroDemoNote { order: 6; margin: .6rem 0 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.4; }
 
 /* ---------- Phone pass (2026-11-09, measured at 390px) ---------- */
 @media (max-width: 600px) {
@@ -4114,7 +4146,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
   .fp-confidence__cell { grid-template-columns: auto minmax(0, 1fr); }
   .fp-confidence__text { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
   .fp-confidence tbody th { width: auto; }
-  .fp-confidence tbody td::before { content: attr(data-label); display: block; margin-bottom: .25rem; color: var(--muted); font-size: var(--ts-label); font-weight: 600; }
+  .fp-confidence tbody td::before { content: attr(data-label); display: block; margin-bottom: .25rem; color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
 
   /* Grove hero: the journal note sits under the phone, not over it. */
   .flagship-page .rp-hero__media .rp-heroNote { position: static; transform: none; margin: .9rem auto 0; max-width: 260px; }
@@ -4128,7 +4160,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
   .rp-close h2 + .rp-hero__ctas, .rp-close h2 + .rp-cta, .rp-close p + .rp-hero__ctas { margin-top: 1.25rem; }
 
   /* About figures: labels at the 13px floor, sentence case. */
-  .about-evidenceLedger dd { font-size: var(--ts-label); letter-spacing: 0; text-transform: none; }
+  .about-evidenceLedger dd { font-size: var(--fs-small); letter-spacing: 0; text-transform: none; }
 }
 /* Copy button: icon + label; on success the check mark and "Copied" take its
    place, in green, for a few seconds. min-width keeps it from jumping. */
@@ -4141,7 +4173,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
    quiet text link. */
 .rp-textLink {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
-  color: var(--ink-2); font: 600 .9375rem/1.2 var(--sans); text-decoration: underline; text-underline-offset: 3px; box-shadow: none;
+  color: var(--ink-2); font: 600 var(--fs-small)/1.2 var(--sans); text-decoration: underline; text-underline-offset: 3px; box-shadow: none;
 }
 .rp-textLink:hover { color: var(--ink); }
 .rp-textLink:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
@@ -4196,7 +4228,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 .rp-override .rp-more > summary, .rp-outcomeStage .rp-more > summary, .rp-cinema .rp-more > summary,
 .rp-override .rp-deepDive__state, .rp-outcomeStage .rp-deepDive__state { color: var(--ink-on-dark); }
 /* Grove captions measured 3.84:1 and 4.06:1: darker ink at a readable size. */
-.rp-heroNote span { color: var(--muted); font-size: var(--ts-label); letter-spacing: 0; }
+.rp-heroNote span { color: var(--muted); font-size: var(--fs-small); letter-spacing: 0; }
 .rp-decision__tag--new { color: var(--ink); }
 /* MSK hero queue: three columns (Patient, Status, Action) like the later
    copies, and on phones the hero grows to show it whole instead of clipping
@@ -4255,9 +4287,9 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 .about-stage__text { container-type: inline-size; padding: 0 clamp(28px, 3.4vw, 56px) 0 clamp(36px, 5vw, 80px); }
 /* The headline sizes itself to the column it sits in, so the period never pokes past the glass. */
 .about-stage__hook { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: .92;
-  font-size: min(7rem, 16.2cqw); margin: 0 0 .4em; white-space: nowrap; max-width: none; font-variation-settings: "opsz" 96; }
-.about-stage:lang(es) .about-stage__hook { font-size: min(7rem, 13.6cqw); }
-.about-stage__text p { max-width: 30ch; margin: 0; font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.45; }
+  font-size: var(--fs-large); margin: 0 0 .4em; white-space: nowrap; max-width: none; font-variation-settings: "opsz" 96; }
+.about-stage:lang(es) .about-stage__hook { font-size: var(--fs-large); }
+.about-stage__text p { max-width: 30ch; margin: 0; font-size: var(--fs-large); line-height: 1.45; }
 .about-stage__text p + p { margin-top: .9em; }
 .about-stage__show { justify-self: center; width: min(420px, calc(100% - 12vw)); min-width: 0; }
 /* One outlined photo. Photos crossfade; the landscape race photo widens the frame so none of it is cropped. */
@@ -4277,7 +4309,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 }
 .about-stage__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-top: .9rem; }
 .about-stage__captions { display: grid; min-width: 0; flex: 1 1 12rem; }
-.about-stage__caption { grid-area: 1 / 1; justify-self: start; align-self: start; visibility: hidden; margin: 0; padding: .5rem .8rem; font-size: var(--ts-small); line-height: 1.3; color: var(--ink);
+.about-stage__caption { grid-area: 1 / 1; justify-self: start; align-self: start; visibility: hidden; margin: 0; padding: .5rem .8rem; font-size: var(--fs-small); line-height: 1.3; color: var(--ink);
   background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); border-radius: var(--r-plate);
   -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); }
 .about-stage__caption.is-on { visibility: visible; }
@@ -4343,7 +4375,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
   .about-stage__show { order: -1; width: min(300px, 76%); }
   .about-stage__text { padding: 1.5rem 1.4rem 1.6rem; background: var(--glass-bg); border: 1px solid var(--glass-bd); border-radius: var(--r-plate); box-shadow: var(--glass-sh);
     -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); }
-  .about-stage__text p { max-width: none; font-size: 1.125rem; line-height: 1.5; }
+  .about-stage__text p { max-width: none; font-size: var(--fs-body); line-height: 1.5; }
   .about-stage__bar { flex-direction: column; align-items: center; margin-top: .7rem; gap: .7rem; }
   .about-stage__controls { order: -1; }
   .about-stage__captions { width: 100%; flex: 0 0 auto; justify-items: center; }
@@ -4363,7 +4395,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 .rp-device.rp-device--video { width: min(270px, 68vw); overflow: hidden; }
 .rp-device.rp-device--video::before { content: none; }
 .rp-device--video video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; background: #20241c; }
-.rp-demoLoop__btn { min-height: 44px; padding: 0 1rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: inherit; font-size: var(--ts-small); cursor: pointer; }
+.rp-demoLoop__btn { min-height: 44px; padding: 0 1rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: inherit; font-size: var(--fs-small); cursor: pointer; }
 .rp-demoLoop__btn:hover { background: var(--paper-2); }
 .rp-demoLoop__btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .flagship-page .rp-hero__media .rp-device.rp-device--video { height: auto; width: min(270px, 68vw); }
@@ -4504,15 +4536,15 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 }
 .pz__bar button {
   min-width: 44px; min-height: 44px; padding: 0 .9rem; cursor: pointer;
-  font: 700 1.4rem/1 var(--shell-sans); color: var(--pz-chip-fg); background: var(--pz-chip-bg);
+  font: 700 var(--fs-small)/1 var(--shell-sans); color: var(--pz-chip-fg); background: var(--pz-chip-bg);
   border: 1px solid var(--shell-hair); border-radius: 999px;
 }
 .pz__bar button:disabled { opacity: .45; cursor: default; }
 .pz__bar button:focus-visible, .pz__stage:focus-visible { outline: 3px solid var(--pz-fg); outline-offset: 3px; }
-.pz__close { font-size: 1.75rem !important; }
+.pz__close { font-size: var(--fs-large) !important; }
 .pz__level {
   min-width: 4.5ch; padding: .5rem .6rem; text-align: center; border-radius: 999px;
-  font: 700 var(--ts-label)/1 var(--shell-sans); color: var(--pz-fg);
+  font: 700 var(--fs-small)/1 var(--shell-sans); color: var(--pz-fg);
   background: color-mix(in srgb, var(--pz-fg) 14%, transparent);
 }
 .pz__stage {
@@ -4582,7 +4614,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: 56px; padding: .6rem .7rem .6rem 1.1rem; cursor: pointer; list-style: none;
   border-radius: var(--r-plate); color: var(--disc-ink);
-  font-family: var(--shell-sans); font-size: var(--ts-body); font-weight: 700; line-height: 1.3;
+  font-family: var(--shell-sans); font-size: var(--fs-body); font-weight: 700; line-height: 1.3;
 }
 :is(.flagship-page, .spanish-riso-case) .rp-reel__transcript > summary::before { content: none; }
 
@@ -4628,7 +4660,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 :is(.flagship-page, .spanish-riso-case) .rp-deepDive[open] > summary { border-bottom: 1px solid var(--disc-line-hover); border-color: var(--disc-line-hover); }
 :is(.flagship-page, .spanish-riso-case) .rp-deepDive__state {
   display: inline-flex; align-items: center; gap: .6rem; min-height: 44px;
-  color: var(--disc-ink); font-family: var(--shell-sans); font-size: var(--ts-small); font-weight: 700;
+  color: var(--disc-ink); font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 700;
 }
 :is(.flagship-page, .spanish-riso-case) .rp-deepDive__stateClosed::after,
 :is(.flagship-page, .spanish-riso-case) .rp-deepDive__stateOpen::after { content: none; }
@@ -4657,7 +4689,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
   :is(.flagship-page, .spanish-riso-case) .rp-deepDive__state::after { forced-color-adjust: none; border: 2px solid CanvasText; }
 }
 @media (max-width: 480px) {
-  :is(.flagship-page, .spanish-riso-case) .rp-deepDive__title { font-size: 1.125rem; }
+  :is(.flagship-page, .spanish-riso-case) .rp-deepDive__title { font-size: var(--fs-body); }
 }
 
 /* ---------- Figure trays + section folds (2026-11-20, shapeof.ai pass) ----------
@@ -4699,14 +4731,14 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 /* The shared caption line. */
 :is(.flagship-page, .spanish-riso-case) :is(.rp-reel__caption, .rp-credential__caption) {
   margin: .75rem auto 0; max-width: 56ch; text-align: center;
-  font-size: var(--ts-small); font-style: italic; line-height: 1.8; color: var(--muted);
+  font-size: var(--fs-small); font-style: italic; line-height: 1.8; color: var(--muted);
 }
 :is(.flagship-page, .spanish-riso-case) :is(.rp-override, .rp-outcomeStage, .rp-cinema) :is(.rp-reel__caption, .rp-credential__caption) {
   color: color-mix(in srgb, var(--ink-on-dark) 78%, transparent);
 }
 /* The credential sits in a 180px column beside the outcome tiles: left-set,
    so its caption lines up with the link under it. */
-:is(.flagship-page, .spanish-riso-case) .rp-credential__caption { margin-left: 0; text-align: left; font-size: var(--ts-label); line-height: 1.6; }
+:is(.flagship-page, .spanish-riso-case) .rp-credential__caption { margin-left: 0; text-align: left; font-size: var(--fs-small); line-height: 1.6; }
 
 /* Reels: video in the tray, native controls on the video itself, nothing
    laid over the frame. */
@@ -4828,6 +4860,9 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 }
 .rp-chapters.is-shown, .rp-chapters.is-open, .rp-chapters:has(:focus-visible) { opacity: 1; }
 .rp-chapters.is-past:not(:has(:focus-visible)):not(.is-open) { opacity: 0; }
+/* Phones (2026-12-01): the pill covered the last lines of text and lagged a
+   chapter behind while scrolling. The page reads top to bottom without it. */
+@media (max-width: 760px) { .riso-page .rp-chapters { display: none; } }
 .rp-chapters__list { list-style: none; margin: 0; padding: 0; counter-reset: rp-chapter; }
 .rp-chapters__list li { counter-increment: rp-chapter; }
 .rp-chapters a { text-decoration: none; }
@@ -4861,7 +4896,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
   cursor: pointer;
   min-height: 44px;
 }
-.rp-chapters__chip .rp-chapters__step { min-width: 44px; padding: 0 14px; font-size: 1.25rem; font-weight: 700; line-height: 1; }
+.rp-chapters__chip .rp-chapters__step { min-width: 44px; padding: 0 14px; font-size: var(--fs-body); font-weight: 700; line-height: 1; }
 .rp-chapters__chip .rp-chapters__step:hover:not([aria-disabled="true"]) { background: var(--paper-2); }
 .rp-chapters__chip .rp-chapters__step[aria-disabled="true"] { opacity: .3; cursor: default; }
 .rp-chapters__chip .rp-chapters__toggle {
@@ -4876,7 +4911,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 .rp-chapters__chip .rp-chapters__toggle:hover { background: var(--paper-2); }
 .rp-chapters__toggle b {
   display: block;
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -4884,7 +4919,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 }
 .rp-chapters__toggle small {
   display: block;
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   font-weight: 500;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
@@ -4919,7 +4954,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
   min-height: 44px;
   padding: 10px 14px;
   border-radius: 8px;
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--ink);
 }
@@ -5128,12 +5163,12 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button 
 /* ---------- Copy button: icon only, tooltip names it (2026-11-24) ---------- */
 .rp-copyEmail__button, .rp-copyEmail--compact .rp-copyEmail__button {
   position: relative; box-sizing: border-box; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; gap: 0;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
+  display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-small);
 }
 .rp-copyEmail__button::after {
   content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
   padding: .3rem .55rem; border-radius: var(--r-control); background: var(--ink); color: var(--paper);
-  font: 600 var(--ts-label)/1.2 var(--shell-sans); white-space: nowrap; pointer-events: none;
+  font: 600 var(--fs-small)/1.2 var(--shell-sans); white-space: nowrap; pointer-events: none;
   opacity: 0; transition: opacity .12s ease;
 }
 .rp-copyEmail__button:hover::after, .rp-copyEmail__button:focus-visible::after, .rp-copyEmail__button.is-copied::after { opacity: 1; }
@@ -5189,7 +5224,7 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer :is(.rp-copyEmail__add
   .rp-index__row--visual { grid-template-columns: minmax(0, 1fr) clamp(300px, 46vw, 520px); }
   .rp-index__shot--msk .msk-journey--static .msk-journey__track { gap: .3rem; }
   .rp-index__shot--msk .msk-journey--static .msk-journey__track li { padding-inline: .15rem; }
-  .rp-index__shot--msk .msk-journey--static .msk-journey__track li > b { font-size: var(--ts-label); overflow-wrap: anywhere; }
+  .rp-index__shot--msk .msk-journey--static .msk-journey__track li > b { font-size: var(--fs-small); overflow-wrap: anywhere; }
 }
 
 /* Grove's in-app captures (.rp-device--app, .rp-strip__frame--app) are 614x743
@@ -5233,9 +5268,9 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer :is(.rp-copyEmail__add
    weight, tracking and leading) and wraps to two lines instead of shrinking to
    fit one; the bio is Home's body size, 16px on a 26px line. */
 :root { --ts-hero: clamp(3.25rem, 9.5vw, 7.5rem); }
-.about-stage__hook, .about-stage:lang(es) .about-stage__hook { font-size: var(--ts-hero); line-height: .9; letter-spacing: -.035em; white-space: normal; text-wrap: balance; }
-.about-stage__text p, .about-stage__text p + p { font-size: var(--ts-body); line-height: 1.625; }
-@media (max-width: 899px) { .about-stage__text p { font-size: var(--ts-body); line-height: 1.625; } }
+.about-stage__hook, .about-stage:lang(es) .about-stage__hook { font-size: var(--fs-large); line-height: .9; letter-spacing: -.035em; white-space: normal; text-wrap: balance; }
+.about-stage__text p, .about-stage__text p + p { font-size: var(--fs-body); line-height: 1.625; }
+@media (max-width: 899px) { .about-stage__text p { font-size: var(--fs-body); line-height: 1.625; } }
 
 /* ---------- No underline on hover, on Home's case-study rows or inside the case
    studies (2026-11-24, her question "why isn't the underline removed when I hover
@@ -5272,3 +5307,31 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button.
   padding: 0; background: var(--ink); border-radius: var(--r-device); aspect-ratio: 780 / 1688; height: auto;
 }
 .flagship-page .rp-hero__media .rp-demoLoop .rp-device--video video { height: 100%; border-radius: 0; object-fit: cover; background: var(--ink); }
+
+/* Phones (2026-12-01): a slightly tighter lede so the hero artifact starts
+   higher on the first screen. Same size, less leading. */
+@media (max-width: 760px) {
+  .flagship-page .rp-hero .rp-sub { line-height: 1.5; }
+}
+
+/* Grove survey rows show the raw count under the label (verified against the survey export, 2026-12-01). */
+.rp-rank__n { display: block; margin-top: .1rem; font-size: var(--fs-small); color: var(--ink-2); }
+
+/* Grove survey bars: rounded, grow in as each row scrolls into view, lift on hover. */
+.rp-rank__track { border-radius: 999px; overflow: hidden; }
+.rp-rank__track i { border-radius: 999px; transform-origin: left center; transition: filter .2s ease; }
+.rp-rank li:hover .rp-rank__track i { filter: brightness(1.15); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rp-rank__track i { animation: rp-rank-grow linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+    @keyframes rp-rank-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+
+/* Home page: the service design (Logistics) card's map carries no red (2026-12-01, Hillary, "just from the main page").
+   The case study page itself is unchanged. */
+.rp-index__shot--logistics { --coral: var(--ink-2); --coral-text: var(--ink-2); }
+
+/* About heading matches Home's second header ("UX designer and researcher"): same 36px, weight 700,
+   tracking and line height (2026-12-01, Hillary). */
+.about-stage__hook, .about-stage:lang(es) .about-stage__hook { font-weight: 700; letter-spacing: -.015em; line-height: 1.1; }

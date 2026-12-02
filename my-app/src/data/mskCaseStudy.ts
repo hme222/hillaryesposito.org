@@ -457,7 +457,7 @@ const en: MskCopy = {
     kicker: "The real test came later",
     title: "What happened after I left that role.",
     lede:
-      "IT was in the middle of a big overhaul, and the plan needed funding for a permanent role: someone to oversee the digital side of scanning and the EMR. IT approved it once funding came in and built it as I pitched it. I don’t know what changed behind the scenes. Later, while training new employees, I saw it in the live system.",
+      "IT and finance loved the idea, but it needed a new hire to oversee the digital side of scanning and the EMR. IT was also in the middle of a big overhaul. So I gave up time: I worked through the design decisions with IT and UX ahead of time, and the build waited for funding. That came after I’d moved to my admin role at MSK. IT built it then. It changed from my pitch, and I didn’t know. Later, while training new employees, I saw it in the live system.",
     // Claim audit 2026-10-13: the lanes used to say "system upgrade" ×2,
     // "still in use" and "still used by other admins" — claims Hillary cut on
     // 2026-09-27 (msk.md F2/F3: no source; she was not present after launch).
@@ -509,7 +509,7 @@ const en: MskCopy = {
     body: "I map it so every department sees the same problem. Then I turn it into a plan the hospital will build.",
     cta: "Email me →",
   },
-  next: { eyebrow: "Next case study", title: "Mobbin", tag: "Screen labeling · three finance apps" },
+  next: { eyebrow: "Next case study", title: "UX Woman", tag: "UX Woman accelerator · New York" },
 };
 
 const es: MskCopy = {
@@ -768,7 +768,7 @@ const es: MskCopy = {
     kicker: "La prueba de verdad llegó después",
     title: "Lo que pasó después de que dejé ese puesto.",
     lede:
-      "TI estaba en medio de una gran renovación, y el plan necesitaba financiamiento para un puesto permanente: alguien que supervisara la parte digital del escaneo y del EMR. TI lo aprobó cuando llegó el financiamiento y lo construyó tal como lo propuse. No sé qué cambió por detrás. Más tarde, mientras capacitaba a nuevos empleados, lo vi en el sistema en uso.",
+      "A TI y a finanzas les encantó la idea, pero faltaba un puesto nuevo: alguien que supervisara la parte digital del escaneo y del EMR. TI también estaba en medio de una gran renovación. Así que cedí tiempo: resolví las decisiones de diseño con TI y UX por adelantado, y la construcción esperó el financiamiento. Llegó cuando yo ya había pasado a mi puesto de asistente administrativa en MSK. TI lo construyó entonces. Cambió respecto a mi propuesta, y yo no lo supe. Más tarde, mientras capacitaba a nuevos empleados, lo vi en el sistema en uso.",
     figcaption: "Qué pasó después de lanzar cada uno",
     shipped: "LANZADO",
     lanes: [
@@ -814,7 +814,7 @@ const es: MskCopy = {
     body: "Lo mapeo para que cada área vea el mismo problema. Luego lo convierto en un plan que el hospital va a construir.",
     cta: "Escríbame →",
   },
-  next: { eyebrow: "Siguiente estudio de caso", title: "Mobbin", tag: "Etiquetado de pantallas · tres apps financieras" },
+  next: { eyebrow: "Siguiente estudio de caso", title: "UX Woman", tag: "Aceleradora UX Woman · Nueva York" },
 };
 
 export const MSK_COPY: Record<Lang, MskCopy> = { en, es };

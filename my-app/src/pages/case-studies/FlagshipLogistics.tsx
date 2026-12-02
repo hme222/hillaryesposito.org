@@ -4,6 +4,7 @@ import { useLanguage } from "../../app/LanguageContext";
 import CaseStudyChapters, { CaseStudyChapter, chapterLabel } from "../../components/flagship/CaseStudyChapters";
 import EvidenceField from "../../components/flagship/EvidenceField";
 import ResultLine from "../../components/flagship/ResultLine";
+import RestockRange from "../../components/flagship/RestockRange";
 import LogisticsMechanism from "../../components/LogisticsMechanism";
 import LogisticsMoveMap from "../../components/LogisticsMoveMap";
 import OrderStatusBoard from "../../components/flagship/OrderStatusBoard";
@@ -12,7 +13,7 @@ import CartoField from "../../components/riso/CartoField";
 import SpanishCaseStudy from "../../components/SpanishCaseStudy";
 import { LOGISTICS_ES } from "../../data/spanishCaseStudies";
 import useFlagshipReveal from "../../hooks/useFlagshipReveal";
-import usePageTitle from "../../hooks/usePageTitle";
+import usePageTitle, { PAGE_TITLES } from "../../hooks/usePageTitle";
 import "../../styles/riso-page.css";
 import "../../styles/flagship-case-study.css";
 
@@ -47,7 +48,7 @@ const MOVES: { n: string; title: string; finding: string; change: React.ReactNod
     n: "01",
     title: "Moved the warehouse closer",
     finding: "Every supply delivery started too far from the aid stations.",
-    change: <>I planned and tracked the move of $2M in supplies. We moved the most essential supplies first, and I split the team so every aid station kept getting supplies during the move.</>,
+    change: <>I chose to move the warehouse into the combat zone, next to my own team, so we could oversee it directly. That put it at more risk. I accepted the risk so the most vulnerable sites got supplies in 1–2 weeks. Then I planned and tracked the move of $2M in supplies, essentials first, and split the team so every aid station kept getting supplies.</>,
   },
   {
     n: "02",
@@ -65,7 +66,7 @@ const MOVES: { n: string; title: string; finding: string; change: React.ReactNod
 
 export default function FlagshipLogistics() {
   const { lang } = useLanguage();
-  usePageTitle("Medical Logistics: Army Operations Case Study", lang !== "es");
+  usePageTitle(PAGE_TITLES.logistics, lang !== "es");
   const rootRef = useRef<HTMLElement>(null);
   useFlagshipReveal(rootRef);
 
@@ -96,10 +97,10 @@ export default function FlagshipLogistics() {
           <div className="rp-clearing">
             <h1 className="rp-h1">Service design for U.S.{"\u00a0"}Army <span className="rp-keep">medical supply</span>, cutting resupply from months to{"\u00a0"}weeks</h1>
             <p className="rp-sub">
-              On an Army National Guard deployment to Iraq and two neighboring countries, I was in charge of medical supplies for seven aid stations, where wounded soldiers are treated first. When I arrived, restocking them took 1–2 months. I made the case to move our warehouse closer, then planned and tracked the move.
+              On an Army National Guard deployment to Iraq and two neighboring countries, I was in charge of medical supplies for seven aid stations, where wounded soldiers are treated first. When I arrived, restocking them took 1–2 months. I proposed moving our warehouse closer. My boss and my boss’s boss objected at first: they needed the logistics details. I presented a full plan with the numbers, and they approved it.
             </p>
             {/* Interview-sourced human line (Better Stories pass, 2026-11-10); source: design-docs/case-study-stories. */}
-            <p className="rp-humanLine">I was in charge of getting rabies vaccines to three countries. Once, I delivered them myself.</p>
+            <p className="rp-humanLine">I was in charge of getting rabies vaccines to three countries. Once, when my team was burned out, I delivered them myself.</p>
             <dl className="rp-heroEvidence" aria-label="My role at a glance">
               <div><dt>Role</dt><dd>Medical logistics officer · led the warehouse move and station restocking</dd></div>
             </dl>
@@ -119,6 +120,7 @@ export default function FlagshipLogistics() {
         text={"Restocking then took 1–⁠2 weeks, according to my Officer Evaluation Report."}
         source="My Officer Evaluation Report is the Army’s written review of my work."
       />
+      <section className="rp-section"><div className="rp-wrap"><RestockRange /></div></section>
 
       <section className="rp-cinema fp-cinema" id="log-brief" aria-labelledby="log-brief-title" data-evidence="true">
         <div className="rp-cinema__sticky">
@@ -187,9 +189,9 @@ export default function FlagshipLogistics() {
         title="Supplies arrived faster and cost less."
         disclaimer="All three numbers come from my Officer Evaluation Report. Records of how and over what time they were measured were not kept."
         metrics={[
-          { tag: "Warehouse move", n: "1–\u20602\u00a0wk", label: "to restock medical supplies after the warehouse moved closer, down from 1–2 months · about 85% faster, my estimate" },
+          { tag: "Warehouse move", n: "1–\u20602\u00a0wk", label: "to restock medical supplies after the warehouse moved closer, down from 1–2 months · about 85% faster" },
           { tag: "Order tracker", n: "60%", label: "less spending, with supplies still on hand, once stations could see their orders and stopped ordering too much or running out" },
-          { tag: "Shared process", n: "15%", label: "more efficient delivery of critical supplies after we set up one shared way to communicate. My estimate." },
+          { tag: "Shared process", n: "15%", label: "more efficient delivery of critical supplies after we set up one shared way to communicate." },
         ]}
         leadMetric
       /></div>

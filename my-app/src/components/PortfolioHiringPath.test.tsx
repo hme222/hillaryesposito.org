@@ -11,10 +11,13 @@ jest.mock("react-router-dom", () => ({
   useNavigate: () => jest.fn(),
 }), { virtual: true });
 
-jest.mock("../app/LanguageContext", () => ({
-  useLanguage: () => ({ lang: "en", setLang: jest.fn() }),
-  useT: () => (key: string) => key,
-}));
+jest.mock("../app/LanguageContext", () => {
+  const { translate } = jest.requireActual("../i18n/strings");
+  return {
+    useLanguage: () => ({ lang: "en", setLang: jest.fn() }),
+    useT: () => (key: string) => translate("en", key),
+  };
+});
 
 class ObserverStub {
   observe() {}
@@ -94,7 +97,7 @@ describe("healthcare product designer hiring path", () => {
     expect(selected.getAttribute("aria-labelledby")).toBe("recruiter-panel-selected-title");
   });
 
-  it("keeps Email, résumé, and a selectable address together in Home Contact", async () => {
+  it("leads with MSK and its attributed result in Selected work", async () => {
     await act(async () => root.render(<RisoHome />));
 
     const workRows = Array.from(
@@ -109,6 +112,10 @@ describe("healthcare product designer hiring path", () => {
       "/case-study/logistics",
       "https://hme222.github.io/MTA_Accessibility_Trip_Planning/",
     ]);
+    const result = container.querySelector(".rp-index__result");
+    expect(result?.closest("a")?.getAttribute("href")).toBe("/case-study/msk");
+    expect(result?.textContent).toContain("The hospital built it");
+    expect(result?.querySelector("strong")?.textContent).toBe("staff no longer had to wait for a scan.");
 
     // The "Building a tool..." contact section was removed from Home on
     // 2026-11-24; the email, copy button and links live in the footer, and the

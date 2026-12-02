@@ -11,15 +11,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = process.env.PORTFOLIO_BUILD_DIR
   ? resolve(process.env.PORTFOLIO_BUILD_DIR)
   : join(ROOT, "my-app", "build");
-const ROUTES = [
-  "about",
-  "case-study/grove",
-  "case-study/msk",
-  "case-study/mobbin",
-  "case-study/logistics",
-  "case-study/ux-woman",
-  "case-study/knowunity",
-];
+const ROUTES = JSON.parse(
+  readFileSync(join(ROOT, "my-app", "src", "seo", "routeMeta.json"), "utf8"),
+).routes.map((route) => route.path);
 
 function assets(html) {
   return [...html.matchAll(/(?:src|href)="\/static\/(?:js|css)\/([^"?]+)"/g)]

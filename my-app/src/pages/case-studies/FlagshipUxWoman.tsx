@@ -10,7 +10,7 @@ import RisoDefs from "../../components/riso/RisoDefs";
 import SpanishCaseStudy from "../../components/SpanishCaseStudy";
 import { UXWOMAN_ES } from "../../data/spanishCaseStudies";
 import useFlagshipReveal from "../../hooks/useFlagshipReveal";
-import usePageTitle from "../../hooks/usePageTitle";
+import usePageTitle, { PAGE_TITLES } from "../../hooks/usePageTitle";
 import "../../styles/riso-page.css";
 import "../../styles/flagship-case-study.css";
 import CaseMore from "../../components/CaseMore";
@@ -88,7 +88,7 @@ const MIDTERM: CaseStudyReelData = {
 
 export default function FlagshipUxWoman() {
   const { lang } = useLanguage();
-  usePageTitle("UX Woman: Healthcare Research Case Study", lang !== "es");
+  usePageTitle(PAGE_TITLES.uxWoman, lang !== "es");
   const rootRef = useRef<HTMLElement>(null);
   useFlagshipReveal(rootRef);
 
@@ -184,7 +184,7 @@ export default function FlagshipUxWoman() {
           <p className="rp-kicker">{chapterLabel(CHAPTERS, "uxwoman-research")}</p>
           <h2 className="rp-title">Six themes came out of the interviews.</h2>
           {/* Hillary's own line linking the themes to the guide (2026-11-16, R7). */}
-          <p className="rp-lede">While learning about denials and prior authorizations (when insurance has to approve care first), I saw that some Medicaid rule changes could leave patients without coverage within the next year. I want to help the staff who guide patients through those changes.</p>
+          <p className="rp-lede">In the interviews, people told me that switching insurance providers affected care. Later I read the public rules and saw a federal law changing how these programs run. I worried people would lose coverage. So I chose public insurance (Medicaid) and set aside private insurance and hospitals’ problems with prior authorizations (when insurance has to approve care first). I built a guide from New York’s Medicaid work-requirement letter, alone. A few healthcare admins and providers are helping me vet it.</p>
           {/* Interview-sourced human line (Better Stories pass, 2026-11-10); moved here from the hero 2026-11-17. */}
           <p className="rp-humanLine">A hospital leader told me: AI (artificial intelligence) helps hospitals prepare, and insurers deny.</p>
           <ol className="fp-themes rp-reveal">

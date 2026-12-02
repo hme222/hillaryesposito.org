@@ -111,3 +111,68 @@ A senior hospital leader described a larger-scale trend at his hospital: AI made
 easier for hospitals to prepare patient information, and it also helped insurers deny
 more cases that normally do not get denied. (Single-source; attribute; do not state as
 fact.)
+
+---
+
+## Decision-story interview — 2026-11-30 (lens: "show how you think"; why the letter)
+
+Raw answers, verbatim first. Nothing below is site copy; it needs her approval.
+
+**Q1 (why narrow from prior authorizations to one New York Medicaid letter; who or what pointed to it):**
+
+**A (verbatim):** "In my interviews, there were conversations surrounding changing insurance providers that impacted care, I looked up some of the public regulations later  and realized the Big beautiful Bill impacted some of these programs and how they were run and wanted to see if future changes would create a loss of coverage, which lead me to helping create some medicaid support documentation for the work requirement."
+
+**Captured:**
+- Trigger came from the interviews: conversations about changing insurance providers, and that change affecting care.
+- Afterwards she read public regulations herself and connected it to the "Big Beautiful Bill" changing how some of these programs run.
+- Her question became: would future changes cause people to lose coverage?
+- That led her to help create Medicaid support documentation for the work requirement.
+- NEW fact vs. the live page: the guide's subject is the Medicaid **work requirement**. The page says "one public New York Medicaid letter" and does not name the work requirement. TODO: confirm the letter is the work-requirement notice.
+- NEW: "helping create". TODO: who else made it (her alone, or with someone)? The page says "Solo researcher and designer".
+- Not cited on the page yet: the law's name. Any site mention needs a public source link, not her paraphrase.
+- Still open from the lens: what she set aside by dropping prior authorizations.
+
+**Q1b (is the letter the work-requirement notice?):**
+
+**A (verbatim):** "yes its the work-requirement notice it's built off of."
+
+**Captured:** CONFIRMED. The guide is built off the New York Medicaid work-requirement notice. Resolves the TODO above. Still open: who "helping create" includes; what she left behind from the prior-authorization work.
+
+**Q1c (who made the documentation?):**
+
+**A (verbatim):** "I made it alone, but have a few healthcare admin/providers helping me vet it"
+
+**Captured:**
+- She made it alone. "Solo researcher and designer" stays accurate.
+- NEW: a few healthcare admins/providers are vetting it (present tense, so ongoing). This is expert review, not reader testing. The page's "nothing tested with readers yet" can stay true alongside it.
+- TODO before any site use: is the vetting under way now or finished, and has any vetter's feedback changed the guide yet?
+
+**Q1d (trade-off: what was left behind from the prior-authorization work?):**
+
+**A (verbatim):** "I focused in on public insurance, vs. private insurance and how to support hospitals with their PA issues"
+
+**Captured:**
+- The trade-off: she chose public insurance (Medicaid) over private insurance, and over supporting hospitals with their prior-authorization (PA) issues.
+- The audience moved from hospitals' PA problems to people at risk of losing public coverage, with the guide built from the work-requirement notice.
+- The why, as she gave it in Q1: the coverage-loss risk from the policy changes. TODO: confirm she sees it as the reason. Do not merge Q1 and Q1d into one causal sentence without her OK.
+
+**Q1e (was coverage loss the reason for public over private/PA?):**
+
+**A (verbatim):** "yes, losing coverage was the reason, also helping hospitals get updated information in real-time"
+
+**Captured:**
+- CONFIRMED: losing coverage was the reason. Resolves the Q1d TODO; Q1 and Q1d can now be joined causally.
+- NEW second reason: helping hospitals get updated information in real time.
+- AMBIGUOUS, TODO: real-time updates about what? Medicaid and work-requirement rule changes, or a patient's coverage status? Does the current guide do this, or is it a goal? The page must not claim the guide gives real-time updates until she answers.
+
+---
+
+## Instructor feedback reframe — 2026-11-30
+
+Source: instructor feedback PDF (~/Downloads/UX_Woman_Feedback.pdf). Decisions are Hillary's, made in session.
+
+- **Framing (her pick):** follow the instructor. Rebuild the page around the six staff interviews, one hypothesis, and the staff status sheet as the main concept. The patient guide becomes a "second idea" pointer. Coverage-loss stakes (475,000+, NY DOH) stay in the opening. Supersedes the patient-guide-first lede applied earlier today (item 10); that line gets reworked in the rebuild.
+- **Hypothesis (her pick):** "Once a request leaves your hands, staff can't see where it is or who acts next." Basis: 4 of 6 described a request waiting on another team or getting lost (P3, P4, P5, P6). The direct "who owns it" evidence is 2 of 6 (P3, P5). Present it as a hypothesis, never as validated. See the evidence table in ux-woman-ownership-analysis.md.
+- **Quotes (her pick):** paraphrase by role, no quotation marks. Five of six records are cleaned notes, not verbatim, and the P6 transcript line hasn't been checked against the recording.
+- **Status sheet:** no sketches exist. She chose a live sketch session (2026-11-30). The page must date it as this session's work, not present it as past process. The earlier text-only ancestors are real "what else I considered": the missing-information handoff receipt, status-meaning cards, the concierge exception brief, and the open-loop card (research folder, 2026-10-11 and 10-13).
+- **Fact fix:** the page says two interviewees are outside New York; the notes suggest at least three (P2 CA, P3 NC area, P4 likely CA). TODO: confirm with Hillary before changing.

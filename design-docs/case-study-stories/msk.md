@@ -490,3 +490,61 @@ EN and ES (ES is my translation, unreviewed): hero summary, the "paper ritual" s
 
 ### Applied to the site — 2026-11-16
 Removed the "What I got wrong" line from the EMR filing item: EN (`FlagshipMSK.tsx`, `mskCaseStudy.ts`), ES (`mskCaseStudy.ts`, `spanishCaseStudies.ts`), and the Ask knowledge entry `en:msk-redesigns:4`. No replacement written. "What happened after I left that role" is unchanged; it is still accurate.
+
+---
+
+## Decision-story interview — 2026-11-30 (lens: "show how you think"; pushback and trade-off)
+
+Raw answers, verbatim first. Nothing below is site copy; it needs her approval.
+
+**Q2 (in the pitch, who pushed back and on what; what did you give up to get it approved?):**
+
+**A (verbatim):** "IT and finance pushed back to create my workflow but requiring a new job to oversee, so I gave up time for it to be in production when those requirements were met"
+
+**Captured:**
+- Who pushed back: IT and finance. NEW: finance is named for the first time; earlier notes named only IT priorities and funding.
+- On what: the workflow needed a new job, a permanent role to oversee it. This matches the 2026-11-16 answer ("funding for hiring a permanent role").
+- Her trade-off: she gave up time. The change waited to reach production until those requirements (the funding and the role) were met.
+- Fits the live page's "plan needed funding for a permanent role" paragraph. Today that paragraph has no pushback and no trade-off.
+- Wording to confirm before site use: "pushed back to create my workflow" reads as pushing back on *creating* it while it required a new hire, not opposing the idea itself. TODO: confirm.
+
+Pending from the same session (do not apply until she approves the 2026-11-30 content-writer draft): replace "built it as I pitched it" with her "prepped; it changed after I left" account. TODO: when funding came, had she moved to another MSK role (trainer) or left MSK?
+
+**Q2b (did IT and finance object to the idea, or only to building it while it needed a new hire?):**
+
+**A (verbatim):** "they loved the idea, just needed a new hire to oversee"
+
+**Captured:** CONFIRMED. IT and finance liked the idea; the only objection was that it needed a new hire to oversee it. Resolves the Q2 wording TODO. Copy must not call it "resistance" to the idea; the pushback was the hire, and her trade-off was waiting.
+
+**Q7 (did the training groups run every week? When funding came, had she moved roles or left MSK?):**
+
+**A (verbatim):** "there were some gaps, the number is accurate. I moved onto my Admin role at msk"
+
+**Captured:**
+- CONFIRMED: ~2,000 trained is accurate. The groups of ~30 did not run every week ("some gaps"), so the stated basis on the page ("about one group of 30 a week for two years") overstates the cadence. Copy should keep ~2,000 and soften the basis, e.g. "groups of about 30, most weeks, over two years". Wording needs her OK.
+- CONFIRMED: when funding came, she had moved to her Admin role at MSK. She did not leave MSK.
+- Resolves the content-writer's weak line: "The funding came after I'd left my own role" → after she'd moved to her admin role at MSK.
+- Role order to check before copy (do not resolve silently): the file header lists Office Coordinator, Administrative Assistant, Trainer/Specialist. The page says she saw it live "while training new employees". TODO: confirm the order (pitch as Office Coordinator → Admin when funded → Trainer when she saw it live?).
+
+**Q7b (role order: pitched as Office Coordinator → funded while in the Admin role → saw it live as a Trainer?):**
+
+**A (verbatim):** "yes that's right"
+
+**Captured:** CONFIRMED role order: pitched as Office Coordinator; funded while she was in her Admin role; saw it live later as a Trainer. Resolves the Q7 TODO.
+
+**Q8 (across any project, what surprised you?):**
+
+**A (verbatim):** "I noticed small changes to material content could make a big difference on how it's received for the entire class learning as adults"
+
+**Captured:**
+- The surprise, from her training role (Chapter 3, Trainer): small changes to the material could make a big difference in how the whole class of adult learners received it.
+- Connects to the Chapter 3 note (the 5-minute trivia warm-up "classes responded well to it"), but she did not name that example here. TODO: ask for one specific change; don't assume it was the trivia warm-up.
+- Possible use: the training chapter (currently little on the page). The About page lens asked what connects her to the work. Don't place it without her OK.
+
+**Q8b (one specific change to the material, and how the room reacted?):**
+
+**A (verbatim):** "yes we made a shift on how we graded material and it was recieved well"
+
+**Captured:**
+- Specific change: a shift in how the material was graded. It was received well.
+- "we", so a team change. TODO: her part in it, and what the grading shift was (from what to what).

@@ -462,7 +462,7 @@ select:focus-visible {
   background: none;
   color: var(--muted);
   font-family: var(--font-head);
-  font-size: var(--ts-body);   /* 16px: the same as body text and "Open to work" (2026-11-24) */
+  font-size: var(--fs-body);   /* 16px: the same as body text and "Open to work" (2026-11-24) */
   font-weight: 500;
   letter-spacing: normal;
   text-transform: none;
@@ -507,7 +507,7 @@ select:focus-visible {
   }
   .nav-dock__item {
     padding: 0.4rem 0.45rem;
-    font-size: var(--ts-label);
+    font-size: var(--fs-body);
     gap: 0.3rem;
   }
   .nav-dock__item--home {
@@ -538,7 +538,7 @@ select:focus-visible {
   }
   .nav-dock__item {
     padding: 0.3rem 0.22rem;
-    font-size: 0.76rem;
+    font-size: var(--fs-body);
     gap: 0.18rem;
   }
   .nav-dock__item--home {
@@ -601,7 +601,7 @@ select:focus-visible {
   background: none;
   color: var(--fg);
   font-family: var(--font-head);
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   font-weight: 500;
   text-align: left;
   /* The ES theme row ("Cambiar a modo oscuro") must stay one line at 390px -
@@ -660,7 +660,7 @@ select:focus-visible {
   padding: 2rem;
   border-left: 4px solid var(--olive-2);
   border-radius: 10px;
-  font-size: var(--ts-lead);
+  font-size: var(--fs-body);
   font-weight: 600;
   color: var(--fg);
   border-top: 1px solid var(--border);
@@ -699,7 +699,7 @@ select:focus-visible {
   overflow-x: clip;
 }
 .case-study h1 {
-  font-size: 3.5rem;
+  font-size: var(--fs-large);
   font-weight: 700;
   line-height: 1.1;
   margin-bottom: 1rem;
@@ -710,7 +710,7 @@ select:focus-visible {
 }
 .case-study .meta {
   color: var(--muted);
-  font-size: var(--ts-lead);
+  font-size: var(--fs-body);
   margin-bottom: 2rem;
   font-style: italic;
 }
@@ -718,20 +718,20 @@ select:focus-visible {
   margin-bottom: 3rem;
 }
 .case-study h2 {
-  font-size: 2.2rem;
+  font-size: var(--fs-large);
   color: var(--olive-2);
   margin: 3rem 0 1.5rem;
   font-weight: 700;
 }
 .case-study h3 {
-  font-size: 1.6rem;
+  font-size: var(--fs-large);
   color: var(--fg);
   margin: 2rem 0 1rem;
   font-weight: 600;
 }
 .case-study p,
 .case-study li {
-  font-size: var(--ts-lead);
+  font-size: var(--fs-body);
   color: var(--fg);
   margin-bottom: 1.25rem;
   line-height: 1.9;
@@ -801,7 +801,7 @@ select:focus-visible {
   padding: 56px 0;
 } /* Title should match your brand gradient language */
 .about-life-title {
-  font-size: 1.75rem;
+  font-size: var(--fs-large);
   font-weight: 600;
   margin-bottom: 1.25rem;
 }
@@ -938,11 +938,11 @@ textarea::placeholder {
     box-sizing: border-box;
   }
   .case-study .meta {
-    font-size: var(--ts-body);
+    font-size: var(--fs-body);
     overflow-wrap: anywhere;
   }
   .case-study h1 {
-    font-size: clamp(2.5rem, 13vw, 3.1rem);
+    font-size: var(--fs-large);
   }
 }
 
@@ -964,7 +964,7 @@ textarea::placeholder {
 }
 .case-study-loader__label {
   margin: 0 0 1rem;
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   letter-spacing: 0.04em;
 }
 .case-study-loader__bar {
@@ -1063,7 +1063,7 @@ textarea::placeholder {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--shell-sans);
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   letter-spacing: 0;
   font-weight: 700;
   color: var(--muted);
@@ -1086,7 +1086,7 @@ textarea::placeholder {
   margin: 0;
   font-family: var(--shell-sans);
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: var(--fs-body);
   line-height: 1.08;
   letter-spacing: -0.018em;
   color: var(--fg);
@@ -1125,7 +1125,7 @@ textarea::placeholder {
 }
 .recruiter-panel__label {
   font-family: var(--shell-sans);
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   letter-spacing: 0;
   font-weight: 700;
   color: var(--rp-coral);
@@ -1150,7 +1150,7 @@ textarea::placeholder {
   border: 1px solid var(--border);
   border-radius: 2px;
   padding: 0.36rem 0.7rem;
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   letter-spacing: 0.03em;
   color: var(--muted);
 }
@@ -1185,7 +1185,7 @@ textarea::placeholder {
   grid-column: 2;
   align-self: center;
   color: var(--rp-coral);
-  font-size: var(--ts-lead);
+  font-size: var(--fs-body);
   transition: transform 0.25s ease;
 }
 .recruiter-panel__project:hover {
@@ -1199,13 +1199,13 @@ textarea::placeholder {
   font-family: var(--shell-sans);
   font-weight: 800;
   color: var(--fg);
-  font-size: var(--ts-body);
+  font-size: var(--fs-body);
   letter-spacing: -0.01em;
 }
 .recruiter-panel__project span {
   grid-column: 1;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   line-height: 1.45;
 }
 .recruiter-panel__actions {
@@ -1216,7 +1216,7 @@ textarea::placeholder {
 .recruiter-panel__email {
   margin: 1rem 0 0;
   font-family: var(--shell-sans);
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   color: var(--muted);
 }
 .recruiter-panel__email a {
@@ -1240,7 +1240,7 @@ textarea::placeholder {
   text-decoration: none;
   font-family: var(--shell-sans);
   font-weight: 700;
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   letter-spacing: 0;
   border: 1px solid var(--border);
   color: var(--fg);
@@ -1338,20 +1338,20 @@ textarea::placeholder {
 }
 
 .msk-dashboard-mockup--compact .msk-dashboard-mockup__eyebrow {
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   line-height: 1.45;
 }
 
 .msk-dashboard-mockup--compact .msk-dashboard-mockup__timestamp {
   max-width: 8rem;
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
 }
 
 .msk-dashboard-mockup--compact .msk-dashboard-mockup__row {
   grid-template-columns: 1fr 0.95fr 0.72fr;
   gap: 0.5rem;
   padding: 0.64rem 0.65rem;
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
 }
 
 .msk-dashboard-mockup--compact .msk-dashboard-mockup__row > :nth-child(2),
@@ -1362,7 +1362,7 @@ textarea::placeholder {
 .msk-dashboard-mockup--compact .msk-dashboard-status,
 .msk-dashboard-mockup--compact .msk-dashboard-action {
   padding: 0.22rem 0.38rem;
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
 }
 
 .msk-dashboard-mockup__topbar {
@@ -1377,7 +1377,7 @@ textarea::placeholder {
 .msk-dashboard-mockup__timestamp {
   margin: 0;
   color: var(--muted);
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1406,7 +1406,7 @@ textarea::placeholder {
   border-radius: 999px;
   background: color-mix(in srgb, var(--olive-2) 9%, transparent);
   color: var(--fg);
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -1442,7 +1442,7 @@ textarea::placeholder {
 .msk-dashboard-mockup__topbar .msk-dashboard-mockup__title {
   margin: 0.25rem 0 0;
   color: var(--fg);
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-size: var(--fs-body);
   line-height: 1.2;
 }
 
@@ -1459,7 +1459,7 @@ textarea::placeholder {
   border-radius: 999px;
   color: var(--muted);
   background: var(--surface-0);
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   font-weight: 700;
 }
 
@@ -1480,7 +1480,7 @@ textarea::placeholder {
   border-top: 1px solid var(--border);
   border-left: 3px solid transparent;
   color: var(--fg);
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   line-height: 1.3;
   transition: background-color var(--dur-fast) var(--ease-soft, ease);
 }
@@ -1518,7 +1518,7 @@ textarea::placeholder {
 .msk-dashboard-mockup__row--head {
   color: var(--muted);
   background: color-mix(in srgb, var(--olive-2) 7%, var(--surface-0));
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1532,7 +1532,7 @@ textarea::placeholder {
   padding: 0.26rem 0.5rem;
   border-radius: 999px;
   white-space: nowrap;
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   font-weight: 800;
 }
 
@@ -1560,7 +1560,7 @@ textarea::placeholder {
 }
 .msk-dashboard-mockup__mrn small {
   color: var(--muted);
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   font-weight: 500;
   letter-spacing: 0;
 }
@@ -1594,7 +1594,7 @@ textarea::placeholder {
   display: grid;
   gap: 0.3rem;
   color: var(--muted);
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   line-height: 1.45;
 }
 .msk-dashboard-mockup__legend b { color: var(--fg); font-weight: 700; }
@@ -1630,7 +1630,7 @@ textarea::placeholder {
   border-radius: 8px;
   background: var(--surface-0);
   color: var(--muted);
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -1689,7 +1689,7 @@ textarea::placeholder {
   border-radius: 0 0 8px 8px;
   background: var(--surface-0);
   color: var(--muted);
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   line-height: 1.45;
 }
 .msk-dashboard-mockup__legend--details .msk-dashboard-mockup__legendBody b { color: var(--fg); font-weight: 700; }
@@ -1700,7 +1700,7 @@ textarea::placeholder {
   border-radius: 10px;
   background: color-mix(in srgb, var(--olive-2) 8%, var(--surface-0));
   color: var(--muted);
-  font-size: var(--rp-type-floor, 0.8125rem);
+  font-size: var(--fs-small);
   line-height: 1.5;
 }
 
@@ -1838,7 +1838,7 @@ textarea::placeholder {
 
   .case-study .meta {
     display: block;
-    font-size: var(--ts-small);
+    font-size: var(--fs-small);
     line-height: 1.65;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -1916,20 +1916,20 @@ textarea::placeholder {
 
 
 body {
-  font-size: var(--type-body);
+  font-size: var(--fs-body);
 }.case-study h1 {
-  font-size: var(--type-hero-title);
+  font-size: var(--fs-large);
   line-height: var(--line-heading);
 }.case-study h2 {
-  font-size: var(--type-section-title);
+  font-size: var(--fs-large);
   line-height: 1.08;
 }.feature h3,
 .case-study h3 {
-  font-size: var(--type-card-title);
+  font-size: var(--fs-body);
   line-height: 1.18;
 }.case-study p,
 .case-study li {
-  font-size: var(--type-body);
+  font-size: var(--fs-body);
   line-height: var(--line-body);
 }.case-study .meta {
   max-width: var(--measure-tight);
@@ -1972,7 +1972,7 @@ select {
 .case-study .highlight {
   font-family: var(--font-editorial);
 }.case-study h2 {
-  font-size: var(--type-xl);
+  font-size: var(--fs-body);
   letter-spacing: var(--tracking-tight);
   line-height: 1.12;
 }
@@ -1996,3 +1996,16 @@ select {
 
 /* The settings trigger shows a word, not only an icon (2026-11-09). */
 .nav-settings__triggerLabel { font-size: inherit; font-weight: inherit; }
+
+/* Phones: the nav runs at body size (18px), so the word "Settings" would not fit the pill.
+   Keep it for screen readers; sighted visitors get the icon and the language code. */
+@media (max-width: 480px) {
+  .nav-settings__triggerLabel {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+}
+
+@media (max-width: 340px) {
+  .nav-dock__item { padding-inline: 0.1rem; gap: 0.1rem; }
+}

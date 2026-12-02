@@ -73,30 +73,34 @@ const LANE_ORDER: Lane[] = ["evidence", "front", "back", "support"];
 // label is now 13 units and long ones wrap to two lines inside taller nodes. The
 // canvas never draws narrower than W px (see .fp-blueprint__canvas svg), so on a
 // phone the drawing scrolls sideways at full size instead of shrinking.
-const W = 940;
-const PAD_L = 160;
+// 2026-12-01 (Hillary, three-size type scale): labels are 16 units and the drawing is
+// always painted at 1 unit = 1 px (see the svg's inline width), so they render at exactly
+// the 16px small size. The canvas is wider and taller to hold them; a narrow screen
+// scrolls sideways inside the labelled region.
+const W = 960;
+const PAD_L = 168;
 const PAD_R = 18;
-const NODE_H = 46;
-const TYPE = 13;
-const LINE = 16;
+const NODE_H = 64;
+const TYPE = 16;
+const LINE = 20;
 
 const LANE_Y: Record<Lane, number> = {
-  evidence: 30,
-  front: 104,
-  back: 196,
-  support: 290,
+  evidence: 34,
+  front: 140,
+  back: 262,
+  support: 384,
 };
 
-const VIS_LINE_Y = 175; // between frontstage and backstage
-const H = 352;
+const VIS_LINE_Y = 238; // between frontstage and backstage
+const H = 484;
 
 /** Each lane's band, top and bottom (2026-11-20: the lanes were faint 8% rules
  *  and read as one grey field). The front/back edge is the line of sight. */
 const LANE_BAND: Record<Lane, [number, number]> = {
-  evidence: [8, 90],
-  front: [90, VIS_LINE_Y],
-  back: [VIS_LINE_Y, 280],
-  support: [280, H - 6],
+  evidence: [8, 118],
+  front: [118, VIS_LINE_Y],
+  back: [VIS_LINE_Y, 370],
+  support: [370, H - 6],
 };
 
 function column(index: number, count: number) {
@@ -160,7 +164,7 @@ export default function MSKServiceBlueprint({ copy = MSK_COPY.en.blueprint, colu
   // coordinator has no signal. Columns 3 and 4 of the before path.
   const blindFrom = column(3, count);
   const blindTo = column(4, count);
-  const maxChars = Math.floor((colW - 18) / 7);
+  const maxChars = Math.floor((colW - 14) / 8.5);
 
   return (
     <div className="fp-blueprint">
@@ -193,7 +197,7 @@ export default function MSKServiceBlueprint({ copy = MSK_COPY.en.blueprint, colu
           itself stays aria-hidden; the key below says the same thing as text. */}
       <p className="fp-blueprint__swipe" aria-hidden="true">{copy.swipeHint}</p>
       <div className="fp-blueprint__canvas" role="region" aria-label={copy.canvasAria} tabIndex={0}>
-        <svg viewBox={`0 0 ${viewW} ${H}`} width="100%" style={{ minWidth: viewW }} role="presentation" focusable="false" aria-hidden="true">
+        <svg viewBox={`0 0 ${viewW} ${H}`} width={viewW} style={{ width: viewW, minWidth: viewW, maxWidth: "none" }} role="presentation" focusable="false" aria-hidden="true">
           {columns && (
             <defs>
               <clipPath id="bp-window">
@@ -255,7 +259,7 @@ export default function MSKServiceBlueprint({ copy = MSK_COPY.en.blueprint, colu
               />
               <text
                 x={blindFrom.x}
-                y={LANE_Y.back + NODE_H + 26}
+                y={LANE_Y.back + NODE_H + 30}
                 fontSize={TYPE}
                 fill="var(--coral)"
               >

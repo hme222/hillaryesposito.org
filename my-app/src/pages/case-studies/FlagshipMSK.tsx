@@ -17,7 +17,7 @@ import SpanishCaseStudy from "../../components/SpanishCaseStudy";
 import { MSK_ES } from "../../data/spanishCaseStudies";
 import { MSK_COPY } from "../../data/mskCaseStudy";
 import useFlagshipReveal from "../../hooks/useFlagshipReveal";
-import usePageTitle from "../../hooks/usePageTitle";
+import usePageTitle, { PAGE_TITLES } from "../../hooks/usePageTitle";
 import "../../styles/riso-page.css";
 import "../../styles/flagship-case-study.css";
 
@@ -108,7 +108,7 @@ const REDESIGNS: { n: string; title: React.ReactNode; finding: string; change: s
 
 export default function FlagshipMSK() {
   const { lang } = useLanguage();
-  usePageTitle("MSK: Clinical Systems Case Study", lang !== "es");
+  usePageTitle(PAGE_TITLES.msk, lang !== "es");
   const rootRef = useRef<HTMLElement>(null);
   useFlagshipReveal(rootRef);
 
@@ -300,7 +300,7 @@ export default function FlagshipMSK() {
       <section className="rp-section" id="msk-sustainment" data-language-anchor="msk-sustainment">
         <div className="rp-wrap">
           <h2 className="rp-title">What happened after I left that role.</h2>
-          <p className="rp-lede rp-reveal">IT was in the middle of a big overhaul, and the plan needed funding for a permanent role: someone to oversee the digital side of scanning and the EMR. IT approved it once funding came in and built it as I pitched it. I don’t know what changed behind the scenes. Later, while training new employees, I saw it in the live system.</p>
+          <p className="rp-lede rp-reveal">IT and finance loved the idea, but it needed a new hire to oversee the digital side of scanning and the EMR. IT was also in the middle of a big overhaul. So I gave up time: I worked through the design decisions with IT and UX ahead of time, and the build waited for funding. That came after I’d moved to my admin role at MSK. IT built it then. It changed from my pitch, and I didn’t know. Later, while training new employees, I saw it in the live system.</p>
           {/* Added 2026-10-22 (portfolio review, UXfolio 2026 ch. 4.3): the
               outcome is owner-reported and no post-launch measurement is
               known, so the page says what would have shown it. Hillary
@@ -345,7 +345,7 @@ export default function FlagshipMSK() {
         // the new employees she trained; the 20% is printing and scanning costs.
         metrics={[
           { n: "1 month", label: "early: the whole department certified before the original deadline, with no 4-month extension" },
-          { n: "~2,000", label: "new employees I trained on Epic, HIPAA, and compliance. My estimate: about one group of 30 a week for two years." },
+          { n: "~2,000", label: "new employees I trained on Epic, HIPAA, and compliance. My estimate: groups of about 30, most weeks, for two years." },
           { n: "20%", label: "lower printing and scanning costs in 2018–2019, from my review of the numbers with the head of the finance department; not attributed solely to this filing workflow" },
           { n: "~$1M/year", label: "projected paper savings in my Process Improvement Fair pitch, not measured savings" },
         ]}

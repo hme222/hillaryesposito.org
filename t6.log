@@ -1,0 +1,937 @@
+PASS src/components/Navbar.test.tsx (9.069 s)
+  ● Console
+
+    console.error
+      Error: Not implemented: navigation (except hash changes)
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at navigateFetch (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/window/navigation.js:76:3)
+          at exports.navigate (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/window/navigation.js:54:3)
+          at Timeout._onTimeout (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLHyperlinkElementUtils-impl.js:81:7)
+          at listOnTimeout (node:internal/timers:588:17)
+          at processTimers (node:internal/timers:523:7) undefined
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at navigateFetch (node_modules/jsdom/lib/jsdom/living/window/navigation.js:76:3)
+      at exports.navigate (node_modules/jsdom/lib/jsdom/living/window/navigation.js:54:3)
+      at Timeout._onTimeout (node_modules/jsdom/lib/jsdom/living/nodes/HTMLHyperlinkElementUtils-impl.js:81:7)
+
+PASS src/ask/server/sharedRateLimit.test.ts (9.169 s)
+PASS src/pages/case-studies/RisoGrove.ux-structure.test.tsx (12.073 s)
+  ● Console
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15
+          at processTicksAndRejections (node:internal/process/task_queues:105:5) undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+PASS src/components/ask/AskDialog.test.tsx
+  ● Console
+
+    console.error
+      Warning: validateDOMNesting(...): <div> cannot appear as a descendant of <p>.
+          at div
+          at CopyEmail (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/components/CopyEmail.tsx:14:37)
+          at p
+          at div
+          at div
+          at div
+          at dialog
+          at Modal (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/components/Modal.tsx:70:3)
+          at AskDialog (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/components/ask/AskDialog.tsx:88:35)
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at validateDOMNesting (node_modules/react-dom/cjs/react-dom.development.js:10849:7)
+      at createInstance (node_modules/react-dom/cjs/react-dom.development.js:10930:5)
+      at completeWork (node_modules/react-dom/cjs/react-dom.development.js:22226:28)
+      at completeUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26632:16)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26607:5)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at Immediate._onImmediate (node_modules/react/cjs/react.development.js:2641:13)
+
+PASS src/components/CopyEmail.test.tsx (13.522 s)
+PASS src/app/AppErrorBoundary.test.tsx
+PASS src/hooks/useCaseStudyChrome.test.tsx
+PASS src/components/flagship/CaseStudyVisualEchoes.test.tsx
+PASS src/components/NavSettingsPopover.test.tsx
+PASS src/components/PortfolioHiringPath.test.tsx (21.27 s)
+PASS src/ask/server/askHandler.test.ts
+PASS src/components/ask/AskBirdNav.test.tsx
+PASS src/components/Footer.test.tsx
+PASS src/app/AppRoutes.test.tsx (24.029 s)
+PASS src/ask/retrieval.eval.test.ts
+  ● Console
+
+    console.log
+      ask eval · in-scope top-3 hit 94.7% (71/75) · covered 100.0%
+        misses:
+        r08 "What did she do in the Army?" → en:resume-education:0, en:resume-summary:2, en:log-brief:0
+        r27 "How does Grove handle AI uncertainty?" → en:grove-research:0, en:notes-grove:0, en:grove-override:6
+        s12 "¿Qué es Grove?" → es:build:storybook, es:notes-grove:0, es:es-grove-decisions:0
+        b06 "What would she do differently with the portfolio?" → en:quote-portfolio:3, en:build:0, en:notes-msk:6
+        lowest groundings: s02 0.55, r28 0.62, s11 0.63, d02 0.66, r25 0.68, r27 0.68, r02 0.71, o14 0.71
+
+      at Object.<anonymous> (src/ask/retrieval.eval.test.ts:55:13)
+
+    console.log
+      ask eval · out-of-scope not-covered 100.0% of 16 · known lexical leaks (model gate): 1/1
+        o13 "¿Cuánto gana?" score=5.73 grounding=1.00 → es:es-grove-brief:1
+
+      at Object.<anonymous> (src/ask/retrieval.eval.test.ts:77:13)
+
+PASS src/components/flagship/CaseStudyChapters.test.tsx
+PASS src/components/Term.test.tsx
+PASS src/analytics/PortfolioAnalytics.test.tsx
+PASS src/i18n/strings.test.ts
+PASS src/hooks/useFlagshipReveal.timing.test.ts
+PASS src/app/ScrollToTop.test.tsx (12.061 s)
+  ● Console
+
+    console.error
+      Warning: The current testing environment is not configured to support act(...)
+
+    [0m [90m 38 |[39m   root [33m=[39m createRoot(container)[33m;[39m
+     [90m 39 |[39m   act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 40 |[39m     root[33m.[39mrender([33m<[39m[33mScrollToTop[39m [33m/[39m[33m>[39m)[33m;[39m
+     [90m    |[39m          [31m[1m^[22m[39m
+     [90m 41 |[39m   })[33m;[39m
+     [90m 42 |[39m }[33m;[39m
+     [90m 43 |[39m[0m
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom.development.js:25299:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27598:12)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at updateContainer (node_modules/react-dom/cjs/react-dom.development.js:28897:5)
+      at ReactDOMRoot.render (node_modules/react-dom/cjs/react-dom.development.js:29353:3)
+      at src/app/ScrollToTop.test.tsx:40:10
+      at act (node_modules/react/cjs/react.development.js:2512:16)
+      at visit (src/app/ScrollToTop.test.tsx:39:6)
+      at Object.<anonymous> (src/app/ScrollToTop.test.tsx:67:5)
+
+    console.error
+      Warning: The current testing environment is not configured to support act(...)
+
+    [0m [90m 52 |[39m
+     [90m 53 |[39m   afterEach(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 54 |[39m     act(() [33m=>[39m root[33m.[39munmount())[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 55 |[39m     container[33m.[39mremove()[33m;[39m
+     [90m 56 |[39m     scrollTo[33m.[39mmockRestore()[33m;[39m
+     [90m 57 |[39m     jest[33m.[39museRealTimers()[33m;[39m[0m
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom.development.js:25299:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27598:12)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at updateContainer (node_modules/react-dom/cjs/react-dom.development.js:28897:5)
+      at node_modules/react-dom/cjs/react-dom.development.js:29376:7
+      at flushSync (node_modules/react-dom/cjs/react-dom.development.js:26228:14)
+      at ReactDOMRoot.unmount (node_modules/react-dom/cjs/react-dom.development.js:29375:5)
+      at src/app/ScrollToTop.test.tsx:54:20
+      at act (node_modules/react/cjs/react.development.js:2512:16)
+      at Object.<anonymous> (src/app/ScrollToTop.test.tsx:54:8)
+
+    console.error
+      Warning: The current testing environment is not configured to support act(...)
+
+    [0m [90m 38 |[39m   root [33m=[39m createRoot(container)[33m;[39m
+     [90m 39 |[39m   act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 40 |[39m     root[33m.[39mrender([33m<[39m[33mScrollToTop[39m [33m/[39m[33m>[39m)[33m;[39m
+     [90m    |[39m          [31m[1m^[22m[39m
+     [90m 41 |[39m   })[33m;[39m
+     [90m 42 |[39m }[33m;[39m
+     [90m 43 |[39m[0m
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom.development.js:25299:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27598:12)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at updateContainer (node_modules/react-dom/cjs/react-dom.development.js:28897:5)
+      at ReactDOMRoot.render (node_modules/react-dom/cjs/react-dom.development.js:29353:3)
+      at src/app/ScrollToTop.test.tsx:40:10
+      at act (node_modules/react/cjs/react.development.js:2512:16)
+      at visit (src/app/ScrollToTop.test.tsx:39:6)
+      at Object.<anonymous> (src/app/ScrollToTop.test.tsx:73:5)
+
+    console.error
+      Warning: The current testing environment is not configured to support act(...)
+
+    [0m [90m 52 |[39m
+     [90m 53 |[39m   afterEach(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 54 |[39m     act(() [33m=>[39m root[33m.[39munmount())[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 55 |[39m     container[33m.[39mremove()[33m;[39m
+     [90m 56 |[39m     scrollTo[33m.[39mmockRestore()[33m;[39m
+     [90m 57 |[39m     jest[33m.[39museRealTimers()[33m;[39m[0m
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom.development.js:25299:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27598:12)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at updateContainer (node_modules/react-dom/cjs/react-dom.development.js:28897:5)
+      at node_modules/react-dom/cjs/react-dom.development.js:29376:7
+      at flushSync (node_modules/react-dom/cjs/react-dom.development.js:26228:14)
+      at ReactDOMRoot.unmount (node_modules/react-dom/cjs/react-dom.development.js:29375:5)
+      at src/app/ScrollToTop.test.tsx:54:20
+      at act (node_modules/react/cjs/react.development.js:2512:16)
+      at Object.<anonymous> (src/app/ScrollToTop.test.tsx:54:8)
+
+    console.error
+      Warning: The current testing environment is not configured to support act(...)
+
+    [0m [90m 38 |[39m   root [33m=[39m createRoot(container)[33m;[39m
+     [90m 39 |[39m   act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 40 |[39m     root[33m.[39mrender([33m<[39m[33mScrollToTop[39m [33m/[39m[33m>[39m)[33m;[39m
+     [90m    |[39m          [31m[1m^[22m[39m
+     [90m 41 |[39m   })[33m;[39m
+     [90m 42 |[39m }[33m;[39m
+     [90m 43 |[39m[0m
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom.development.js:25299:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27598:12)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at updateContainer (node_modules/react-dom/cjs/react-dom.development.js:28897:5)
+      at ReactDOMRoot.render (node_modules/react-dom/cjs/react-dom.development.js:29353:3)
+      at src/app/ScrollToTop.test.tsx:40:10
+      at act (node_modules/react/cjs/react.development.js:2512:16)
+      at visit (src/app/ScrollToTop.test.tsx:39:6)
+      at Object.<anonymous> (src/app/ScrollToTop.test.tsx:79:5)
+
+    console.error
+      Warning: The current testing environment is not configured to support act(...)
+
+    [0m [90m 52 |[39m
+     [90m 53 |[39m   afterEach(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 54 |[39m     act(() [33m=>[39m root[33m.[39munmount())[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 55 |[39m     container[33m.[39mremove()[33m;[39m
+     [90m 56 |[39m     scrollTo[33m.[39mmockRestore()[33m;[39m
+     [90m 57 |[39m     jest[33m.[39museRealTimers()[33m;[39m[0m
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom.development.js:25299:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27598:12)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at updateContainer (node_modules/react-dom/cjs/react-dom.development.js:28897:5)
+      at node_modules/react-dom/cjs/react-dom.development.js:29376:7
+      at flushSync (node_modules/react-dom/cjs/react-dom.development.js:26228:14)
+      at ReactDOMRoot.unmount (node_modules/react-dom/cjs/react-dom.development.js:29375:5)
+      at src/app/ScrollToTop.test.tsx:54:20
+      at act (node_modules/react/cjs/react.development.js:2512:16)
+      at Object.<anonymous> (src/app/ScrollToTop.test.tsx:54:8)
+
+    console.error
+      Warning: The current testing environment is not configured to support act(...)
+
+    [0m [90m 38 |[39m   root [33m=[39m createRoot(container)[33m;[39m
+     [90m 39 |[39m   act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 40 |[39m     root[33m.[39mrender([33m<[39m[33mScrollToTop[39m [33m/[39m[33m>[39m)[33m;[39m
+     [90m    |[39m          [31m[1m^[22m[39m
+     [90m 41 |[39m   })[33m;[39m
+     [90m 42 |[39m }[33m;[39m
+     [90m 43 |[39m[0m
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom.development.js:25299:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27598:12)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at updateContainer (node_modules/react-dom/cjs/react-dom.development.js:28897:5)
+      at ReactDOMRoot.render (node_modules/react-dom/cjs/react-dom.development.js:29353:3)
+      at src/app/ScrollToTop.test.tsx:40:10
+      at act (node_modules/react/cjs/react.development.js:2512:16)
+      at visit (src/app/ScrollToTop.test.tsx:39:6)
+      at Object.<anonymous> (src/app/ScrollToTop.test.tsx:84:5)
+
+    console.error
+      Warning: The current testing environment is not configured to support act(...)
+
+    [0m [90m 52 |[39m
+     [90m 53 |[39m   afterEach(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 54 |[39m     act(() [33m=>[39m root[33m.[39munmount())[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 55 |[39m     container[33m.[39mremove()[33m;[39m
+     [90m 56 |[39m     scrollTo[33m.[39mmockRestore()[33m;[39m
+     [90m 57 |[39m     jest[33m.[39museRealTimers()[33m;[39m[0m
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom.development.js:25299:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27598:12)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at updateContainer (node_modules/react-dom/cjs/react-dom.development.js:28897:5)
+      at node_modules/react-dom/cjs/react-dom.development.js:29376:7
+      at flushSync (node_modules/react-dom/cjs/react-dom.development.js:26228:14)
+      at ReactDOMRoot.unmount (node_modules/react-dom/cjs/react-dom.development.js:29375:5)
+      at src/app/ScrollToTop.test.tsx:54:20
+      at act (node_modules/react/cjs/react.development.js:2512:16)
+      at Object.<anonymous> (src/app/ScrollToTop.test.tsx:54:8)
+
+PASS src/components/ask/useBirdPose.test.tsx
+PASS src/styles/accentContrast.test.tsx
+PASS src/styles/mobileCaseOrientation.test.ts
+PASS src/components/LogisticsMoveMap.test.tsx (14.273 s)
+PASS src/pages/case-studies/FlagshipCaseStudies.a11y.test.tsx (63.716 s)
+  ● Console
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.play
+          at module.exports (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+          at HTMLVideoElementImpl.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+          at HTMLVideoElement.play (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/src/pages/case-studies/RisoGrove.tsx:150:19
+          at commitHookEffectListMount (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+          at commitPassiveMountOnFiber (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+          at commitPassiveMountEffects_complete (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+          at commitPassiveMountEffects_begin (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+          at commitPassiveMountEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+          at flushPassiveEffectsImpl (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+          at flushPassiveEffects (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+          at flushActQueue (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2667:24)
+          at recursivelyFlushAsyncActWork (/Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2633:9)
+          at /Users/hills_mac/Documents/portfolio_github/hme222.github.io/my-app/node_modules/react/cjs/react.development.js:2545:15 undefined
+
+    [0m [90m 148 |[39m     [36mconst[39m v [33m=[39m ref[33m.[39mcurrent[33m;[39m
+     [90m 149 |[39m     [36mif[39m (v [33m&&[39m [33m![39mprefers) {
+    [31m[1m>[22m[39m[90m 150 |[39m       [36mconst[39m p [33m=[39m v[33m.[39mplay()[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 151 |[39m       [36mif[39m (p [33m&&[39m [36mtypeof[39m p[33m.[39m[36mcatch[39m [33m===[39m [32m"function"[39m) p[33m.[39m[36mcatch[39m(() [33m=>[39m setPlaying([36mfalse[39m))[33m;[39m
+     [90m 152 |[39m     }
+     [90m 153 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLVideoElementImpl.play (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:118:5)
+      at HTMLVideoElement.play (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:145:60)
+      at src/pages/case-studies/RisoGrove.tsx:150:19
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+      at commitPassiveMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+      at commitPassiveMountEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+      at commitPassiveMountEffects (node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+      at flushPassiveEffectsImpl (node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+      at node_modules/react-dom/cjs/react-dom.development.js:26808:9
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+
+Test Suites: 26 passed, 26 total
+Tests:       233 passed, 233 total
+Snapshots:   0 total
+Time:        70.992 s
+Ran all test suites.

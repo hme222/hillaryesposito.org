@@ -56,7 +56,7 @@
 }
 .about-page .about-hero__caption {
   font-family: var(--label);
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   letter-spacing: .11em;
   text-transform: uppercase;
   color: var(--muted);
@@ -78,7 +78,7 @@
   padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1.1rem, 3vw, 1.7rem);
 }
 .about-page .about-hero-profile .rp-clearing .rp-h1 {
-  font-size: var(--ts-h1-about) !important;
+  font-size: var(--fs-large) !important;
   line-height: 1.08 !important;
 }
 @media (max-width: 760px) {
@@ -126,7 +126,7 @@
 .not-found__eyebrow {
   margin: 0 0 1rem;
   color: var(--olive-2);
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: .15em;
   line-height: 1.4;
@@ -136,7 +136,7 @@
   text-wrap: balance;
   margin: 0;
   font-family: var(--font-editorial);
-  font-size: clamp(2.7rem, 5vw, 5.5rem);
+  font-size: var(--fs-large);
   letter-spacing: -.036em;
   line-height: 1.0;
 }
@@ -152,7 +152,7 @@
   display: inline-flex;
   align-items: center;
   color: var(--fg);
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   text-decoration: none;
   text-underline-offset: .25em;
 }
@@ -170,7 +170,7 @@
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   text-align: start;
   text-underline-offset: .25em;
   cursor: pointer;
@@ -193,7 +193,7 @@
   margin: 0;
   color: inherit;
   opacity: .62;
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   letter-spacing: .04em;
 }
 /* Compact case-study credits in the closing band. */
@@ -209,7 +209,7 @@
   flex: 0 0 auto;
   margin: 0;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   letter-spacing: .12em;
   text-transform: uppercase;
   opacity: .6;
@@ -226,7 +226,7 @@
   padding: 0;
   list-style: none;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
 }
 
 @media (max-width: 700px) {
@@ -259,7 +259,7 @@
 }
 .site-footer--compact .site-footer__statement {
   text-wrap: balance;
-  font-size: clamp(2rem, 3.5vw, 3.7rem);
+  font-size: var(--fs-large);
 }
 
 .recruiter-panel {
@@ -291,7 +291,7 @@
      second breakpoint. */
   text-wrap: balance;
   font-family: var(--font-editorial);
-  font-size: var(--ts-lead);
+  font-size: var(--fs-body);
   letter-spacing: -.024em;
   line-height: 1.15;
 }
@@ -342,7 +342,7 @@
 .recruiter-panel__project-status {
   margin-top: .2rem;
   font-family: var(--shell-sans);
-  font-size: var(--ts-label) !important;
+  font-size: var(--fs-small) !important;
   line-height: 1.45 !important;
 }
 .recruiter-panel__project:first-child { border-top: 1px solid var(--border); }
@@ -370,7 +370,7 @@
   color: color-mix(in srgb, var(--olive-2) 22%, transparent);
   font-family: var(--shell-sans);
   font-weight: 800;
-  font-size: clamp(10rem, 29vw, 28rem);
+  font-size: var(--fs-hero);
   letter-spacing: -.03em;
   line-height: .7;
   transform: translateX(-.08em);
@@ -386,7 +386,7 @@
   margin: 0 0 1.25rem;
   font-family: var(--shell-sans);
   font-weight: 800;
-  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-size: var(--fs-large);
   letter-spacing: -.022em;
   line-height: .98;
 }
@@ -410,7 +410,7 @@
   align-items: center;
   color: var(--fg);
   font-family: var(--shell-sans);
-  font-size: .74rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -437,7 +437,7 @@
     align-items: start;
     gap: 3rem;
   }
-  .not-found__number { font-size: clamp(9rem, 50vw, 15rem); }
+  .not-found__number { font-size: var(--fs-hero); }
 }
 
 
@@ -445,7 +445,7 @@
   .site-footer__grid { grid-template-columns: 1fr; }
   .site-footer--compact .site-footer__grid { grid-template-columns: 1fr; }
   .site-footer__lead { grid-column: auto; }
-  .site-footer__statement { font-size: 2.65rem; }
+  .site-footer__statement { font-size: var(--fs-large); }
 }
 
 
@@ -465,7 +465,7 @@
    between levels wide enough that hierarchy does the work instead of color. */
 .about-page .about-hero-profile .rp-clearing { max-width: 46ch; }
 .about-page .about-hero-profile .rp-h1 {
-  font-size: clamp(2.2rem, 5.2vw, 4rem);
+  font-size: var(--fs-large);
   line-height: 1.03;
   letter-spacing: -.026em;
 }
@@ -478,7 +478,7 @@
 .site-footer__links a,
 .site-footer__links .site-footer__action {
   min-height: 44px; display: inline-flex; align-items: center;
-  font: 600 .8125rem/1.3 var(--shell-sans); color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  font: 600 var(--fs-small)/1.3 var(--shell-sans); color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
   text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
 }
 .site-footer__links a:hover,

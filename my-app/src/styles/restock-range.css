@@ -1,0 +1,36 @@
+/* RestockRange: before/after range bars. Red = what changed (the before state), ink = the result. */
+.rr { margin: 1.6rem 0 0; max-width: 46rem; }
+.rr__cap { font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); margin-bottom: .8rem; }
+.rr__plot { display: grid; gap: .9rem; }
+.rr__row, .rr__axis { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .9rem; align-items: center; }
+.rr__label { font-size: var(--fs-small); color: var(--ink); }
+.rr__track { position: relative; height: 26px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.rr__grid { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent); text-decoration: none; }
+.rr__bar { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--ink); transform-origin: left center; transition: filter .2s ease, transform .2s ease; }
+.rr__row:hover .rr__bar { filter: brightness(1.18); }
+.rr__bar.is-before { background: var(--coral); }
+.rr__val { position: absolute; top: 50%; transform: translate(.5rem, -50%); font-size: var(--fs-small); white-space: nowrap; color: var(--ink); }
+.rr__chip { display: inline-block; margin-left: .6rem; padding: .1rem .55rem; border-radius: 999px; font-style: normal; font-weight: 600; font-size: var(--fs-small); background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--ink); }
+.rr__ticks { position: relative; height: 1.1rem; border-top: 1px solid var(--hair); }
+.rr__ticks span { position: absolute; top: .2rem; transform: translateX(-50%); font-size: var(--fs-small); color: var(--ink-2); }
+.rr__unit { margin: -.4rem 0 0 calc(8.5rem + .9rem); font-size: var(--fs-small); color: var(--ink-2); }
+.rr__note { margin-top: .8rem; font-size: var(--fs-small); color: var(--ink-2); max-width: 40rem; }
+@media (max-width: 520px) {
+  .rr__row, .rr__axis { grid-template-columns: 1fr; gap: .25rem; }
+  .rr__axis .rr__label { display: none; }
+  .rr__unit { margin-left: 0; }
+  .rr__row { margin-bottom: 1.1rem; }
+  .rr__val { top: 100%; left: 0 !important; transform: none; margin-top: .25rem; }
+}
+
+/* Scroll-driven entrance: bars grow from the left, labels fade in after them.
+   Only where the browser supports it and motion is welcome; otherwise the finished chart shows. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rr__bar { animation: rr-grow linear both; animation-timeline: view(); animation-range: entry 15% cover 35%; }
+    .rr__row:nth-child(2) .rr__bar { animation-range: entry 30% cover 50%; }
+    .rr__val { animation: rr-fade linear both; animation-timeline: view(); animation-range: cover 30% cover 50%; }
+    @keyframes rr-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes rr-fade { from { opacity: 0; } to { opacity: 1; } }
+  }
+}

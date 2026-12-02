@@ -1,4 +1,5 @@
 import React from "react";
+import "../styles/logistics-mechanism.css";
 import { MSK_COPY, type MskCopy } from "../data/mskCaseStudy";
 
 type L = MskCopy["redesigns"]["mechanismLabels"];
@@ -14,24 +15,18 @@ type L = MskCopy["redesigns"]["mechanismLabels"];
  *
  * Decorative: the finding and change text sits beside each one, so these are
  * aria-hidden rather than repeating the same sentence to a screen reader.
+ *
+ * Redrawn 2026-12-01 (Hillary, three-size type scale): labels are real HTML text at 16px
+ * in sentence case, not SVG text that scaled down with the drawing. The shapes are plain
+ * HTML bars and dots, styled by logistics-mechanism.css (shared with LogisticsMechanism).
  */
 
-const INK = "currentColor";
-// Type audit 2026-11-19: labels were 6.6 to 7.5 units and rendered at 7.2 px on
-// a phone. They are now 11.5 units; with the svg capped at 22rem wide (see
-// .flagship-page--msk .fp-mechanism svg) that is about 15 px on desktop and
-// 12.5 px at 390 px.
-const T = 11.5;
-
-/** "BEFORE · LEGAL LANGUAGE" as two lines: the state, then what it means. */
-function Heading({ label, y, color }: { label: string; y: number; color: string }) {
+/** "BEFORE · LEGAL LANGUAGE" becomes "Before: legal language". */
+function tag(label: string): string {
   const [state, ...rest] = label.split(" · ");
-  return (
-    <text x="0" y={y} fontSize={T} fill={color}>
-      <tspan x="0" fontWeight="700" letterSpacing="1">{state}</tspan>
-      {rest.length > 0 && <tspan x="0" dy="14">{rest.join(" · ")}</tspan>}
-    </text>
-  );
+  const s = state.toLowerCase();
+  const head = s.charAt(0).toUpperCase() + s.slice(1);
+  return rest.length ? `${head}: ${rest.join(" · ").toLowerCase()}` : head;
 }
 
 function Certification({ l }: { l: L }) {
@@ -39,30 +34,28 @@ function Certification({ l }: { l: L }) {
   // timeline, which described a certification dashboard that was never built.
   // The actual work was a format change: dense legal prose rewritten into steps
   // a clinician could follow. So the drawing is the shape of that rewrite.
-  const before = [38, 45, 52, 59, 66];
-  const after = [
-    { y: 120, w: 96 },
-    { y: 136, w: 78 },
-    { y: 152, w: 88 },
-  ];
+  const before = [54, 48, 54, 46, 54];
+  const after = [62, 50, 56];
   return (
-    <svg viewBox="0 0 260 160" width="100%" role="presentation" focusable="false">
-      <Heading label={l.beforeProse} y={12} color="var(--coral)" />
-      {before.map((y, i) => (
-        <line key={y} x1="0" y1={y} x2={i % 2 === 0 ? 140 : 124} y2={y}
-          stroke="var(--coral)" strokeOpacity=".5" strokeWidth="3" />
-      ))}
-      <text x="150" y="56" fontSize={T} fill="var(--coral)">{l.denseBlock}</text>
-
-      <Heading label={l.afterSteps} y={90} color="var(--green)" />
-      {after.map((row, i) => (
-        <g key={row.y}>
-          <circle cx="3" cy={row.y} r="2.6" fill="var(--green)" />
-          <line x1="12" y1={row.y} x2={row.w} y2={row.y} stroke="var(--green)" strokeWidth="3" strokeOpacity=".55" />
-          <text x={row.w + 8} y={row.y + 4} fontSize={T} fill={INK} fillOpacity=".7">{`step ${i + 1}`}</text>
-        </g>
-      ))}
-    </svg>
+    <div className="lm">
+      <div className="lm__block is-before">
+        <p className="lm__tag">{tag(l.beforeProse)}</p>
+        <div className="lm__bar-stack">
+          {before.map((w, i) => <i key={i} className="lm__bar" style={{ width: `${w}%` }} />)}
+        </div>
+        <p className="lm__note">{l.denseBlock}</p>
+      </div>
+      <div className="lm__block is-after">
+        <p className="lm__tag">{tag(l.afterSteps)}</p>
+        {after.map((w, i) => (
+          <div className="lm__row" key={i}>
+            <i className="lm__dot" />
+            <i className="lm__bar lm__bar--after" style={{ width: `${w}%` }} />
+            <span className="lm__step">{`step ${i + 1}`}</span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -77,32 +70,31 @@ function Onboarding({ l }: { l: L }) {
   // the After as a footnote. It now draws both: one shared course, then a
   // separate path per group. No durations per group are drawn; none are known.
   const groups = ["new to the systems", "some exposure", "already fluent"];
-  const beforeY = [44, 62, 80];
-  const afterY = [138, 156, 174];
   return (
-    <svg viewBox="0 0 260 182" width="100%" role="presentation" focusable="false">
-      <Heading label={l.beforeCohort} y={12} color="var(--coral)" />
-      {groups.map((g, i) => (
-        <g key={`b-${g}`}>
-          <circle cx="4" cy={beforeY[i]} r="2.4" fill="var(--coral)" fillOpacity=".75" />
-          <text x="11" y={beforeY[i] + 4} fontSize={T} fill={INK} fillOpacity=".7">{g}</text>
-          <path d={`M126,${beforeY[i]} C144,${beforeY[i]} 146,62 162,62`} fill="none" stroke="var(--coral)" strokeOpacity=".7" strokeWidth="1.4" />
-        </g>
-      ))}
-      <line x1="162" y1="62" x2="236" y2="62" stroke="var(--coral)" strokeWidth="2" />
-      <circle cx="240" cy="62" r="3.2" fill="var(--coral)" />
-      <text x="172" y="80" fontSize={T} fill="var(--coral)">{l.sameStandard}</text>
-
-      <Heading label={l.afterCohort} y={106} color="var(--green)" />
-      {groups.map((g, i) => (
-        <g key={`a-${g}`}>
-          <circle cx="4" cy={afterY[i]} r="2.4" fill="var(--green)" />
-          <text x="11" y={afterY[i] + 4} fontSize={T} fill={INK} fillOpacity=".7">{g}</text>
-          <line x1="126" y1={afterY[i]} x2="232" y2={afterY[i]} stroke="var(--green)" strokeWidth="2" strokeOpacity=".75" />
-          <path d={`M227,${afterY[i] - 4} l6,4 l-6,4`} fill="none" stroke="var(--green)" strokeWidth="2" />
-        </g>
-      ))}
-    </svg>
+    <div className="lm">
+      <div className="lm__block is-before">
+        <p className="lm__tag">{tag(l.beforeCohort)}</p>
+        <div className="lm__merge">
+          <ul className="lm__groups">
+            {groups.map((g) => <li key={g}><i className="lm__dot" />{g}</li>)}
+          </ul>
+          <span className="lm__join" aria-hidden="true" />
+          <i className="lm__line is-dashed lm__line--solid" />
+          <i className="lm__dot" />
+        </div>
+        <p className="lm__note">{l.sameStandard}</p>
+      </div>
+      <div className="lm__block is-after">
+        <p className="lm__tag">{tag(l.afterCohort)}</p>
+        {groups.map((g) => (
+          <div className="lm__row lm__row--group" key={g}>
+            <i className="lm__dot" />
+            <span className="lm__group">{g}</span>
+            <i className="lm__line" />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -113,7 +105,7 @@ const MAP: Record<string, (props: { l: L }) => React.ReactElement> = {
 
 /**
  * @status: stable
- * @purpose: Renders one of two decorative before/after SVG diagrams (certification "02", onboarding "03", each drawing both its Before and its After) illustrating the MSK redesign mechanism, selected by the `n` prop; used on the MSK case study page. Pick this for a static before/after diagram — for actor-lane handoffs use MSKServiceBlueprint, for the interactive 3D version use MSKSystemMap. LogisticsMechanism is the same pattern re-implemented for the logistics case study, not shared — check before adding a third.
+ * @purpose: Renders one of two decorative before/after diagrams (shapes only, real 16px HTML text for every label) (certification "02", onboarding "03", each drawing both its Before and its After) illustrating the MSK redesign mechanism, selected by the `n` prop; used on the MSK case study page. Pick this for a static before/after diagram — for actor-lane handoffs use MSKServiceBlueprint, for the interactive 3D version use MSKSystemMap. LogisticsMechanism is the same pattern for the logistics case study; they share logistics-mechanism.css — check before adding a third.
  */
 export default function MSKMechanism({ n, labels = MSK_COPY.en.redesigns.mechanismLabels }: { n: string; labels?: L }) {
   const Diagram = MAP[n];

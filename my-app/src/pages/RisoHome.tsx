@@ -31,8 +31,8 @@ type WorkItem = {
 // The case studies, in the order they are read: the lead case first, then
 // the ones that show a different kind of evidence.
 // 2026-11-17 positioning (Hillary): healthcare and internal workflow tools
-// lead; consumer work follows as range. Mobbin hidden 2026-11-22 (Hillary):
-// route and page files stay, nothing links to it. design-docs/briefs/positioning.md.
+// lead; consumer work follows as range. Mobbin removed from the site
+// 2026-12-01 (Hillary). design-docs/briefs/positioning.md.
 const WORK: WorkItem[] = [
   { n: "01", titleKey: "home.proj.msk.title", subKey: "home.proj.msk.subtitle", descKey: "home.riso.mskDesc", path: "/case-study/msk" },
   { n: "02", titleKey: "home.proj.uxwoman.title", subKey: "home.proj.uxwoman.subtitle", descKey: "home.riso.uxwomanDesc", path: "/case-study/ux-woman" },
@@ -138,6 +138,10 @@ export default function RisoHome() {
   };
   const WORK_ITEMS: WorkIndexItem[] = WORK.map((work) => ({
     n: work.n, title: t(work.titleKey), sub: t(work.subKey), desc: t(work.descKey), to: work.path, external: work.path.startsWith("http"), visual: WORK_VISUALS[work.path],
+    result: work.path === "/case-study/msk" ? {
+      lead: t("home.riso.mskResultLead"),
+      outcome: t("home.riso.mskResultOutcome"),
+    } : undefined,
   }));
 
   return (

@@ -20,59 +20,31 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = process.env.PORTFOLIO_BUILD_DIR
   ? resolve(process.env.PORTFOLIO_BUILD_DIR)
   : join(ROOT, "my-app", "build");
-const ORIGIN = "https://www.hillaryesposito.com";
+// Per-route metadata lives in my-app/src/seo/routeMeta.json, which the SPA's
+// usePageTitle hook also reads, so the static shell and the hydrated page can't disagree.
+const META = JSON.parse(readFileSync(join(ROOT, "my-app", "src", "seo", "routeMeta.json"), "utf8"));
+const ORIGIN = META.origin;
+const PUBLIC_ROUTES = META.routes.map((route) => ({
+  ...route,
+  title: `${route.title} | ${META.siteName}`,
+}));
 
-const PUBLIC_ROUTES = [
-  {
-    path: "about",
-    title: "About | Hillary Esposito",
-    description:
-      "About Hillary Esposito: a product designer combining research rigor, systems thinking, consumer craft, and responsible AI judgment.",
-    image: "/assets/about/now.jpg",
-  },
-  {
-    path: "case-study/grove",
-    title: "Grove — Research-to-Scope Case Study | Hillary Esposito",
-    description:
-      "How a 37-person survey narrowed Grove, a functional plant-care prototype, from twelve features to three, with calmer interaction design and explicit AI judgment.",
-    image: "/assets/grove/grove1.png",
-  },
-  {
-    path: "case-study/msk",
-    title: "MSK — Clinical Systems Case Study | Hillary Esposito",
-    description:
-      "A healthcare systems case study: designing clearer operational workflows for more than 21,000 people at Memorial Sloan Kettering.",
-    image: "/assets/msk/mskcc-map.png",
-  },
-  {
-    path: "case-study/mobbin",
-    title: "Mobbin — UX Flow Documentation Case Study | Hillary Esposito",
-    description:
-      "A pattern study documenting more than 200 consumer app screens to understand onboarding, discovery, trust, and interaction craft.",
-    image: "/assets/mobbin/discover.jpg",
-  },
-  {
-    path: "case-study/logistics",
-    title: "Medical Logistics — Army Operations Case Study | Hillary Esposito",
-    description:
-      "A service design case study: directing medical resupply for 5,000+ soldiers across seven aid stations in three countries, where resupply went from 1–2 months to 1–2 weeks.",
-    image: "/assets/about/army.jpg",
-  },
-  {
-    path: "case-study/ux-woman",
-    title: "UX Woman — Healthcare Research Case Study | Hillary Esposito",
-    description:
-      "A healthcare research case study: six healthcare interviews and one adjacent HR interview point to a hypothesis about who owns the next step. No patient interviews yet; five pretotypes designed, none run.",
-    image: "/assets/about/now.jpg",
-  },
-  {
-    path: "case-study/knowunity",
-    title: "Knowunity — Voice Active Recall Case Study | Hillary Esposito",
-    description:
-      "A design-sprint case study: a voice active-recall prototype for Knowunity where a clean pass quotes the student's own words back as the proof. Recall is mocked.",
-    image: "/assets/knowunity/say-it-back-pass.jpg",
-  },
-];
+/** ProfilePage markup belongs on a page whose main focus is one person (Google's "About me" example). */
+function profilePageJsonLd(url) {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url,
+    mainEntity: {
+      "@type": "Person",
+      name: META.siteName,
+      jobTitle: "UX Designer and Researcher",
+      url: `${ORIGIN}/`,
+      image: `${ORIGIN}/assets/about/headshot.jpg`,
+      sameAs: ["https://www.linkedin.com/in/hillaryesposito/", "https://github.com/hme222"],
+    },
+  });
+}
 
 const ROUTES = PUBLIC_ROUTES;
 
@@ -105,6 +77,9 @@ for (const route of ROUTES) {
   html = setMeta(html, /<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${route.description}"/>`);
   html = setMeta(html, /<meta name="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${ORIGIN}${route.image}"/>`);
   html = setMeta(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}"/>`);
+  if (route.profilePage) {
+    html = html.replace("</head>", `  <script type="application/ld+json">${profilePageJsonLd(url)}</script>\n</head>`);
+  }
   if (route.robots) {
     html = setMeta(html, /<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="${route.robots}"/>`);
   }

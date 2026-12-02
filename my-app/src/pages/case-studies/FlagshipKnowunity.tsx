@@ -14,7 +14,7 @@ import SpanishCaseStudy from "../../components/SpanishCaseStudy";
 import { KNOWUNITY_BADGE_ASSET } from "../../data/knowunityBadge";
 import { KNOWUNITY_ES } from "../../data/spanishCaseStudies";
 import useFlagshipReveal from "../../hooks/useFlagshipReveal";
-import usePageTitle from "../../hooks/usePageTitle";
+import usePageTitle, { PAGE_TITLES } from "../../hooks/usePageTitle";
 import "../../styles/riso-page.css";
 import "../../styles/flagship-case-study.css";
 
@@ -124,7 +124,7 @@ const STEP_FRAME = [0, 1, 2, 3];
 export default function FlagshipKnowunity() {
   const { lang } = useLanguage();
   const t = useT();
-  usePageTitle("Knowunity: Say It Back Case Study", lang !== "es");
+  usePageTitle(PAGE_TITLES.knowunity, lang !== "es");
   const rootRef = useRef<HTMLElement>(null);
   useFlagshipReveal(rootRef);
 
@@ -282,7 +282,7 @@ export default function FlagshipKnowunity() {
         id="knowunity-outcomes"
         kicker={chapterLabel(CHAPTERS, "knowunity-outcomes")}
         languageAnchor="knowunity-outcomes"
-        title="Yummy Labs gave me a badge, and Knowunity reviewed it."
+        title="Yummy Labs gave me a badge. Knowunity loved my final video."
         intro="Next: a version that turns real speech into text, in front of students."
         disclaimer="Design-sprint prototype · the listening is faked: it can’t understand speech · not tested with students · not part of the real Knowunity app"
         metrics={[

@@ -28,7 +28,7 @@ export const GROVE_ES: SpanishCaseStudyData = {
       eyebrow: "Primera versión",
       title: "La primera versión intentaba hacer demasiado.",
       body: [
-        "Abría con publicaciones de otras personas y una misión, no con sus propias plantas. De marzo a mayo de 2026, la probé con cinco personas. Se atoraron justo ahí.",
+        "Abría con publicaciones de otras personas y una misión. De marzo a mayo de 2026, la probé con cinco personas. Desde las publicaciones, no encontraban sus propias plantas.",
         "Límite: las sesiones de prueba mostraron confusión, pero no guardé notas de cada tarea.",
       ],
     },
@@ -51,10 +51,10 @@ export const GROVE_ES: SpanishCaseStudyData = {
       anchor: "grove-decisions",
       chapter: "Siguiente",
       eyebrow: "Lo que sigue",
-      title: "El rediseño está planeado. Después, lo pruebo con personas.",
+      title: "El prototipo ahora abre con sus propias plantas. Lo demás está planeado.",
       body: [
-        "Estos son planes para el próximo prototipo, no pantallas terminadas.",
-        "Todavía no está construido: el rediseño pulido, las pantallas para momentos vacíos o de error, y una segunda ronda de pruebas.",
+        "Antes, abría con las publicaciones de otras personas. Los tres cambios de abajo todavía son planes.",
+        "Todavía no está construido: el resto del rediseño pulido, las pantallas para momentos vacíos o de error, y una segunda ronda de pruebas.",
       ],
       bullets: [
         "Recordatorios: cambiar las misiones insistentes y las publicaciones por un solo resumen tranquilo por la mañana.",
@@ -65,7 +65,6 @@ export const GROVE_ES: SpanishCaseStudyData = {
   ],
   otherProjects: [
     { title: "Proyecto de diseño de servicios para Memorial Sloan\u00a0Kettering Cancer\u00a0Center", desc: "MSK · Propuse la cola de archivo; TI y UX la construyeron.", path: "/case-study/msk" },
-    { title: "Documentación freelance de tres apps financieras para\u00a0Mobbin", desc: "Mobbin · Tres apps financieras, con las pantallas etiquetadas por tarea.", path: "/case-study/mobbin" },
     { title: "Sprint de diseño de 2.5 semanas con una startup de tecnología educativa, dirigido por Yummy\u00a0Labs", desc: "Knowunity · Prototipo de recuerdo activo por voz, de un sprint de diseño; recuerdo simulado.", path: "/case-study/knowunity" },
   ],
   close: {
@@ -166,7 +165,7 @@ export const MSK_ES: SpanishCaseStudyData = {
       eyebrow: "La prueba de verdad llegó después",
       title: "Lo que pasó después de que dejé ese puesto.",
       body: [
-        "TI estaba en medio de una gran renovación, y el plan necesitaba financiamiento para un puesto permanente: alguien que supervisara la parte digital del escaneo y del EMR. TI lo aprobó cuando llegó el financiamiento y lo construyó tal como lo propuse. No sé qué cambió por detrás. Más tarde, mientras capacitaba a nuevos empleados, lo vi en el sistema en uso.",
+        "A TI y a finanzas les encantó la idea, pero faltaba un puesto nuevo: alguien que supervisara la parte digital del escaneo y del EMR. TI también estaba en medio de una gran renovación. Así que cedí tiempo: resolví las decisiones de diseño con TI y UX por adelantado, y la construcción esperó el financiamiento. Llegó cuando yo ya había pasado a mi puesto de asistente administrativa en MSK. TI lo construyó entonces. Cambió respecto a mi propuesta, y yo no lo supe. Más tarde, mientras capacitaba a nuevos empleados, lo vi en el sistema en uso.",
         "Un desvío personal pasó a ser parte del sistema compartido. El curso en lenguaje sencillo logró que el área se certificara antes de la fecha límite.",
         "Lo que habría medido: que yo sepa, nadie lo midió. Habría seguido tres cosas: los minutos desde que llega un mensaje hasta que queda en la historia clínica, los mensajes archivados en la historia clínica del paciente equivocado y las páginas impresas.",
       ],
@@ -186,7 +185,7 @@ export const MSK_ES: SpanishCaseStudyData = {
       ],
       bullets: [
         "Dirigí · 1 mes antes: toda el área se certificó antes de la fecha límite original, sin la prórroga de 4 meses.",
-        "Capacité · ~2,000: nuevos empleados que capacité en Epic, HIPAA y cumplimiento. Mi estimación: más o menos un grupo de 30 por semana durante dos años.",
+        "Capacité · ~2,000: nuevos empleados que capacité en Epic, HIPAA y cumplimiento. Mi estimación: grupos de unos 30, la mayoría de las semanas, durante dos años.",
         "Resultado de la iniciativa · 20%: menos costos de impresión y escaneo en 2018–2019, según mi revisión de las cifras con la persona a cargo del departamento de finanzas; no se atribuye solo a este flujo de archivo.",
         "Proyección · ~$1M/año: ahorro proyectado en papel en mi propuesta para la Feria de Mejora de Procesos, no un ahorro medido.",
       ],
@@ -194,93 +193,11 @@ export const MSK_ES: SpanishCaseStudyData = {
   ],
   otherProjects: [
     { title: "Diseño de producto e investigación para FloraGrove, una app de cuidado de plantas antes de su\u00a0lanzamiento", desc: "FloraGrove · Prototipo funcional de cuidado de plantas, Fase 2 de 3.", path: "/case-study/grove" },
-    { title: "Documentación freelance de tres apps financieras para\u00a0Mobbin", desc: "Mobbin · Tres apps financieras, con las pantallas etiquetadas por tarea.", path: "/case-study/mobbin" },
   ],
   close: {
     title: "Encuentro el desvío. Después logro que se construya.",
     body: "Lo mapeo para que cada área vea el mismo problema. Luego lo convierto en un plan que el hospital va a construir.",
   },
-};
-
-// Condensed from FlagshipMobbin.tsx and MobbinIndexLens.tsx, chapter by
-// chapter (rebuilt 2026-10-15). Nothing is added beyond the English page;
-// chapter names and section anchors match it.
-export const MOBBIN_ES: SpanishCaseStudyData = {
-  title: "Documentación freelance de tres apps financieras para\u00a0Mobbin",
-  breadcrumb: "Mobbin",
-  meta: "Mobbin · Etiquetado de pantallas de apps · tres apps financieras",
-  intro:
-    "Mobbin es un sitio donde los diseñadores buscan capturas de apps reales para inspirarse. Como freelance, pasé cuatro meses con tres apps: Kikoff, Polymarket y Discover. No diseñé estas apps ni Mobbin.",
-  resultLine: {
-    eyebrow: "Lo que hice",
-    text: "Tomé capturas de más de 200 pantallas por app y etiqueté cada una por tarea, para que los diseñadores puedan encontrarla.",
-  },
-  stats: [
-    { label: "Cliente", value: "Mobbin · trabajo freelance" },
-    { label: "Tiempo", value: "Contrato de cuatro meses" },
-    { label: "Entrega", value: "3 apps · más de 200 pantallas cada una · una biblioteca buscable" },
-  ],
-  sections: [
-    {
-      anchor: "mobbin-brief",
-      chapter: "Problema",
-      eyebrow: "El método · criterio antes de capturar",
-      title: "Una sola captura no muestra la tarea completa.",
-      body: [
-        "Los diseñadores llegan a Mobbin para ver cómo las apps resuelven una tarea, como iniciar sesión o abrir una cuenta.",
-      ],
-    },
-    {
-      anchor: "mobbin-work",
-      chapter: "Qué hice",
-      eyebrow: "Una captura tiene que encontrarse después",
-      title: "Nombrar la tarea, no solo la app.",
-      body: [
-        "Dejé cada captura original intacta y nombré la tarea a su lado con el vocabulario de la biblioteca.",
-      ],
-    },
-    {
-      anchor: "mobbin-decisions",
-      chapter: "Decisiones",
-      eyebrow: "Cuatro decisiones · un sistema de documentación",
-      title: "Elegir qué conservar fue el trabajo.",
-      body: [],
-      bullets: [
-        "Capturar la tarea completa: usar la app como lo haría una persona real. Conservar las pantallas vacías, los mensajes de error y las pantallas que solo tienen sentido en orden.",
-        "Recortar lo que no ayuda: las pantallas de bienvenida de marketing no merecían el mismo espacio que registrarse, pagar, manejar una cuenta o volver a entrar a ella.",
-        "Usar las palabras de Mobbin: una pantalla solo se encuentra fácil cuando su etiqueta coincide con lo que otro diseñador escribe en el buscador, no con las palabras que a mí me gustan.",
-        "Escribir para alguien que nunca voy a conocer: cada nota dice qué hace la pantalla, en qué parte de la app aparece y por qué importa, para que nadie necesite tener la app abierta.",
-      ],
-    },
-    {
-      anchor: "mobbin-apps",
-      chapter: false,
-      eyebrow: "Las apps",
-      title: "Kikoff muestra el avance. Polymarket muestra el riesgo. Discover se siente familiar.",
-      body: ["Las pantallas están en Mobbin Finance+, la biblioteca a la que se integraron."],
-      bullets: [
-        "Kikoff · construcción de crédito: el registro es largo, pero cada paso te devuelve algo: un puntaje, un plan o una señal de que funcionó.",
-        "Polymarket · apuestas sobre eventos reales: antes de poner dinero, las probabilidades, las reglas de cómo se paga una apuesta y el riesgo quedan a la vista.",
-        "Discover · banca: la app se parece a las apps de bancos y tarjetas que la gente ya conoce. La letra pequeña es fácil de encontrar.",
-      ],
-    },
-    {
-      anchor: "mobbin-outcomes",
-      chapter: "Resultados",
-      eyebrow: "A cuánto sumó",
-      title: "Un registro buscable de cómo funcionan tres apps\u00a0financieras.",
-      body: [
-        "Mis capturas y etiquetas entraron en la biblioteca Finance+ de Mobbin.",
-      ],
-    },
-  ],
-  otherProjects: [
-    { title: "Diseño de producto e investigación para FloraGrove, una app de cuidado de plantas antes de su\u00a0lanzamiento", desc: "FloraGrove · Prototipo funcional de cuidado de plantas, Fase 2 de 3.", path: "/case-study/grove" },
-    { title: "Proyecto de diseño de servicios para Memorial Sloan\u00a0Kettering Cancer\u00a0Center", desc: "MSK · Propuse la cola de archivo; TI y UX la construyeron.", path: "/case-study/msk" },
-  ],
-  // The closing line was cut (2026-11-20, matching the English page): the
-  // page ends on the outcomes, then the contact buttons.
-  close: {},
 };
 
 // Condensed from FlagshipLogistics.tsx. Every figure and limit here is already
@@ -292,9 +209,9 @@ export const LOGISTICS_ES: SpanishCaseStudyData = {
   title: "Diseño de servicios para el suministro médico del Ejército de EE.\u00a0UU., con reabastecimiento de 1–2 meses a 1–2\u00a0semanas",
   meta: "Logística médica del Ejército · Operaciones · Diseño de servicios · 2024",
   intro:
-    "En un despliegue de la Guardia Nacional del Ejército en Irak y dos países vecinos, estuve a cargo de los suministros médicos de siete estaciones de ayuda, donde primero se atiende a los soldados heridos. Cuando llegué, reabastecerlas tardaba 1–2 meses. Propuse acercar nuestro almacén, y luego planifiqué y di seguimiento a la mudanza.",
+    "En un despliegue de la Guardia Nacional del Ejército en Irak y dos países vecinos, estuve a cargo de los suministros médicos de siete estaciones de ayuda, donde primero se atiende a los soldados heridos. Cuando llegué, reabastecerlas tardaba 1–2 meses. Propuse acercar nuestro almacén. Mis dos jefes inmediatos se opusieron al principio: necesitaban más detalles de la logística. Presenté un plan completo con las cifras, y lo aprobaron.",
   /* Interview-sourced human line (Better Stories pass, 2026-11-10). Spanish is a draft translation for Hillary to review. */
-  humanLine: "Yo estaba a cargo de llevar vacunas contra la rabia a tres países. Una vez, las entregué yo misma.",
+  humanLine: "Yo estaba a cargo de llevar vacunas contra la rabia a tres países. Una vez, cuando mi equipo estaba agotado, las entregué yo misma.",
   // The result sentence lives only here (cut from the intro, 2026-11-19); 1–2 kept together with a word joiner, as on the English page.
   resultLine: {
     eyebrow: "Lo que cambió",
@@ -322,7 +239,7 @@ export const LOGISTICS_ES: SpanishCaseStudyData = {
         "Hice el trabajo físico de la mudanza con mi equipo. Después, las estaciones pidieron seguir sus propios pedidos.",
       ],
       bullets: [
-        "Acerqué el almacén: cada entrega de suministros empezaba demasiado lejos de las estaciones de ayuda. Planifiqué y di seguimiento a la mudanza de $2M en suministros. Movimos primero lo más esencial, y dividí al equipo para que todas las estaciones siguieran recibiendo suministros durante la mudanza.",
+        "Acerqué el almacén: cada entrega de suministros empezaba demasiado lejos de las estaciones de ayuda. Elegí mover el almacén a la zona de combate, junto a mi propio equipo, para supervisarlo directamente. Eso lo ponía en más riesgo. Lo acepté para que los sitios más vulnerables recibieran suministros en 1–2 semanas. Después planifiqué y di seguimiento a la mudanza de $2M en suministros, primero lo más esencial, y dividí al equipo para que todas las estaciones siguieran recibiendo suministros.",
         "Una sola forma de pedir para todas las estaciones: cada una de las siete estaciones pedía y reportaba en su propio formato. Creé una forma compartida de pedir y le enseñé a cada estación a usarla y qué significaba cada estado del pedido.",
         "Cada estación puede seguir sus pedidos: nadie veía dónde estaba un pedido, así que las estaciones pedían de más o se quedaban sin nada. Creé un sistema en línea que le mostraba a cada estación sus pedidos a medida que cambiaba su estado. Su trabajo era evitar que una estación “se quedara en negro”, es decir, sin suministros.",
       ],
@@ -359,9 +276,9 @@ export const LOGISTICS_ES: SpanishCaseStudyData = {
         "Las tres cifras vienen de mi Informe de Evaluación de Oficial. No se guardaron registros de cómo ni durante qué periodo se midieron. Aquí no se describen posiciones, rutas ni ubicaciones de unidades.",
       ],
       bullets: [
-        "1–2 semanas: para reabastecer suministros médicos después de acercar el almacén, antes 1–2 meses · cerca de 85% más rápido, mi estimación.",
+        "1–2 semanas: para reabastecer suministros médicos después de acercar el almacén, antes 1–2 meses · cerca de 85% más rápido.",
         "60%: menos gasto, con los suministros todavía disponibles, cuando las estaciones pudieron ver sus pedidos y dejaron de pedir de más o de quedarse sin nada.",
-        "15%: entrega más eficiente de suministros críticos después de crear una forma compartida de comunicarnos. Mi estimación.",
+        "15%: entrega más eficiente de suministros críticos después de crear una forma compartida de comunicarnos.",
       ],
     },
   ],
@@ -456,7 +373,7 @@ export const KNOWUNITY_ES: SpanishCaseStudyData = {
     {
       anchor: "knowunity-outcomes",
       eyebrow: "Resultado",
-      title: "Yummy Labs me dio una insignia, y Knowunity revisó el\u00a0trabajo.",
+      title: "Yummy Labs me dio una insignia, y a Knowunity le encantó mi video\u00a0final.",
       body: [
         "La escucha es simulada: en el prototipo, cuánto tiempo mantienes el micrófono decide el resultado, porque no entiende el habla. No se probó con estudiantes. No es parte de la app real de Knowunity.",
         "Siguiente paso: una versión que convierta la voz real en texto, frente a estudiantes.",
@@ -520,7 +437,7 @@ export const UXWOMAN_ES: SpanishCaseStudyData = {
       title: "De las entrevistas salieron seis temas.",
       body: [
         // Hillary's themes line (2026-11-16); Spanish is a draft for her review.
-        "Mientras aprendía sobre rechazos y autorizaciones previas (cuando el seguro tiene que aprobar la atención primero), vi que algunos cambios en las reglas de Medicaid podrían dejar a pacientes sin cobertura en el próximo año. Quiero ayudar al personal que guía a los pacientes en esos cambios.",
+        "En las entrevistas, me contaron que cambiar de aseguradora afectaba la atención. Después leí las reglas públicas y vi que una ley federal cambiaba cómo funcionan estos programas. Me preocupó que la gente perdiera su cobertura. Por eso elegí el seguro público (Medicaid) y dejé de lado el seguro privado y los problemas de los hospitales con las autorizaciones previas (cuando el seguro tiene que aprobar la atención primero). Hice sola una guía a partir de la carta de Nueva York sobre el requisito de trabajo de Medicaid. Algunas personas de administración de salud y algunos proveedores me están ayudando a revisarla.",
         "Por cada entrevista, agrupé mis notas por tema en un tablero. También usé seis fuentes públicas. No se nombra a nadie y no recopilé información privada de salud.",
       ],
       bullets: [

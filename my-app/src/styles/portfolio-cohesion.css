@@ -16,6 +16,14 @@
    ============================================================ */
 
 :root {
+  /* THE THREE TYPE SIZES (2026-12-01, Hillary picked option B). Every font-size in the portfolio is one of
+     these. Fixed px so the root scaling at wide screens does not create extra sizes. Large drops to 28 on
+     phones; the home name (hero) is the one exception to three sizes. */
+  --fs-small: 16px;
+  --fs-body: 18px;
+  --fs-large: 36px;
+  --fs-hero: 120px;
+
   /* Spacing scale.
      The system had 52 distinct clamp() values for padding, margin, gap, and
      inset — eight of them doing "large section padding" with ceilings between
@@ -330,7 +338,7 @@ main.riso-page:not(.riso-home),
   color: var(--shell-ink);
   font-family: var(--shell-sans);
   max-width: 24ch;
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: var(--fs-large);
   font-weight: 800;
   letter-spacing: -.025em;
 }
@@ -376,7 +384,7 @@ html[lang="es"] .riso-home .rp-clearing { max-width: 78ch; }
 .riso-home .rp-h1Fit { --h1-w100: 961; }
 html[lang="es"] .riso-home .rp-h1Fit { --h1-w100: 1116; }
 .riso-home .rp-h1Phrase { white-space: nowrap; }
-.riso-home .rp-h1 { font-size: min(clamp(2.4rem, 4.6vw, 4.4rem), calc(100cqi * 100 / var(--h1-w100))); }
+.riso-home .rp-h1 { font-size: min(var(--fs-large), calc(100cqi * 100 / var(--h1-w100))); }
 .riso-home .carto--paint .carto__map--base {
   inset: 0;
   opacity: .72 !important;
@@ -481,7 +489,7 @@ html[lang="es"] .riso-home .rp-h1Fit { --h1-w100: 1116; }
   .riso-home .rp-clearing,
   html[lang="es"] .riso-home .rp-clearing { max-width: none; }
   /* 13vw sized a four-word headline; the sentence needs a lower ceiling. */
-  .riso-home .rp-h1 { font-size: min(clamp(1.9rem, 8.4vw, 2.9rem), calc(100cqi * 100 / var(--h1-w100))); }
+  .riso-home .rp-h1 { font-size: min(var(--fs-large), calc(100cqi * 100 / var(--h1-w100))); }
   .riso-home .rp-hero__media {
     order: 1; /* name card first on phones (panel, 2026-11-10) */
     /* Trimmed from 330-380px (2026-10-10, fix round 2): the recruiter-tour
@@ -490,8 +498,10 @@ html[lang="es"] .riso-home .rp-h1Fit { --h1-w100: 1116; }
        photo was the one block in this stack with real room to give (it's
        decorative, not copy, so shrinking it doesn't touch any text/line-
        wrap concern CLAUDE.md's headline rules are about). */
+    /* Taller again (2026-12-01, Hillary): the 230px cap cropped the 4:5
+       portrait into a wide strip. Same width, full 4:5 height now. */
     min-height: 200px;
-    max-height: 230px;
+    max-height: 400px;
     padding: .8rem 1rem .35rem;
     /* The portrait is taller than this capped box and spills over its top.
        The hero's own top edge used to crop that; now the hero runs up behind
@@ -591,13 +601,13 @@ html[lang="es"] .riso-home .rp-h1Fit { --h1-w100: 1116; }
 .rp-kicker,
 .rp-work__n,
 .rp-work__sub {
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   letter-spacing: 0.08em;
 }
 .rp-cta,
 .rp-heroUtility {
   font-family: var(--sans);
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -611,15 +621,23 @@ html[lang="es"] .riso-home .rp-h1Fit { --h1-w100: 1116; }
 .rp-dispatch__toggle,
 .rp-deepDive__state {
   font-family: var(--sans);
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
   letter-spacing: 0;
   text-transform: none;
 }
 .rp-supportingLink > span {
-  font-size: var(--ts-label);
+  font-size: var(--fs-small);
   letter-spacing: 0.08em;
 }
 
 /* A compact footer with an authored close above it holds only the base row, so
    its empty paper-2 top padding showed as a stray strip under "Next case study". */
 .site-footer--compact { padding-top: 0; }
+
+@media (max-width: 900px) {
+  :root { --fs-large: 28px; --fs-hero: 56px; }
+}
+
+/* Browsers shrink <small>, <sub> and <sup> on their own; keep them on the three sizes. */
+small { font-size: var(--fs-small); }
+sub, sup { font-size: inherit; }

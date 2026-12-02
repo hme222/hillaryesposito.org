@@ -66,6 +66,6 @@ describe("FloraGrove recruiter-scan structure", () => {
     expect(demo).not.toBeNull();
     expect(demo?.muted).toBe(true);
     expect(container.querySelector("#grove-start .rp-demoLoop__btn")).not.toBeNull();
-    expect(decisions.textContent).toContain("Not built yet: the polished redesign, screens for empty or error moments, and a second round of testing");
+    expect(decisions.textContent).toContain("Not built yet: the rest of the polished redesign, screens for empty or error moments, and a second round of testing");
   });
 });

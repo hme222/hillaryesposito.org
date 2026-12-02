@@ -97,7 +97,6 @@ const SYNONYM_GROUPS: string[][] = [
   ["email", "correo", "contact", "contacto", "mail", "reach"],
   ["education", "educacion", "degree", "degrees", "titulo", "master", "masters", "maestria", "mha", "rutgers", "university", "universidad", "estudio", "estudios", "studied"],
   ["credential", "credentials", "credencial", "certificate", "certificado", "certification", "certificacion", "green belt", "lean six sigma", "six sigma"],
-  ["mobbin", "kikoff", "polymarket", "discover"],
   ["own", "owned", "ownership", "responsible", "responsibilities", "led", "lead", "initiated", "directed", "responsable", "dirigio", "lidero", "inicio", "encargo"],
   ["cost", "costs", "savings", "saved", "spending", "money", "budget", "costo", "costos", "gasto", "ahorro", "dinero"],
   ["hospital", "clinic", "clinical", "clinico", "clinica", "clinician", "clinicians", "healthcare", "salud", "cancer", "oncologica"],

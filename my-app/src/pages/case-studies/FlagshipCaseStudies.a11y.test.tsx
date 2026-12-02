@@ -2,7 +2,6 @@ import React, { act } from "react";
 import { createRoot, Root } from "react-dom/client";
 import axe from "axe-core";
 import FlagshipMSK from "./FlagshipMSK";
-import FlagshipMobbin from "./FlagshipMobbin";
 import FlagshipLogistics from "./FlagshipLogistics";
 import FlagshipKnowunity from "./FlagshipKnowunity";
 import FlagshipUxWoman from "./FlagshipUxWoman";
@@ -89,7 +88,6 @@ describe("flagship case-study accessibility", () => {
 
   it.each([
     ["MSK", <FlagshipMSK />],
-    ["Mobbin", <FlagshipMobbin />],
     ["Medical logistics", <FlagshipLogistics />],
     ["Knowunity", <FlagshipKnowunity />],
     ["UX Woman", <FlagshipUxWoman />],
@@ -196,10 +194,10 @@ describe("flagship case-study accessibility", () => {
     // "Twelve features became three" is said once, in the result sentence under the hero.
     expect(container.querySelector(".rp-resultLine")?.textContent?.replace(/\u00a0/g, " ")).toContain("Twelve features became three.");
     expect(container.querySelector("#grove-survey")?.textContent).not.toContain("Twelve features became three.");
-    expect(container.textContent).toContain("not finished screens");
+    expect(container.textContent).toContain("The three changes below are still plans.");
     expect(container.querySelectorAll('.rp-decisionRecord[aria-label="FloraGrove’s three planned changes"] dt')).toHaveLength(3);
     expect(container.querySelectorAll(".rp-decision")).toHaveLength(0);
-    expect(container.textContent).toContain("Not built yet: the polished redesign, screens for empty or error moments, and a second round of testing");
+    expect(container.textContent).toContain("Not built yet: the rest of the polished redesign, screens for empty or error moments, and a second round of testing");
   });
 
   it("ties each logistics result to its mechanism and its Officer Evaluation Report source", async () => {
@@ -431,19 +429,6 @@ describe("flagship case-study accessibility", () => {
     expect(text).not.toContain("70%");
   });
 
-  it("rebuilds the Spanish Mobbin study on the English chapters", async () => {
-    mockLang = "es";
-    await act(async () => {
-      root.render(<FlagshipMobbin />);
-    });
-    const chapterLinks = Array.from(container.querySelectorAll<HTMLAnchorElement>(".rp-chapters a"), (a) => a.textContent);
-    expect(chapterLinks).toEqual(["Problema", "Qué hice", "Decisiones", "Resultados"]);
-    const text = container.textContent || "";
-    expect(text).toContain("Mobbin es un sitio donde los diseñadores buscan capturas de apps");
-    expect(text).toContain("Kikoff muestra el avance. Polymarket muestra el riesgo. Discover se siente familiar.");
-    ["Remoto", "mar.–jun."].forEach((phrase) => expect(text).not.toContain(phrase));
-  });
-
   it("renders the condensed Spanish Knowunity study", async () => {
     mockLang = "es";
     await act(async () => {
@@ -510,7 +495,6 @@ describe("flagship case-study accessibility", () => {
     ["Knowunity", <FlagshipKnowunity />, "/case-study/grove", "FloraGrove"],
     ["FloraGrove", <RisoGrove />, "/case-study/logistics", "Medical logistics"],
     ["Medical logistics", <FlagshipLogistics />, "/case-study/msk", "Memorial Sloan\u00a0Kettering"],
-    ["Mobbin", <FlagshipMobbin />, "/case-study/msk", "Memorial Sloan\u00a0Kettering"],
   ])("keeps the approved next-case sequence from %s", async (_name, page, href, title) => {
     await act(async () => {
       root.render(page);
@@ -599,7 +583,7 @@ describe("flagship case-study accessibility", () => {
     expect(container.querySelector(".rp-hero .msk-dashboard-mockup")).toBeNull();
   });
 
-  it("lists the hackathon project as a numbered row like the case studies (Mobbin is hidden)", async () => {
+  it("lists the hackathon project as a numbered row like the case studies", async () => {
     await act(async () => {
       root.render(<RisoHome />);
     });
@@ -638,7 +622,6 @@ describe("flagship case-study accessibility", () => {
   // request. Asserted rather than merely absent so they cannot creep back.
   it.each([
     ["FloraGrove", <RisoGrove />],
-    ["Mobbin", <FlagshipMobbin />],
     ["MSK", <FlagshipMSK />],
   ])("%s carries no evidence-poster decision trace", async (_name, page) => {
     await act(async () => {
@@ -835,7 +818,6 @@ describe("flagship case-study accessibility", () => {
   it.each([
     ["MSK", <FlagshipMSK />, "Service design project\u00a0for Memorial Sloan Kettering Cancer\u00a0Center", "They are not MSK’s actual design."],
     ["FloraGrove", <RisoGrove />, "Product design and research for\u00a0FloraGrove, a pre-launch plant-care\u00a0app", "it does not prove what people would actually do"],
-    ["Mobbin", <FlagshipMobbin />, "Freelance documentation of three finance apps for\u00a0Mobbin", "I did not design"],
   ])("%s leads with a project-label title and visible evidence boundary", async (_name, page, title, boundary) => {
     await act(async () => {
       root.render(page);
@@ -849,7 +831,6 @@ describe("flagship case-study accessibility", () => {
     ["MSK", <FlagshipMSK />],
     ["Medical logistics", <FlagshipLogistics />],
     ["FloraGrove", <RisoGrove />],
-    ["Mobbin", <FlagshipMobbin />],
     ["Knowunity", <FlagshipKnowunity />],
     ["UX Woman", <FlagshipUxWoman />],
   ])("%s keeps outcome and orientation evidence ahead of the hero artifact in source order", async (_name, page) => {
@@ -947,10 +928,10 @@ describe("flagship case-study accessibility", () => {
       ]);
       // The new-hire drawing shows its After as well as its Before.
       const cards = section.querySelectorAll("article");
-      const drawing = cards[1].querySelector(".fp-mechanism svg")?.textContent ?? "";
-      expect(drawing).toContain("BEFORE");
-      expect(drawing).toContain("AFTER");
-      expect(drawing).toContain("ADJUSTED FOR EACH GROUP");
+      // (Redrawn 2026-12-01 as real 16px HTML text in sentence case, not SVG capitals.)
+      const drawing = cards[1].querySelector(".fp-mechanism")?.textContent ?? "";
+      expect(drawing).toContain("Before: one course for every group");
+      expect(drawing).toContain("After: adjusted for each group");
     });
 
     it("mirrors the theme and check lines in Spanish", async () => {
@@ -971,25 +952,6 @@ describe("flagship case-study accessibility", () => {
     expect(container.textContent).toContain("I talked to every team the paper touched.");
     expect(container.querySelector(".fp-systemCards")).toBeNull();
     expect(container.textContent).toContain("My scope:");
-  });
-
-  it("supports the Mobbin gallery and a direct next-project path", async () => {
-    await act(async () => {
-      root.render(<FlagshipMobbin />);
-    });
-
-    const next = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Show next documented app"]',
-    );
-    expect(next).not.toBeNull();
-
-    await act(async () => next?.click());
-    expect(container.textContent).toContain("02 / 03");
-    expect(container.textContent).toContain("Polymarket");
-    const nextProject = Array.from(container.querySelectorAll<HTMLAnchorElement>("a")).find(
-      (link) => link.textContent?.includes("Next case study") && link.textContent?.includes("Memorial Sloan"),
-    );
-    expect(nextProject?.getAttribute("href")).toBe("/case-study/msk");
   });
 
   // Pre-launch rebuild (2026-11-19, Hillary's direction): the page is a short
@@ -1044,7 +1006,7 @@ describe("flagship case-study accessibility", () => {
 
   it("does not insert a completion modal into the case-study reading path", async () => {
     await act(async () => {
-      root.render(<FlagshipMobbin />);
+      root.render(<FlagshipKnowunity />);
     });
 
     expect(container.querySelector("dialog")).toBeNull();
@@ -1055,7 +1017,6 @@ describe("flagship case-study accessibility", () => {
   it.each([
     ["FloraGrove", <RisoGrove />],
     ["MSK", <FlagshipMSK />],
-    ["Mobbin", <FlagshipMobbin />],
     ["Knowunity", <FlagshipKnowunity />],
     ["UX Woman", <FlagshipUxWoman />],
   ])("%s chapter shortcuts resolve to real sections", async (_name, page) => {

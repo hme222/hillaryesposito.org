@@ -1,5 +1,5 @@
 {
-  "note": "Retrieval eval for Ask about the work. In-scope items list acceptable passage ids (any one in the top 3 counts). Out-of-scope items must come back not covered. Expected ids were chosen by reading the knowledge files, not by running the engine; do not edit answers to make the test pass.",
+  "note": "Retrieval eval for Ask about the work. In-scope items list acceptable passage ids (any one in the top 3 counts). Out-of-scope items must come back not covered. Expected ids were chosen by reading the knowledge files, not by running the engine; do not edit answers to make the test pass. 2026-12-01: expected ids remapped by reading the batch 4 entries (Hillary-approved apply); 5 questions the current pages no longer answer were removed and listed in the Linkedin workspace review doc. 2026-12-01 (About): removed About entries dropped from expected ids; questions left with no answer removed. 2026-12-01: Mobbin case study removed; its ids dropped from expected lists and questions left with no answer removed.",
   "questions": [
     {
       "id": "r01",
@@ -7,12 +7,11 @@
       "lang": "en",
       "question": "What service design work did she do at MSK?",
       "expect": [
-        "en:msk-start:0",
-        "en:msk-systems:7",
-        "en:msk-outcomes:0",
         "en:resume-msk-admin:0",
         "en:about-story:7",
-        "en:msk-start:1"
+        "en:msk-start:0",
+        "en:msk-workflow:0",
+        "en:msk-systems:4"
       ]
     },
     {
@@ -21,14 +20,11 @@
       "lang": "en",
       "question": "How did she use UX as a Training Facilitator?",
       "expect": [
-        "en:msk-systems:5",
-        "en:msk-systems:6",
-        "en:msk-redesigns:5",
-        "en:msk-redesigns:6",
         "en:resume-msk-trainer:0",
-        "en:about-story:8",
         "en:notes-msk:6",
-        "en:notes-msk:7"
+        "en:notes-msk:7",
+        "en:msk-systems:3",
+        "en:msk-redesigns:2"
       ],
       "note": "Batch 2 added the Trainer/Facilitator interview notes; they answer this more directly than the page fragments."
     },
@@ -49,8 +45,7 @@
       "question": "How many years has she worked in healthcare?",
       "expect": [
         "en:about-start:1",
-        "en:resume-summary:0",
-        "en:about-story:6"
+        "en:resume-summary:0"
       ]
     },
     {
@@ -59,11 +54,11 @@
       "lang": "en",
       "question": "What did she own at MSK?",
       "expect": [
-        "en:msk-outcomes:0",
         "en:about-story:7",
         "en:resume-msk-admin:0",
+        "en:resume-summary:1",
         "en:msk-start:0",
-        "en:resume-summary:1"
+        "en:msk-workflow:0"
       ]
     },
     {
@@ -72,10 +67,9 @@
       "lang": "en",
       "question": "What was the 20% cost reduction?",
       "expect": [
-        "en:msk-outcomes:4",
         "en:about-story:7",
         "en:resume-summary:1",
-        "en:msk-outcomes:2"
+        "en:msk-outcomes:3"
       ]
     },
     {
@@ -84,8 +78,7 @@
       "lang": "en",
       "question": "Is she a veteran?",
       "expect": [
-        "en:resume-summary:2",
-        "en:about-story:11"
+        "en:resume-summary:2"
       ]
     },
     {
@@ -94,11 +87,11 @@
       "lang": "en",
       "question": "What did she do in the Army?",
       "expect": [
-        "en:about-story:11",
-        "en:about-story:12",
         "en:resume-army:1",
+        "en:resume-army:0",
         "en:log-start:0",
-        "en:resume-army:0"
+        "en:log-start:2",
+        "en:log-moves:0"
       ]
     },
     {
@@ -107,11 +100,10 @@
       "lang": "en",
       "question": "How much faster was medical resupply?",
       "expect": [
-        "en:log-start:4",
-        "en:log-moves:3",
-        "en:log-outcomes:3",
         "en:resume-army:0",
-        "en:log-start:0"
+        "en:log-outcomes:1",
+        "en:log-start:0",
+        "en:log-moves:1"
       ]
     },
     {
@@ -121,8 +113,8 @@
       "question": "What degrees does she have?",
       "expect": [
         "en:resume-education:0",
-        "en:msk-systems:1",
-        "en:resume-summary:2"
+        "en:resume-summary:2",
+        "en:msk-systems:1"
       ]
     },
     {
@@ -163,42 +155,14 @@
       ]
     },
     {
-      "id": "r15",
-      "audience": "recruiter",
-      "lang": "en",
-      "question": "What did she do for Mobbin?",
-      "expect": [
-        "en:mobbin-start:0",
-        "en:resume-mobbin:0",
-        "en:mobbin-outcomes:1",
-        "en:about-story:1",
-        "en:mobbin-outcomes:3"
-      ]
-    },
-    {
-      "id": "r16",
-      "audience": "recruiter",
-      "lang": "en",
-      "question": "Did she design the Kikoff app?",
-      "expect": [
-        "en:mobbin-outcomes:1",
-        "en:mobbin-start:0",
-        "en:mobbin-brief:3",
-        "en:resume-mobbin:1",
-        "en:resume-mobbin:0"
-      ]
-    },
-    {
       "id": "r17",
       "audience": "recruiter",
       "lang": "en",
       "question": "What is FloraGrove?",
       "expect": [
-        "en:grove-outcomes:1",
-        "en:grove-start:0",
-        "en:grove-outcomes:2",
         "en:resume-grove:0",
-        "en:grove-start:1"
+        "en:grove-start:0",
+        "en:grove-decisions:5"
       ]
     },
     {
@@ -207,22 +171,9 @@
       "lang": "en",
       "question": "How many people did she survey for FloraGrove?",
       "expect": [
-        "en:grove-start:0",
-        "en:grove-research:4",
-        "en:grove-outcomes:3",
         "en:resume-grove:0",
-        "en:grove-start:2",
-        "en:grove-research:3"
-      ]
-    },
-    {
-      "id": "r19",
-      "audience": "ux-designer",
-      "lang": "en",
-      "question": "Why do people delete plant apps?",
-      "expect": [
-        "en:grove-override:13",
-        "en:grove-research:7"
+        "en:grove-survey:0",
+        "en:grove-survey:1"
       ]
     },
     {
@@ -231,11 +182,8 @@
       "lang": "en",
       "question": "What phase is FloraGrove in?",
       "expect": [
-        "en:grove-start:5",
-        "en:grove-outcomes:2",
-        "en:grove-decisions:5",
-        "en:grove-outcomes:8",
-        "en:grove-outcomes:7"
+        "en:grove-start:0",
+        "en:grove-decisions:5"
       ]
     },
     {
@@ -244,9 +192,8 @@
       "lang": "en",
       "question": "What did she get wrong?",
       "expect": [
-        "en:msk-redesigns:4",
-        "en:grove-outcomes:6",
-        "en:grove-outcomes:5"
+        "en:grove-research:1",
+        "en:grove-research:0"
       ]
     },
     {
@@ -255,19 +202,10 @@
       "lang": "en",
       "question": "Who built the MSK filing workflow?",
       "expect": [
-        "en:msk-start:3",
-        "en:msk-start:0",
         "en:about-story:7",
-        "en:resume-msk-admin:0"
-      ]
-    },
-    {
-      "id": "r23",
-      "audience": "recruiter",
-      "lang": "en",
-      "question": "What is she reading?",
-      "expect": [
-        "en:about-life:1"
+        "en:resume-msk-admin:0",
+        "en:msk-start:0",
+        "en:msk-sustainment:0"
       ]
     },
     {
@@ -276,7 +214,6 @@
       "lang": "en",
       "question": "Where is she based?",
       "expect": [
-        "en:about-start:0",
         "en:resume-contact:0"
       ]
     },
@@ -286,24 +223,14 @@
       "lang": "en",
       "question": "How did the CPR certification rewrite go?",
       "expect": [
-        "en:msk-redesigns:6",
-        "en:msk-outcomes:5",
         "en:resume-msk-admin:1",
-        "en:about-story:8",
-        "en:msk-redesigns:5",
         "en:notes-msk:4",
-        "en:notes-msk:5"
+        "en:notes-msk:5",
+        "en:msk-redesigns:1",
+        "en:msk-outcomes:1",
+        "en:msk-sustainment:3"
       ],
       "note": "Batch 2 added the CPR deadline notes."
-    },
-    {
-      "id": "r26",
-      "audience": "recruiter",
-      "lang": "en",
-      "question": "What was the cold chain constraint?",
-      "expect": [
-        "en:about-story:12"
-      ]
     },
     {
       "id": "r27",
@@ -311,23 +238,7 @@
       "lang": "en",
       "question": "How does FloraGrove handle AI uncertainty?",
       "expect": [
-        "en:grove-decisions:3",
-        "en:grove-override:18",
-        "en:grove-prototype:22",
-        "en:grove-prototype:8",
-        "en:grove-override:10",
-        "en:grove-outcomes:1",
-        "en:grove-prototype:21"
-      ]
-    },
-    {
-      "id": "r28",
-      "audience": "recruiter",
-      "lang": "en",
-      "question": "What does the Mobbin client say about her?",
-      "expect": [
-        "en:about-proof:0",
-        "en:about-proof:1"
+        "en:grove-decisions:2"
       ]
     },
     {
@@ -336,10 +247,9 @@
       "lang": "en",
       "question": "Which EMR did she train staff on?",
       "expect": [
-        "en:msk-systems:6",
-        "en:msk-systems:5",
-        "en:about-story:8",
-        "en:resume-msk-trainer:0"
+        "en:resume-msk-trainer:0",
+        "en:msk-systems:3",
+        "en:msk-outcomes:2"
       ]
     },
     {
@@ -358,8 +268,6 @@
       "lang": "en",
       "question": "Was the FloraGrove prototype built in React?",
       "expect": [
-        "en:grove-start:4",
-        "en:grove-override:7",
         "en:resume-skills:2"
       ]
     },
@@ -373,72 +281,12 @@
       ]
     },
     {
-      "id": "d04",
-      "audience": "developer",
-      "lang": "en",
-      "question": "Is the FloraGrove prototype keyboard operable?",
-      "expect": [
-        "en:grove-prototype:1"
-      ]
-    },
-    {
-      "id": "u01",
-      "audience": "ux-designer",
-      "lang": "en",
-      "question": "How were the Mobbin screens named?",
-      "expect": [
-        "en:mobbin-decisions:8",
-        "en:mobbin-decisions:9",
-        "en:mobbin-decisions:10",
-        "en:mobbin-brief:1",
-        "en:mobbin-work:1",
-        "en:mobbin-outcomes:2"
-      ]
-    },
-    {
-      "id": "u02",
-      "audience": "ux-designer",
-      "lang": "en",
-      "question": "Why group plants by room?",
-      "expect": [
-        "en:grove-prototype:19",
-        "en:grove-prototype:20"
-      ]
-    },
-    {
-      "id": "u03",
-      "audience": "ux-designer",
-      "lang": "en",
-      "question": "What color system does FloraGrove use?",
-      "expect": [
-        "en:grove-prototype:11",
-        "en:grove-prototype:12",
-        "en:grove-prototype:13"
-      ]
-    },
-    {
       "id": "u04",
       "audience": "ux-designer",
       "lang": "en",
       "question": "What is her design process?",
       "expect": [
-        "en:about-pattern:0",
-        "en:about-pattern:1",
-        "en:about-pattern:2",
-        "en:about-pattern:3",
-        "en:msk-outcomes:1",
         "en:resume-skills:1"
-      ]
-    },
-    {
-      "id": "u05",
-      "audience": "ux-designer",
-      "lang": "en",
-      "question": "What did the florist say about generative AI?",
-      "expect": [
-        "en:grove-research:20",
-        "en:grove-research:21",
-        "en:grove-override:6"
       ]
     },
     {
@@ -516,10 +364,7 @@
       "lang": "es",
       "question": "¿Qué hizo para Mobbin?",
       "expect": [
-        "es:es-mobbin-start:0",
-        "es:resume-mobbin:0",
-        "es:about-story:1",
-        "es:es-mobbin-brief:0"
+        "es:about-story:1"
       ]
     },
     {
@@ -835,8 +680,9 @@
       "expect": [
         "en:notes-msk:4",
         "en:notes-msk:5",
-        "en:msk-redesigns:6",
-        "en:resume-msk-admin:1"
+        "en:resume-msk-admin:1",
+        "en:msk-redesigns:1",
+        "en:msk-outcomes:1"
       ]
     },
     {
@@ -865,8 +711,7 @@
       "question": "Which result does the 60% cost reduction belong to?",
       "expect": [
         "en:notes-logistics:4",
-        "en:log-moves:7",
-        "en:log-outcomes:4"
+        "en:log-outcomes:2"
       ]
     },
     {

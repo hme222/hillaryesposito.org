@@ -84,6 +84,8 @@ const en = {
     "The first version had too many features for new plant owners, so I watched five people use it and surveyed 37. Twelve features became three.",
   "home.riso.mskDesc":
     "Staff printed patients’ online messages just to scan them into the medical record. I mapped that detour across four departments and pitched a digital fix to hospital leaders and the tech team, who built it after I changed roles. Six steps became five.",
+  "home.riso.mskResultLead": "At MSK, I proposed direct filing for patient messages. The hospital built it, so",
+  "home.riso.mskResultOutcome": "staff no longer had to wait for a scan.",
   "home.riso.logisticsDesc":
     "I planned and tracked a warehouse move that cut the wait for medical supplies from 1–2 months to 1–2 weeks. Then I set up shared order tracking.",
   "home.riso.uxwomanDesc":
@@ -101,8 +103,6 @@ const en = {
   "home.fold.open": "Open",
   "home.fold.close": "Close",
   "home.index.more": "More work",
-  "home.riso.supportingKicker": "Also documented · Mobbin, three finance apps",
-  "home.riso.supportingLink": "Review the Mobbin case study →",
   "home.riso.contactKicker": "Contact",
   "home.dispatch.eyebrow": "Hackathon project",
   "home.dispatch.trainAttribution": "Built with public MTA data · Hackathon prototype",
@@ -162,9 +162,6 @@ const en = {
   "home.proj.msk.title": "Service design project for Memorial Sloan Kettering Cancer\u00a0Center",
   "home.proj.logistics.title": "Service design for U.S.\u00a0Army medical supply, cutting resupply from months to\u00a0weeks",
   "home.proj.uxwoman.title": "Healthcare research based on changing Medicaid requirements",
-  "home.proj.mobbin.title": "Freelance documentation of three finance apps for\u00a0Mobbin",
-  "home.proj.mobbin.subtitle": "Kikoff, Polymarket, Discover",
-  "home.riso.mobbinDesc": "I captured, ordered and labeled each app’s screens so designers can search them by task. I did not design these products.",
   "home.proj.hackathon.title": "A transit planner that shows whether the trip home is accessible",
   "home.proj.hackathon.subtitle": "New York Public Library hackathon · with Jacqueline Gordon",
   "home.riso.hackathonDesc": "Using public data from New York’s subway system, we found eight platforms that are accessible in one direction only. That puts the trip back at risk on 22,937 of 77,236 scheduled trips. Jacqueline led the accessibility features; I led the product plan and data logic.",
@@ -269,7 +266,7 @@ const es: Partial<Record<StringKey, string>> = {
   "home.status": "Disponible para trabajar",
   "home.riso.heroTitle": "Diseñadora UX e investigadora para herramientas\u00a0de\u00a0salud y de uso\u00a0interno.",
   "home.riso.heroLead":
-    "Pasé seis años en operaciones en un centro oncológico y más de 13 en el Ejército. También diseño apps de consumo, y soy bilingüe en inglés y español.",
+    "Pasé seis años en operaciones de un centro oncológico y más de 13 en el Ejército. Diseño apps de consumo y hablo inglés y español.",
   // The panel itself stays English-only (lang="en") - the ES link says so,
   // the same way ask.ninetySecondLink does below.
   "home.riso.recruiterTourLink": "Abrir el recorrido de 90 segundos (en inglés)",
@@ -280,6 +277,8 @@ const es: Partial<Record<StringKey, string>> = {
     "La primera versión tenía demasiadas funciones para quienes empiezan con las plantas, así que vi a cinco personas usarla y encuesté a 37. Doce funciones se volvieron tres.",
   "home.riso.mskDesc":
     "El personal imprimía los mensajes en línea de los pacientes solo para escanearlos a la historia clínica. Mapeé ese desvío en cuatro áreas y propuse una solución digital a la dirección del hospital y al equipo de tecnología, que la construyeron después de que cambié de puesto. Seis pasos se volvieron cinco.",
+  "home.riso.mskResultLead": "En MSK propuse archivar los mensajes sin imprimirlos. El hospital lo implementó.",
+  "home.riso.mskResultOutcome": "Ya no había que esperar el escaneo.",
   "home.riso.logisticsDesc":
     "Planifiqué y seguí el traslado de un almacén que redujo la espera de suministros médicos de 1–2 meses a 1–2 semanas. Luego armé un seguimiento compartido de pedidos.",
   "home.riso.uxwomanDesc":
@@ -297,8 +296,6 @@ const es: Partial<Record<StringKey, string>> = {
   "home.fold.open": "Abrir",
   "home.fold.close": "Cerrar",
   "home.index.more": "Más trabajo",
-  "home.riso.supportingKicker": "También documentado · Mobbin, tres apps financieras",
-  "home.riso.supportingLink": "Ver el estudio de caso de Mobbin →",
   "home.riso.contactKicker": "Contacto",
   "home.dispatch.eyebrow": "Proyecto de hackathon",
   "home.dispatch.trainAttribution": "Creado con datos públicos de MTA · Prototipo de hackathon",
@@ -349,7 +346,7 @@ const es: Partial<Record<StringKey, string>> = {
   // ── Home: projects ──
   "home.eyebrow": "Trabajo seleccionado",
   "home.proj.grove.subtitle": "Prototipo previo al lanzamiento · Fase 2 de 3",
-  "home.proj.msk.subtitle": "Coordinadora de oficina, mensajes del portal de pacientes",
+  "home.proj.msk.subtitle": "Coordinadora de oficina · Portal de pacientes",
   "home.proj.logistics.subtitle": "Ejército de EE. UU. · Siete estaciones de ayuda",
   "home.proj.uxwoman.subtitle": "Aceleradora UX Woman · Nueva York",
   "home.proj.knowunity.subtitle": "Knowunity · Yummy Labs AI Design Sprint",
@@ -360,9 +357,6 @@ const es: Partial<Record<StringKey, string>> = {
   // Same wording as the Spanish case-study title.
   "home.proj.logistics.title": "Diseño de servicios para el suministro médico del Ejército de EE.\u00a0UU., con reabastecimiento de 1–2 meses a 1–2\u00a0semanas",
   "home.proj.uxwoman.title": "Investigación en salud basada en los requisitos cambiantes de\u00a0Medicaid",
-  "home.proj.mobbin.title": "Documentación freelance de tres apps financieras para\u00a0Mobbin",
-  "home.proj.mobbin.subtitle": "Kikoff, Polymarket, Discover",
-  "home.riso.mobbinDesc": "Capturé, ordené y etiqueté las pantallas de cada app para que otros diseñadores las encuentren por tarea. No diseñé estos productos.",
   "home.proj.hackathon.title": "Un planificador de transporte que muestra si el viaje de regreso es accesible",
   "home.proj.hackathon.subtitle": "Hackathon de la Biblioteca Pública de Nueva York · con Jacqueline Gordon",
   "home.riso.hackathonDesc": "Con datos públicos del metro de Nueva York, encontramos ocho andenes que son accesibles en una sola dirección. Eso pone en riesgo el viaje de regreso en 22,937 de 77,236 viajes programados. Jacqueline dirigió las funciones de accesibilidad; yo dirigí el plan de producto y la lógica de datos.",

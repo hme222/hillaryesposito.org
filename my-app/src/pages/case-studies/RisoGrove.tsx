@@ -9,7 +9,7 @@ import PhaseIndicator from "../../components/riso/PhaseIndicator";
 import SpanishCaseStudy from "../../components/SpanishCaseStudy";
 import { GROVE_ES } from "../../data/spanishCaseStudies";
 import CaseMore from "../../components/CaseMore";
-import usePageTitle from "../../hooks/usePageTitle";
+import usePageTitle, { PAGE_TITLES } from "../../hooks/usePageTitle";
 import { wireRevealObservers } from "../../hooks/useFlagshipReveal";
 import "../../styles/riso-page.css";
 
@@ -44,18 +44,18 @@ const CHAPTERS: CaseStudyChapter[] = [
 // docs/research/scripts/survey_stats.py; the Oct 16 responses (R36, R37) lifted the Greenhouse
 // into a three-way tie at 22%; the trade-off still lists twelve features.
 const MVP_FEATURES = [
-  { feature: "Smart care reminders", pct: 76, tier: "core" },
-  { feature: "AI plant identification (camera)", pct: 54, tier: "core" },
-  { feature: "AI photo diagnosis", pct: 49, tier: "core" },
-  { feature: "Growth photo journal", pct: 22, tier: "post" },
-  { feature: "Stylized room / light map", pct: 22, tier: "post" },
-  { feature: "Greenhouse encyclopedia", pct: 22, tier: "post" },
-  { feature: "Community forums", pct: 19, tier: "post" },
-  { feature: "Bulk logging", pct: 14, tier: "post" },
-  { feature: "Bouquet scanner", pct: 11, tier: "post" },
-  { feature: "Verified swapping", pct: 8, tier: "post" },
-  { feature: "Wishlist tracker", pct: 3, tier: "post" },
-  { feature: "Florist-branded bouquet care pages (QR)", pct: 3, tier: "post" },
+  { feature: "Smart care reminders", n: 28, pct: 76, tier: "core" },
+  { feature: "AI plant identification (camera)", n: 20, pct: 54, tier: "core" },
+  { feature: "AI photo diagnosis", n: 18, pct: 49, tier: "core" },
+  { feature: "Growth photo journal", n: 8, pct: 22, tier: "post" },
+  { feature: "Stylized room / light map", n: 8, pct: 22, tier: "post" },
+  { feature: "Greenhouse encyclopedia", n: 8, pct: 22, tier: "post" },
+  { feature: "Community forums", n: 7, pct: 19, tier: "post" },
+  { feature: "Bulk logging", n: 5, pct: 14, tier: "post" },
+  { feature: "Bouquet scanner", n: 4, pct: 11, tier: "post" },
+  { feature: "Verified swapping", n: 3, pct: 8, tier: "post" },
+  { feature: "Wishlist tracker", n: 1, pct: 3, tier: "post" },
+  { feature: "Florist-branded bouquet care pages (QR)", n: 1, pct: 3, tier: "post" },
 ];
 
 const CORE_FEATURES = MVP_FEATURES.filter((f) => f.tier === "core");
@@ -67,7 +67,7 @@ const countWord = (n: number) => COUNT_WORDS[n] ?? String(n);
 
 const renderRankRow = (f: (typeof MVP_FEATURES)[number]) => (
   <li key={f.feature} className={f.tier === "core" ? "is-core" : undefined}>
-    <span className="rp-rank__label">{f.feature}</span>
+    <span className="rp-rank__label">{f.feature}<small className="rp-rank__n">{f.n} of 37 picked it</small></span>
     <span className="rp-rank__track" aria-hidden="true"><i style={{ width: `${f.pct}%` }} /></span>
     <b className="rp-rank__pct">{f.pct}%</b>
     <span className={`rp-badge rp-badge--tier${f.tier === "core" ? " is-core" : ""}`}>{f.tier === "core" ? "Core" : "Later"}</span>
@@ -145,7 +145,7 @@ function GroveDemoLoop() {
 
 export default function RisoGrove() {
   const { lang } = useLanguage();
-  usePageTitle("FloraGrove: Pre-Launch Plant-Care App", lang !== "es");
+  usePageTitle(PAGE_TITLES.grove, lang !== "es");
 
   // Scroll-reveal, shared with the other flagships (hooks/useFlagshipReveal.ts).
   useEffect(() => {
@@ -205,7 +205,7 @@ export default function RisoGrove() {
           <p className="rp-kicker">{chapterLabel(CHAPTERS, "grove-research")}</p>
           <h2 className="rp-title">The first version tried to do too{" "}much.</h2>
           <p className="rp-lede">
-            It opened on a feed and a mission, not on your own plants. From March to May 2026, I tested it with five people. They got stuck right there.
+            It opened on a feed and a mission. From March to May 2026, I tested it with five people. From the feed, they couldn’t find their own plants.
           </p>
           {/* Interview-sourced human line (Better Stories pass, 2026-11-10); source: design-docs/case-study-stories. */}
           <p className="rp-humanLine">I know plants, so I wanted more features. Five users changed that.</p>
@@ -257,9 +257,9 @@ export default function RisoGrove() {
       <section className="rp-section rp-section--alt" id="grove-decisions" data-language-anchor="grove-decisions">
         <div className="rp-wrap">
           <p className="rp-kicker">{chapterLabel(CHAPTERS, "grove-decisions")}</p>
-          <h2 className="rp-title">The redesign is planned. Next, I test it with people.</h2>
+          <h2 className="rp-title">The prototype now opens on your own plants. The rest is planned.</h2>
           <PhaseIndicator current={2} total={3} label="Functional prototype · Phase 2 of 3" />
-          <p className="rp-lede">These are plans for the next prototype, not finished screens.</p>
+          <p className="rp-lede">Before, it opened on the feed. The three changes below are still plans.</p>
           <dl className="rp-decisionRecord rp-decisionRecord--grove rp-reveal" aria-label="FloraGrove’s three planned changes" data-evidence="true">
             {DECISIONS.map((decision) => (
               <div key={decision.feature}>
@@ -269,7 +269,7 @@ export default function RisoGrove() {
             ))}
           </dl>
           <p className="rp-lede">
-            <strong>Not built yet:</strong> the polished redesign, screens for empty or error moments, and a second round of testing.
+            <strong>Not built yet:</strong> the rest of the polished redesign, screens for empty or error moments, and a second round of testing.
           </p>
           <CaseMore label="What the phases mean">
             <div className="rp-note">

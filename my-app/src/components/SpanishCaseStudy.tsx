@@ -60,13 +60,12 @@ type SpanishCaseStudyProps = {
 
 const projectArt = (title: string) => {
   if (/memorial|msk/i.test(title)) return { mapSrc: "/assets/msk/mskcc-map.jpg", edition: "struct" as const };
-  if (/mobbin/i.test(title)) return { mapSrc: "/riso/elevation-03.jpg", edition: "eucalyptus" as const };
   return { mapSrc: "/riso/elevation-04.jpg", edition: "olive" as const };
 };
 
 /**
  * @status: stable
- * @purpose: Renders a full Spanish-language case-study page (chapters, sections, stats, riso art) from a SpanishCaseStudyData object, used by the Grove/MSK/Mobbin Spanish case-study routes.
+ * @purpose: Renders a full Spanish-language case-study page (chapters, sections, stats, riso art) from a SpanishCaseStudyData object, used by the Grove/MSK Spanish case-study routes.
  */
 export default function SpanishCaseStudy({ data }: SpanishCaseStudyProps) {
   const { setLang } = useLanguage();
@@ -185,7 +184,7 @@ export default function SpanishCaseStudy({ data }: SpanishCaseStudyProps) {
               {data.otherProjects.map((project) => (
                 <Link key={project.path} to={project.path} className="rp-work">
                   <div>
-                    <p className="rp-work__title" style={{ fontSize: "1.3rem" }}>{project.title}</p>
+                    <p className="rp-work__title" style={{ fontSize: "var(--fs-body)" }}>{project.title}</p>
                     <p className="rp-work__desc">{project.desc}</p>
                   </div>
                   <span className="rp-work__arrow" aria-hidden="true">→</span>

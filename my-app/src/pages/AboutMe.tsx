@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import usePageTitle from "../hooks/usePageTitle";
+import usePageTitle, { PAGE_TITLES } from "../hooks/usePageTitle";
 import { useLanguage } from "../app/LanguageContext";
 import "../styles/riso-page.css";
 
@@ -94,7 +94,7 @@ function prefersReducedMotion(): boolean {
 export default function About() {
   const { lang } = useLanguage();
   const isSpanish = lang === "es";
-  usePageTitle(isSpanish ? "Sobre mí" : "About");
+  usePageTitle(isSpanish ? "Sobre mí" : PAGE_TITLES.about);
 
   const [index, setIndex] = useState(0);
   // Motion-sensitive visitors start paused (WCAG 2.2.2); everyone can pause.

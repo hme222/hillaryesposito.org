@@ -35,7 +35,7 @@ function markZoomable(root: ParentNode) {
 
 /**
  * @status: stable
- * @purpose: One full-screen picture viewer, mounted once in app/App.tsx, that makes every phone screen on the case-study pages (Mobbin screen sequence and hero fan, the decision-story phones, Knowunity and UX Woman fans, the UX Woman guide screens, Grove's screen strip) click-to-enlarge. The screen opens centered on a solid dark layer that hides the page behind it, with zoom out, zoom in and a Close (X) button; it also zooms with + and -, Ctrl or Cmd plus the wheel, or a double click, and Escape closes it. Phones inside a link (the Home page case-study rows) are left alone so they keep opening the case study, and videos keep their own controls. Built on Modal; pick this for enlarging a screen, not for a content dialog.
+ * @purpose: One full-screen picture viewer, mounted once in app/App.tsx, that makes every phone screen on the case-study pages (the decision-story phones, Knowunity and UX Woman fans, the UX Woman guide screens, Grove's screen strip) click-to-enlarge. The screen opens centered on a solid dark layer that hides the page behind it, with zoom out, zoom in and a Close (X) button; it also zooms with + and -, Ctrl or Cmd plus the wheel, or a double click, and Escape closes it. Phones inside a link (the Home page case-study rows) are left alone so they keep opening the case study, and videos keep their own controls. Built on Modal; pick this for enlarging a screen, not for a content dialog.
  */
 export default function PhoneZoom() {
   const [shown, setShown] = useState<Shown | null>(null);
