@@ -174,12 +174,10 @@ export default function RisoGrove() {
         <div className="rp-hero__content">
           <div className="rp-clearing">
             <h1 className="rp-h1">Product design and research for{"\u00a0"}FloraGrove, <span className="rp-keep">a pre-launch</span> <span className="rp-keep">plant-care{"\u00a0"}app</span></h1>
-            {/* Source order keeps the H1 first; CSS order shows the eyebrow above it on desktop. */}
-            <span className="rp-eyebrow">Pre-launch</span>
             {/* What it is: from FloraGrove's own landing page description. */}
             <p className="rp-sub">
               FloraGrove is a plant-care app for new plant owners. It tells you what each plant needs today, from water and light to soil, and why.
-              {" "}<b>Pre-launch: nothing here has shipped. FloraGrove is a functional prototype in Phase 2 of 3.</b>
+              {" "}Pre-launch: nothing here has shipped. FloraGrove is a functional prototype in Phase 2 of 3.
             </p>
             <div className="rp-hero__ctas">
               <a className="rp-cta" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer">

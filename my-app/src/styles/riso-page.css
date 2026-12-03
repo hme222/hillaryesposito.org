@@ -3900,7 +3900,7 @@ body:has(.riso-home) .riso-home .rp-nameSplash__word {
 .rp-index__title { display: block; font-weight: 800; font-size: var(--fs-large); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
 .rp-index__sub { display: block; margin-top: .35rem; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.4; }
 .rp-index__result { display: block; margin-top: .55rem; color: var(--ink); font-size: var(--fs-body); line-height: 1.5; }
-.rp-index__result strong { color: var(--ink); } /* results are ink, not red (2026-12-02, Hillary) */
+.rp-index__result strong { color: var(--ink); font-weight: inherit; } /* results are ink and not bold (2026-12-03, Hillary) */
 .rp-index__desc {
   display: block; max-height: 0; overflow: hidden; opacity: 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.45; max-width: 62ch;
   transition: max-height .2s ease, opacity .2s ease, margin-top .2s ease;
@@ -4289,7 +4289,7 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 .about-stage__hook { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: .92;
   font-size: var(--fs-large); margin: 0 0 .4em; white-space: nowrap; max-width: none; font-variation-settings: "opsz" 96; }
 .about-stage:lang(es) .about-stage__hook { font-size: var(--fs-large); }
-.about-stage__text p { max-width: 30ch; margin: 0; font-size: var(--fs-large); line-height: 1.45; }
+.about-stage__text p { max-width: 38ch; margin: 0; font-size: var(--fs-large); line-height: 1.45; }
 .about-stage__text p + p { margin-top: .9em; }
 .about-stage__show { justify-self: center; width: min(420px, calc(100% - 12vw)); min-width: 0; }
 /* One outlined photo. Photos crossfade; the landscape race photo widens the frame so none of it is cropped. */
@@ -5338,3 +5338,9 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button.
 
 /* Home intro paragraph is body text (18px), the same size as the nav (2026-12-02, Hillary). */
 .riso-home .rp-heroProof { font-size: var(--fs-body); }
+
+/* Grove hero: the pause button sits beside the phone, inside the hero (2026-12-03). */
+@media (min-width: 900px) {
+  .flagship-page .rp-hero__media .rp-demoLoop { position: relative; }
+  .flagship-page .rp-hero__media .rp-demoLoop .rp-demoLoop__btn { position: absolute; bottom: 0; right: calc(100% + .75rem); white-space: nowrap; z-index: 3; }
+}

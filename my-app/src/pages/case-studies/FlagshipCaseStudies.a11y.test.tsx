@@ -964,7 +964,7 @@ describe("flagship case-study accessibility", () => {
     });
 
     const hero = container.querySelector<HTMLElement>("#grove-start");
-    expect(hero?.querySelector(".rp-eyebrow")?.textContent).toBe("Pre-launch");
+    expect(hero?.querySelector(".rp-eyebrow")).toBeNull();
     expect(hero?.textContent).toContain("Pre-launch: nothing here has shipped. FloraGrove is a functional prototype in Phase 2 of 3.");
     expect(hero?.textContent).toContain("what each plant needs today, from water and light to soil, and why");
 

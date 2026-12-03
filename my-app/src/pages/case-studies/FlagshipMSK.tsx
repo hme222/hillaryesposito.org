@@ -139,7 +139,7 @@ export default function FlagshipMSK() {
           <div className="rp-clearing">
             <h1 className="rp-h1">Service design project{"\u00a0"}for <span className="rp-keep">Memorial Sloan Kettering</span> Cancer{"\u00a0"}Center</h1>
             <p className="rp-sub">
-              As an office coordinator, I mapped how patient portal messages passed through four departments. They didn’t save to the patient’s electronic medical record (EMR), so we printed them and waited for the scanning team. I proposed a Send to EMR button to file them directly. <b>The hospital’s information technology (IT) and user experience (UX) teams built the real version.</b>
+              As an office coordinator, I mapped how patient portal messages passed through four departments. They didn’t save to the patient’s electronic medical record (EMR), so we printed them and waited for the scanning team. I proposed a Send to EMR button to file them directly. The hospital’s information technology (IT) and user experience (UX) teams built the real version.
             </p>
             {/* The "Role route" row (her career path) was cut 2026-11-15 at
                 Hillary's direction: Lex asked for her role on this project,
