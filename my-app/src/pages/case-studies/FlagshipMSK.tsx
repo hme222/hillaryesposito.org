@@ -129,11 +129,11 @@ export default function FlagshipMSK() {
 
       <header className="rp-hero fp-hero" id="msk-start" data-language-anchor="msk-start">
         <CartoField
-          mapSrc="/assets/msk/mskcc-map.jpg"
+          mapSrc="/assets/msk/mskcc-map.webp"
           edition="eucalyptus"
           mapZoom={1.8}
           mapPosition="59% 73%"
-          secondaryMapSrc="/riso/elevation-04.jpg"
+          secondaryMapSrc="/riso/elevation-04.webp"
         />
         <div className="rp-hero__content">
           <div className="rp-clearing">

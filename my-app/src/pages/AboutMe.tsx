@@ -150,7 +150,7 @@ export default function About() {
     <main
       className="about-page about-stage riso-page"
       lang={isSpanish ? "es" : "en"}
-      style={{ "--about-collage": 'url("/riso/painted-cartography-01.jpg")' } as React.CSSProperties}
+      style={{ "--about-collage": 'url("/riso/painted-cartography-01.webp")' } as React.CSSProperties}
     >
       <div className="about-stage__text">
         {/* Opening line is Hillary's own (2026-11-17). Body uses only facts from

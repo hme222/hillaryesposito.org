@@ -151,7 +151,7 @@ export default function RisoHome() {
       {/* HERO */}
       <header className="rp-hero" id="home" data-visual="true">
         <CartoField
-          mapSrc="/riso/painted-cartography-01.jpg"
+          mapSrc="/riso/painted-cartography-01.webp"
           edition="paint"
           mapZoom={1.03}
           mapPosition="58% 48%"

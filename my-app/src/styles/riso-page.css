@@ -948,7 +948,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   margin: .28rem 0 0;
   color: var(--ink);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.35;
 }
 .rp-heroEvidence--workflow {
@@ -4482,8 +4482,6 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 /* The guide screens already draw their own rounded frame. Any border, clip or
    shadow box around them either doubled it (a phone inside a phone) or shaved
    the corners off the drawn one, so the picture shows whole and uncropped. */
-.fp-fan--guide > .fp-capture { border: 0; border-radius: 0; overflow: visible; background: transparent; box-shadow: none; }
-.fp-fan--guide > .fp-capture img { object-fit: contain; }
 /* Knowunity is the one flair moment: the fan opens wider and its right phone
    runs off the edge of the screen. Static; no entrance motion. */
 .flagship-page--knowunity .fp-fan { --fan-spread: calc(var(--fan-w) * .67); --fan-shift: calc(var(--fan-w) * .16); }
@@ -4558,6 +4556,14 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
   height: calc((100dvh - 6rem) * var(--pz-scale)); width: auto;
   /* No rounding or frame: screenshots draw their own corners and borders, and clipping would cut them. */
 }
+/* A live iPhone in the viewer: a copy at a fixed width, zoomed as a whole so the text and the frame stay sharp. */
+.pz__phone {
+  /* The viewer sits outside the page, so the page's color tokens are not inherited: set the ones the phone uses. */
+  --paper: var(--shell-paper); --paper-2: var(--shell-paper-2); --ink: var(--shell-ink); --ink-2: var(--shell-ink-2);
+  --hair: var(--shell-hair); --green: var(--shell-green);
+  --pz-scale: 1; flex: none; margin: auto; width: 340px; zoom: calc(var(--pz-scale) * var(--pz-fit, 1.1));
+}
+.pz__phone .iph { width: 100%; }
 @media (prefers-reduced-motion: no-preference) { .pz__img { transition: height .18s ease; } }
 
 /* ---------- Case-study disclosures, redesigned (2026-11-20) ----------

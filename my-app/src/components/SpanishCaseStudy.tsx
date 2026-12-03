@@ -59,8 +59,8 @@ type SpanishCaseStudyProps = {
 };
 
 const projectArt = (title: string) => {
-  if (/memorial|msk/i.test(title)) return { mapSrc: "/assets/msk/mskcc-map.jpg", edition: "struct" as const };
-  return { mapSrc: "/riso/elevation-04.jpg", edition: "olive" as const };
+  if (/memorial|msk/i.test(title)) return { mapSrc: "/assets/msk/mskcc-map.webp", edition: "struct" as const };
+  return { mapSrc: "/riso/elevation-04.webp", edition: "olive" as const };
 };
 
 /**

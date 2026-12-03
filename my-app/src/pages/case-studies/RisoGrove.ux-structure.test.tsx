@@ -59,7 +59,9 @@ describe("FloraGrove recruiter-scan structure", () => {
     expect(ledger?.textContent).toContain("how sure it is, and its sources");
     expect(ledger?.textContent).toContain("Remove scorekeeping");
     expect(decisions.querySelectorAll(".rp-decision")).toHaveLength(0);
-    expect(decisions.querySelectorAll("img")).toHaveLength(0);
+    // No first-build pictures in this section. The four current prototype screens (2026-12-03, Hillary) sit in the phone row.
+    expect(decisions.querySelectorAll("img:not(.fp-phoneRow img)")).toHaveLength(0);
+    expect(decisions.querySelectorAll(".fp-phoneRow figure")).toHaveLength(4);
     expect(container.querySelectorAll('img[src*="grove-live"], img[src*="grove1"]')).toHaveLength(0);
     // The hero loops the demo video instead; it has a visible pause control.
     const demo = container.querySelector<HTMLVideoElement>("#grove-start video[loop]");

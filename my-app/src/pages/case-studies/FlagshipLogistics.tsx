@@ -88,7 +88,7 @@ export default function FlagshipLogistics() {
 
       <header className="rp-hero fp-hero" id="log-start">
         <CartoField
-          mapSrc="/riso/elevation-02.jpg"
+          mapSrc="/riso/elevation-02.webp"
           edition="struct"
           mapZoom={1.2}
           mapPosition="50% 46%"
@@ -110,7 +110,7 @@ export default function FlagshipLogistics() {
           {/* 2026-11-15: the small move-01 line drawing (it repeats in "three
               moves" below) gave way to a schematic of the whole warehouse move,
               after Lex asked for bigger heroes that explain the story. */}
-          <LogisticsMoveMap />
+          <LogisticsMoveMap initialMode="before" />
         </div>
       </header>
 

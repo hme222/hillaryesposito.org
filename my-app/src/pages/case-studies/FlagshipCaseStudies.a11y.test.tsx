@@ -453,7 +453,7 @@ describe("flagship case-study accessibility", () => {
     });
     expect(container.querySelectorAll(".fp-themes li")).toHaveLength(6);
     expect(container.querySelectorAll(".fp-hypotheses article")).toHaveLength(2);
-    expect(container.querySelectorAll(".fp-guideScreens img")).toHaveLength(3);
+    expect(container.querySelectorAll(".fp-guideScreens [role=\"img\"]")).toHaveLength(3);
     const text = container.textContent || "";
     // The limits stay on the page: no patient interviews, untested, and the
     // projection is labeled as a different measure from the observed count.

@@ -5,6 +5,7 @@ import CaseStudyChapters, { CaseStudyChapter, chapterLabel } from "../../compone
 import CaseStudyCredential, { CaseStudyCredentialData } from "../../components/flagship/CaseStudyCredential";
 import CaseStudyReel, { CaseStudyReelData } from "../../components/flagship/CaseStudyReel";
 import DecisionStory from "../../components/flagship/DecisionStory";
+import PhoneRow from "../../components/flagship/PhoneRow";
 import EvidenceField from "../../components/flagship/EvidenceField";
 import ResultLine from "../../components/flagship/ResultLine";
 import CaseMore from "../../components/CaseMore";
@@ -52,6 +53,15 @@ const FRAMES = [
   { src: "/assets/knowunity/say-it-back-recap.webp", alt: "End-of-session summary, “You can say 3 of 4 back without help,” with a Practice what I missed button" },
   { src: "/assets/knowunity/say-it-back-mic-primer.webp", alt: "Panel asking to turn on the mic, with a Type instead option, opened over a chemistry question" },
   { src: "/assets/knowunity/say-it-back-second-miss.webp", alt: "Screen after a second wrong answer: “One more go, then I’ll show you the answer,” with a fill-in-the-blank hint" },
+];
+
+// The whole flow in the order a student sees it. Captions describe only what is on each screen.
+const FLOW_SCREENS = [
+  { src: "/assets/knowunity/say-it-back-question.webp", alt: "Question screen: Chemistry, Explain: Formal charge. Say what formal charge means, in your own words. A microphone button, with Start speaking, Type instead, and I don’t know this one.", caption: "The question: say it in your own words." },
+  { src: "/assets/knowunity/say-it-back-mic-primer.webp", alt: FRAMES[2].alt, caption: "Turning on the mic, with Type instead." },
+  { src: "/assets/knowunity/say-it-back-second-miss.webp", alt: FRAMES[3].alt, caption: "After a second miss: one more go." },
+  { src: "/assets/knowunity/say-it-back-pass.webp", alt: FRAMES[0].alt, caption: "A correct answer, with your own words under “You said.”" },
+  { src: "/assets/knowunity/say-it-back-recap.webp", alt: FRAMES[1].alt, caption: "The recap: how many you can say back." },
 ];
 
 // The sizzle reel: 1280×720, 52s, H.264 with a music bed and no narration,
@@ -145,7 +155,7 @@ export default function FlagshipKnowunity() {
 
       <header className="rp-hero fp-hero" id="knowunity-start" data-language-anchor="knowunity-start">
         <CartoField
-          mapSrc="/riso/elevation-03.jpg"
+          mapSrc="/riso/elevation-03.webp"
           edition="struct"
           mapZoom={1.14}
           mapPosition="52% 44%"
@@ -155,7 +165,7 @@ export default function FlagshipKnowunity() {
           <div className="rp-clearing">
             <h1 className="rp-h1">2.5-week design sprint with an edtech startup, run by Yummy{"\u00a0"}Labs</h1>
             <p className="rp-sub">
-              In the sprint (a timed design challenge), I worked alone on a real assignment from Knowunity, a study app whose mascot is Knowie. I designed and built a working prototype. <b>It can’t hear or grade real speech yet, and no student has tried it.</b>
+              In the sprint (a timed design challenge), I worked alone on a real assignment from Knowunity, a study app whose mascot is Knowie. I designed and built a working prototype. It can’t hear or grade real speech yet, and no student has tried it.
             </p>
             <div className="rp-hero__ctas">
               <a className="rp-cta" href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer">
@@ -216,6 +226,7 @@ export default function FlagshipKnowunity() {
             <article><span>I did</span><h3>The screens, the choices, and the build</h3><p>A Next.js prototype, phone-sized (390px wide), in dark mode. Plus a Storybook, a catalog of its parts, built on their kit. Claude Code, an AI coding tool, wrote most of the code from my written plans.</p></article>
           </div>
           <CaseStudyReel reel={REEL} />
+          <PhoneRow screens={FLOW_SCREENS} app="knowunity" label="Five screens from the Knowunity prototype, in order" />
           <div className="rp-hero__ctas">
             <a className="rp-cta" href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer">
               <span className="rp-ext">Try the working prototype</span><span className="sr-only">{t("a11y.newTab")}</span>

@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../app/LanguageContext";
 import CaseStudyChapters, { CaseStudyChapter, chapterLabel } from "../../components/flagship/CaseStudyChapters";
+import PhoneRow from "../../components/flagship/PhoneRow";
 import ResultLine from "../../components/flagship/ResultLine";
 import RisoDefs from "../../components/riso/RisoDefs";
 import CartoField from "../../components/riso/CartoField";
@@ -143,6 +144,15 @@ function GroveDemoLoop() {
   );
 }
 
+
+// Real captures from the prototype (made-up sample data). Captions describe only what is on each screen.
+const PROTOTYPE_SCREENS = [
+  { src: "/assets/grove/reel/today.webp", alt: "Today screen of the FloraGrove prototype: Ready for your first care? with a Log care for Spider Plant button, Something look off? and a next lesson from Pip, Soil finger-test.", caption: "Today: log a first care, or start the next lesson." },
+  { src: "/assets/grove/reel/pip.webp", alt: "Pip’s nook screen of the FloraGrove prototype: Pip’s note says I’ll be on the windowsill if you need me. Below, Your plants shows a Spider Plant marked Healthy with a Looks off button.", caption: "Pip’s nook, with your plants below." },
+  { src: "/assets/grove/reel/lesson.webp", alt: "Lesson card 1 of 5 in the FloraGrove prototype: The hook, Erase the plant guilt. The text says most plants die from drowning, so listen to the soil, not the calendar. A button reads I’m ready to unlearn.", caption: "A lesson card: Erase the plant guilt." },
+  { src: "/assets/grove/reel/first-care.webp", alt: "Dialog in the FloraGrove prototype after a first care is logged: Your grove remembers. Buttons: Keep going, and Tell a friend.", caption: "After a first care is logged: Your grove remembers." },
+];
+
 export default function RisoGrove() {
   const { lang } = useLanguage();
   usePageTitle(PAGE_TITLES.grove, lang !== "es");
@@ -165,11 +175,11 @@ export default function RisoGrove() {
       {/* LANDING: what it is, the prototype video, and the waitlist. */}
       <header className="rp-hero" id="grove-start" data-language-anchor="grove-start">
         <CartoField
-          mapSrc="/riso/elevation-02.jpg"
+          mapSrc="/riso/elevation-02.webp"
           edition="pine"
           mapZoom={1.15}
           mapPosition="60% 42%"
-          secondaryMapSrc="/riso/elevation-03.jpg"
+          secondaryMapSrc="/riso/elevation-03.webp"
         />
         <div className="rp-hero__content">
           <div className="rp-clearing">
@@ -266,6 +276,7 @@ export default function RisoGrove() {
               </div>
             ))}
           </dl>
+          <PhoneRow screens={PROTOTYPE_SCREENS} app="grove" label="Four screens from the FloraGrove prototype" />
           <p className="rp-lede">
             <strong>Not built yet:</strong> the rest of the polished redesign, screens for empty or error moments, and a second round of testing.
           </p>

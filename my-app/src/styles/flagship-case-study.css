@@ -938,7 +938,7 @@
 /* Spread across the full column (Lex, 2026-11-13: "make the phone screens
    big"). 300px caps the 450px-wide sources at 1.5x; one aspect-ratio keeps
    the three captions on one baseline (guide-1 is 450 wide, the others 452). */
-.fp-guideScreens { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-between; gap: 1.25rem; margin: 2rem 0 0; }
+.fp-guideScreens { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: space-between; gap: 1.25rem; margin: 2rem 0 0; }
 .fp-guideScreens figure { margin: 0; }
 .fp-guideScreens img { display: block; width: 100%; height: auto; aspect-ratio: 452 / 800; object-fit: contain; }
 .fp-guideScreens figcaption { margin-top: .5rem; color: var(--ink-2); font-size: var(--fs-small); }
@@ -950,7 +950,7 @@
 @media (max-width: 760px) {
   .fp-letterStats, .fp-hypotheses { grid-template-columns: minmax(0, 1fr); }
   .fp-themes { grid-template-columns: minmax(0, 1fr); }
-  .fp-guideScreens { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+  .fp-guideScreens { grid-template-columns: minmax(0, 340px); justify-content: center; gap: 2rem; }
   .fp-guideScreens figcaption { font-size: var(--fs-small); }
 }
 
@@ -1274,3 +1274,5 @@
 /* Whose seat the blueprint is drawn from: a quiet caption under the tray, same
    italic muted treatment as the other figure captions. */
 .fp-blueprint__seat { margin: .75rem 0 0; font-style: italic; font-size: var(--fs-small); line-height: 1.7; color: var(--ink-2); text-align: center; }
+
+.fp-guidePaths__title { margin: 2.25rem 0 .5rem; font-size: var(--fs-large); line-height: 1.1; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
