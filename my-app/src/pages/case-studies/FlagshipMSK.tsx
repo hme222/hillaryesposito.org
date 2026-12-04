@@ -175,7 +175,8 @@ export default function FlagshipMSK() {
               removed at Hillary's request (2026-11-20). */}
           {/* The word-for-word step lists were cut 2026-11-17 (repetition cut):
               both journey pictures already list the six and five steps as text. */}
-          <p className="rp-lede rp-reveal">Four departments: clinical, IT, operations, and health information management (HIM). I learned the path by doing the jobs, talking with each department, and reading the paper trail. I worked with leadership on the rollout. I walked IT and UX through every decision in a full pitch.</p>
+          <p className="rp-lede rp-reveal">I mapped the route across clinical, IT, operations, and health information management (HIM). I did the work, talked with each team, and followed the paper trail.</p>
+          <p className="rp-lede rp-reveal">The hospital needed to fund a new role to oversee digital filing. While the build waited for funding, I worked through the design decisions with IT and UX.</p>
         </div>
       </section>
 
@@ -300,7 +301,7 @@ export default function FlagshipMSK() {
       <section className="rp-section" id="msk-sustainment" data-language-anchor="msk-sustainment">
         <div className="rp-wrap">
           <h2 className="rp-title">What happened after I left that role.</h2>
-          <p className="rp-lede rp-reveal">IT and finance loved the idea, but it needed a new hire to oversee the digital side of scanning and the EMR. IT was also in the middle of a big overhaul. So I gave up time: I worked through the design decisions with IT and UX ahead of time, and the build waited for funding. That came after I’d moved to my admin role at MSK. IT built it then. It changed from my pitch, and I didn’t know. Later, while training new employees, I saw it in the live system.</p>
+          <p className="rp-lede rp-reveal">By the time funding came through, I’d moved to an administrative role at MSK. IT built a version that differed from my proposal.</p>
           {/* Added 2026-10-22 (portfolio review, UXfolio 2026 ch. 4.3): the
               outcome is owner-reported and no post-launch measurement is
               known, so the page says what would have shown it. Hillary

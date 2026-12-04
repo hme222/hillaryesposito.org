@@ -81,11 +81,12 @@ describe("healthcare product designer hiring path", () => {
 
     expect(Array.from(selected.querySelectorAll("strong"), (item) => item.textContent)).toEqual([
       "Service design project for Memorial Sloan Kettering Cancer Center",
-      "Healthcare research based on changing Medicaid requirements",
+      "A guide for one New York Medicaid letter",
       "2.5-week design sprint with an edtech startup, run by Yummy Labs",
     ]);
     expect(labels.some((label) => label.textContent === "Supporting evidence")).toBe(false);
-    expect(selected.textContent).toContain("Six interviews with clinic and insurer staff");
+    expect(selected.textContent).toContain("I interviewed six clinic and insurer staff.");
+    expect(selected.textContent).toContain("A review of public rules led me to one sample New York Medicaid letter");
     expect(selected.textContent).toContain("the listening is faked");
     expect(selected.querySelector(".recruiter-panel__allWork")?.textContent).toContain("See all work");
 

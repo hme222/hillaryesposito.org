@@ -205,15 +205,15 @@ export default function RisoGrove() {
       </header>
 
       {/* Said once, here; the survey lede no longer repeats it. Count comes from CORE_FEATURES. */}
-      <ResultLine eyebrow="What I found" text={`Twelve features became ${countWord(CORE_FEATURES.length)}.`} />
+      <ResultLine eyebrow="What I prioritized" text={`Twelve features became ${countWord(CORE_FEATURES.length)}.`} />
 
       {/* STORY 1: the first version did too much. */}
       <section className="rp-section" id="grove-research" data-language-anchor="grove-research">
         <div className="rp-wrap">
           <p className="rp-kicker">{chapterLabel(CHAPTERS, "grove-research")}</p>
-          <h2 className="rp-title">The first version tried to do too{" "}much.</h2>
+          <h2 className="rp-title">People couldn’t find their plants from the feed.</h2>
           <p className="rp-lede">
-            It opened on a feed and a mission. From March to May 2026, I tested it with five people. From the feed, they couldn’t find their own plants.
+            The first prototype opened on a feed and a mission. From March to May 2026, I tested it with five people.
           </p>
           {/* Interview-sourced human line (Better Stories pass, 2026-11-10); source: design-docs/case-study-stories. */}
           <p className="rp-humanLine">I know plants, so I wanted more features. Five users changed that.</p>
@@ -227,7 +227,7 @@ export default function RisoGrove() {
       <section className="rp-section" id="grove-survey" data-language-anchor="grove-survey">
         <div className="rp-wrap">
           <p className="rp-kicker">{chapterLabel(CHAPTERS, "grove-survey")}</p>
-          <h2 className="rp-title">Then 37 people picked what it could not launch{" "}without.</h2>
+          <h2 className="rp-title">I used a survey to choose what to build first.</h2>
           <p className="rp-lede">
             From May 22 to October 16, 37 people filled out a survey: 31 plant owners and caretakers, three florists, and three bouquet buyers. Each picked three features.
           </p>
@@ -236,7 +236,7 @@ export default function RisoGrove() {
             {CORE_FEATURES.map(renderRankRow)}
           </ol>
           <p className="rp-lede">
-            <strong>Limit:</strong> a survey tells you what people say they want. It set the order for the next build, but it does not prove what people would actually do.
+            <strong>Limit:</strong> the rankings reflect what respondents said mattered. I used them to set priorities for the next build.
           </p>
         </div>
       </section>
@@ -278,8 +278,9 @@ export default function RisoGrove() {
           </dl>
           <PhoneRow screens={PROTOTYPE_SCREENS} app="grove" label="Four screens from the FloraGrove prototype" />
           <p className="rp-lede">
-            <strong>Not built yet:</strong> the rest of the polished redesign, screens for empty or error moments, and a second round of testing.
+            The remaining screens, including empty and error states, are still in the plan.
           </p>
+          <p className="rp-lede">In the next test, I’d watch new plant owners try to find their plants and explain what needs care today.</p>
           <CaseMore label="What the phases mean">
             <div className="rp-note">
               <p className="rp-note__k">What the three phases mean</p>

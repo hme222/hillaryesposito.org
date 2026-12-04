@@ -1,5 +1,6 @@
 import type { SpanishCaseStudyData } from "../components/SpanishCaseStudy";
 import { KNOWUNITY_BADGE_ASSET } from "./knowunityBadge";
+import { translate } from "../i18n/strings";
 
 export const GROVE_ES: SpanishCaseStudyData = {
   // No-break space before the last word, so it never strands on line two.
@@ -14,7 +15,7 @@ export const GROVE_ES: SpanishCaseStudyData = {
   humanLine: "Sé de plantas, así que quería más funciones. Cinco usuarios lo cambiaron.",
   heroLink: { label: "Unirse a la lista de espera", href: "https://floragrove.app" },
   // Said once, here; the survey section no longer repeats it.
-  resultLine: { eyebrow: "Lo que encontré", text: "Doce funciones se volvieron tres." },
+  resultLine: { eyebrow: "Lo que prioricé", text: "Doce funciones se volvieron tres." },
   stats: [
     { label: "Rol", value: "Diseñadora de producto (en solitario)" },
     { label: "Muestra", value: "37 respuestas de encuesta" },
@@ -26,9 +27,9 @@ export const GROVE_ES: SpanishCaseStudyData = {
       anchor: "grove-research",
       chapter: "Primera prueba",
       eyebrow: "Primera versión",
-      title: "La primera versión intentaba hacer demasiado.",
+      title: "La gente no encontraba sus plantas entre las publicaciones.",
       body: [
-        "Abría con publicaciones de otras personas y una misión. De marzo a mayo de 2026, la probé con cinco personas. Desde las publicaciones, no encontraban sus propias plantas.",
+        "El primer prototipo abría con publicaciones de otras personas y una misión. Lo probé con cinco personas de marzo a mayo de 2026.",
         "Límite: las sesiones de prueba mostraron confusión, pero no guardé notas de cada tarea.",
       ],
     },
@@ -36,10 +37,10 @@ export const GROVE_ES: SpanishCaseStudyData = {
       anchor: "grove-survey",
       chapter: "Encuesta",
       eyebrow: "Encuesta",
-      title: "Luego 37 personas eligieron lo que la app necesitaba para lanzarse.",
+      title: "Usé una encuesta para decidir qué construir primero.",
       body: [
         "Del 22 de mayo al 16 de octubre, 37 personas respondieron una encuesta: 31 dueños y cuidadores de plantas, tres floristas y tres compradores de ramos. Cada una eligió tres funciones.",
-        "Límite: una encuesta muestra lo que la gente dice que quiere. Me sirvió para ordenar lo próximo que construyo, pero no prueba lo que la gente haría de verdad.",
+        "El orden refleja lo que la gente dijo que le importaba. Usé las respuestas para definir las prioridades de la siguiente versión.",
       ],
       bullets: [
         "Recordatorios inteligentes: 76%.",
@@ -54,7 +55,8 @@ export const GROVE_ES: SpanishCaseStudyData = {
       title: "El prototipo ahora abre con sus propias plantas. Lo demás está planeado.",
       body: [
         "Antes, abría con las publicaciones de otras personas. Los tres cambios de abajo todavía son planes.",
-        "Todavía no está construido: el resto del rediseño pulido, las pantallas para momentos vacíos o de error, y una segunda ronda de pruebas.",
+        "Las pantallas que faltan, incluidas las de estados vacíos y errores, siguen en el plan.",
+        "En la próxima prueba, observaría si quienes recién empiezan a cuidar plantas pueden encontrar las suyas y explicar cuáles necesitan atención hoy.",
       ],
       bullets: [
         "Recordatorios: cambiar las misiones insistentes y las publicaciones por un solo resumen tranquilo por la mañana.",
@@ -107,7 +109,8 @@ export const MSK_ES: SpanishCaseStudyData = {
       eyebrow: "Así que conté los pasos",
       title: "Dibujé un mapa que las cuatro áreas podían ver.",
       body: [
-        "Hablé con todas las áreas que tocaba el papel: clínica, TI, operaciones y HIM (gestión de información de salud). Aprendí el recorrido haciendo esos trabajos, hablando con cada área y revisando el rastro en papel. Trabajé con la dirección en la implementación. Repasé cada decisión con TI y UX en una propuesta completa.",
+        "Mapeé el recorrido por cuatro áreas: clínica, TI, operaciones y HIM (gestión de información de salud). Hice el trabajo, hablé con cada equipo y seguí el rastro en papel.",
+        "El hospital necesitaba financiar un puesto para supervisar el archivo digital. Mientras el desarrollo esperaba los fondos, revisé las decisiones de diseño con TI y UX.",
       ],
       bullets: [
         "Antes · seis pasos: abrir la cola del panel, encontrar el mensaje, imprimirlo, enviar el papel a HIM, esperar a que lo escaneen y volver después a revisar que se archivó.",
@@ -165,7 +168,7 @@ export const MSK_ES: SpanishCaseStudyData = {
       eyebrow: "La prueba de verdad llegó después",
       title: "Lo que pasó después de que dejé ese puesto.",
       body: [
-        "A TI y a finanzas les encantó la idea, pero faltaba un puesto nuevo: alguien que supervisara la parte digital del escaneo y del EMR. TI también estaba en medio de una gran renovación. Así que cedí tiempo: resolví las decisiones de diseño con TI y UX por adelantado, y la construcción esperó el financiamiento. Llegó cuando yo ya había pasado a mi puesto de asistente administrativa en MSK. TI lo construyó entonces. Cambió respecto a mi propuesta, y yo no lo supe. Más tarde, mientras capacitaba a nuevos empleados, lo vi en el sistema en uso.",
+        "Cuando llegaron los fondos, yo ya había pasado a un puesto administrativo en MSK. TI creó una versión que difería de mi propuesta.",
         "Un desvío personal pasó a ser parte del sistema compartido. El curso en lenguaje sencillo logró que el área se certificara antes de la fecha límite.",
         "Lo que habría medido: que yo sepa, nadie lo midió. Habría seguido tres cosas: los minutos desde que llega un mensaje hasta que queda en la historia clínica, los mensajes archivados en la historia clínica del paciente equivocado y las páginas impresas.",
       ],
@@ -402,17 +405,16 @@ export const KNOWUNITY_ES: SpanishCaseStudyData = {
 // only. Section anchors match the English chapter ids so the language switch
 // lands in place.
 export const UXWOMAN_ES: SpanishCaseStudyData = {
-  title: "Investigación en salud basada en los requisitos cambiantes de\u00a0Medicaid",
+  title: translate("es", "home.proj.uxwoman.title"),
   breadcrumb: "UX Woman",
   meta: "UX Woman · Investigación en salud · Guía para una carta de Medicaid",
   intro:
-    "UX Woman es una aceleradora de diseño de experiencia de usuario (UX) de 7 meses, guiada por mentores. Entrevisté a seis personas que trabajan en clínicas y aseguradoras. Luego diseñé una guía para una carta pública de muestra de Medicaid de Nueva York, el programa público de seguro médico, sobre su nuevo requisito de trabajo.",
+    "En el programa de 7 meses de UX Woman, entrevisté a seis personas de clínicas y aseguradoras. Revisé las reglas públicas y diseñé una guía a partir de una carta de muestra de Medicaid de Nueva York sobre el requisito de trabajo.",
   /* Interview-sourced human line (Better Stories pass, 2026-11-10). Spanish is a draft translation for Hillary to review. */
   humanLine: "Un líder de hospital me dijo: la IA (inteligencia artificial) ayuda a los hospitales a prepararse y a las aseguradoras a denegar.",
-  // "La guía empieza por la carta…" is said once, here; "No está probada" stays in the intro too as the honesty limit.
   resultLine: {
     eyebrow: "En qué punto está",
-    text: "Diseñé una guía que empieza por la carta que tienes en la mano. No está probada.",
+    text: "La guía está hecha. Queda pendiente probarla con lectores.",
     source: "No se entrevistó a ningún paciente.",
   },
   stats: [
@@ -436,17 +438,18 @@ export const UXWOMAN_ES: SpanishCaseStudyData = {
       eyebrow: "Entrevistas",
       title: "De las entrevistas salieron seis temas.",
       body: [
-        // Hillary's themes line (2026-11-16); Spanish is a draft for her review.
-        "En las entrevistas, me contaron que cambiar de aseguradora afectaba la atención. Después leí las reglas públicas y vi que una ley federal cambiaba cómo funcionan estos programas. Me preocupó que la gente perdiera su cobertura. Por eso elegí el seguro público (Medicaid) y dejé de lado el seguro privado y los problemas de los hospitales con las autorizaciones previas (cuando el seguro tiene que aprobar la atención primero). Hice sola una guía a partir de la carta de Nueva York sobre el requisito de trabajo de Medicaid. Algunas personas de administración de salud y algunos proveedores me están ayudando a revisarla.",
+        "El personal me contó que cambiar de aseguradora afectaba la atención. Después, al revisar las reglas públicas, me hice una pregunta más concreta. ¿Podían los lectores saber, a partir de una carta de Medicaid de Nueva York, qué hacer para conservar su cobertura?",
+        "Me enfoqué en esa carta y dejé de lado las autorizaciones de los hospitales.",
         "Por cada entrevista, agrupé mis notas por tema en un tablero. También usé seis fuentes públicas. No se nombra a nadie y no recopilé información privada de salud.",
+        "Añadí los temas sobre el papeleo para justificar un tratamiento y las reglas poco claras de las aseguradoras tras una revisión con IA. Hay evidencia de ambos en las notas de las entrevistas. No tengo un registro de qué revisó o sugirió la herramienta.",
       ],
       bullets: [
         "Nadie es claramente responsable: el personal no ve quién tiene una solicitud ni dónde está.",
         "La vida se atraviesa: la vivienda, el transporte y el cuidado de otras personas pueden cambiar el plan.",
         "Seguimiento a mano: el personal da seguimiento por teléfono, por fax y con muchos clics.",
         "La IA ayuda, una persona revisa: el personal todavía revisa lo que produce la herramienta de IA.",
-        "Probar que el tratamiento es necesario: las aseguradoras dicen que no según el papeleo. Añadido tras una segunda revisión con IA.",
-        "Las reglas de las aseguradoras no son claras: cambian de una aseguradora a otra y las razones son difíciles de encontrar. Añadido tras una segunda revisión con IA.",
+        "Probar que el tratamiento es necesario: las aseguradoras dicen que no según el papeleo.",
+        "Las reglas de las aseguradoras no son claras: cambian de una aseguradora a otra y las razones son difíciles de encontrar.",
       ],
     },
     {
@@ -465,7 +468,7 @@ export const UXWOMAN_ES: SpanishCaseStudyData = {
       title: "La guía que hice.",
       body: [
         "Una pregunta elige el camino: ¿hay una fecha en la carta? Si la hay, la guía muestra lo que pide la carta y luego una lista de pasos con un botón que agrega la fecha límite a tu calendario. Si no, muestra dónde encontrar la fecha y cómo hablar con una persona. Cada pantalla tiene un botón para hablar con una persona.",
-        "Mi segunda idea es una hoja de estado para el personal de la clínica: quién tiene cada solicitud abierta, qué falta y quién actúa después. Responde una pregunta: ¿el siguiente paso me toca a mí? Es un concepto de diseño, no un aviso oficial.",
+        "Cuatro de las seis personas entrevistadas describieron solicitudes que quedaron en espera de otro equipo, se perdieron o llegaron a la persona equivocada. De ahí salió otra idea para el personal de la clínica. Una hoja muestra quién tiene la solicitud, qué falta y quién actúa después. Todavía no se ha probado.",
       ],
     },
     {
@@ -474,7 +477,7 @@ export const UXWOMAN_ES: SpanishCaseStudyData = {
       title: "Construida, aún sin probar.",
       body: [
         "Prueba 1, revisión de la carta: calificar la carta de muestra según las seis cosas que el lector necesita saber. La suposición 1 se sostiene si al menos una falta o no está clara.",
-        "Prueba 2, preguntas a lectores: adultos de 19 a 64 años responden cuatro preguntas sobre la carta y luego dicen qué más necesitaban. Fijaré la calificación para aprobar antes de hacer la prueba.",
+        "Prueba 2, preguntas a lectores: hacer cuatro preguntas sobre la carta a personas de 19 a 64 años. Entre ellas, qué les aplica, qué deben enviar y para cuándo. Fijaré el puntaje mínimo antes de las sesiones.",
         "Versión 1: construida, sin probar. Versión 2: solo si las pruebas encuentran vacíos. Versión 3: solo si el estado aprueba una forma de ofrecerla.",
       ],
     },

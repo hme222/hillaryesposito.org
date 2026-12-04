@@ -197,7 +197,8 @@ describe("flagship case-study accessibility", () => {
     expect(container.textContent).toContain("The three changes below are still plans.");
     expect(container.querySelectorAll('.rp-decisionRecord[aria-label="FloraGrove’s three planned changes"] dt')).toHaveLength(3);
     expect(container.querySelectorAll(".rp-decision")).toHaveLength(0);
-    expect(container.textContent).toContain("Not built yet: the rest of the polished redesign, screens for empty or error moments, and a second round of testing");
+    expect(container.querySelector("#grove-survey")?.textContent).toContain("the rankings reflect what respondents said mattered");
+    expect(container.querySelector("#grove-decisions")?.textContent).toContain("In the next test");
   });
 
   it("ties each logistics result to its mechanism and its Officer Evaluation Report source", async () => {
@@ -446,12 +447,18 @@ describe("flagship case-study accessibility", () => {
     await act(async () => {
       root.render(<FlagshipUxWoman />);
     });
-    expect(container.querySelector("h1")?.textContent).toBe("Healthcare research based on changing Medicaid\u00a0requirements");
+    expect(container.querySelector("h1")?.textContent).toBe("A guide for one New York Medicaid letter");
     expect(container.querySelector(".rp-heroEvidence dt")?.textContent).toBe("Role");
     ["uxwoman-start", "uxwoman-problem", "uxwoman-research", "uxwoman-findings", "uxwoman-guide", "uxwoman-next"].forEach((id) => {
       expect(container.querySelector(`#${id}`)).not.toBeNull();
     });
     expect(container.querySelectorAll(".fp-themes li")).toHaveLength(6);
+    expect(container.querySelector(".fp-themes")?.textContent).not.toContain("AI-assisted review");
+    expect(container.querySelector("#uxwoman-research details")?.textContent).toContain("The interview notes support both.");
+    expect(container.querySelector("#uxwoman-guide details")?.textContent).toContain("Four of the six interviewees described requests");
+    expect(container.querySelector("#uxwoman-guide details")?.textContent).toContain("It hasn’t been tested.");
+    const sections = Array.from(container.querySelectorAll("section"), (section) => section.id);
+    expect(sections.indexOf("uxwoman-midterm")).toBeGreaterThan(sections.indexOf("uxwoman-next"));
     expect(container.querySelectorAll(".fp-hypotheses article")).toHaveLength(2);
     expect(container.querySelectorAll(".fp-guideScreens [role=\"img\"]")).toHaveLength(3);
     const text = container.textContent || "";
@@ -475,8 +482,8 @@ describe("flagship case-study accessibility", () => {
     expect(container.querySelector(".rp-breadcrumb")).toBeNull();
     expect(container.querySelector("#es-uxwoman-findings")).not.toBeNull();
     expect(container.querySelector("#es-uxwoman-guide")).not.toBeNull();
-    expect(container.querySelector("h1")?.textContent).toBe("Investigación en salud basada en los requisitos cambiantes de\u00a0Medicaid");
-    expect(container.textContent).toContain("UX Woman es una aceleradora de diseño de experiencia de usuario (UX) de 7 meses, guiada por mentores.");
+    expect(container.querySelector("h1")?.textContent).toBe("Una guía para una carta de Medicaid de Nueva York");
+    expect(container.textContent).toContain("entrevisté a seis personas de clínicas y aseguradoras");
     ["UserTesting", "pretotipo"].forEach((phrase) => expect(container.textContent).not.toContain(phrase));
   });
 
@@ -739,7 +746,7 @@ describe("flagship case-study accessibility", () => {
 
     const dialog = container.querySelector<HTMLDialogElement>(".recruiter-panel");
     expect(dialog?.open).toBe(true);
-    expect(dialog?.textContent).toContain("Healthcare research based on changing Medicaid requirements");
+    expect(dialog?.textContent).toContain("A guide for one New York Medicaid letter");
     expect(dialog?.textContent).toContain("Service design project for Memorial Sloan Kettering Cancer Center");
     expect(dialog?.textContent).toContain("See all work");
 
@@ -749,7 +756,7 @@ describe("flagship case-study accessibility", () => {
     );
     expect(projectTitles).toEqual([
       "Service design project for Memorial Sloan Kettering Cancer Center",
-      "Healthcare research based on changing Medicaid requirements",
+      "A guide for one New York Medicaid letter",
       "2.5-week design sprint with an edtech startup, run by Yummy Labs",
     ]);
     expect(dialog?.textContent).toContain("I mapped the four-department workaround and presented the queue to leadership and IT, who later built it.");
@@ -817,7 +824,7 @@ describe("flagship case-study accessibility", () => {
 
   it.each([
     ["MSK", <FlagshipMSK />, "Service design project\u00a0for Memorial Sloan Kettering Cancer\u00a0Center", "They are not MSK’s actual design."],
-    ["FloraGrove", <RisoGrove />, "Product design and research for\u00a0FloraGrove, a pre-launch plant-care\u00a0app", "it does not prove what people would actually do"],
+    ["FloraGrove", <RisoGrove />, "Product design and research for\u00a0FloraGrove, a pre-launch plant-care\u00a0app", "the rankings reflect what respondents said mattered"],
   ])("%s leads with a project-label title and visible evidence boundary", async (_name, page, title, boundary) => {
     await act(async () => {
       root.render(page);

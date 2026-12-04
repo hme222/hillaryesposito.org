@@ -10,6 +10,7 @@ import CartoField from "../../components/riso/CartoField";
 import RisoDefs from "../../components/riso/RisoDefs";
 import SpanishCaseStudy from "../../components/SpanishCaseStudy";
 import { UXWOMAN_ES } from "../../data/spanishCaseStudies";
+import { STRINGS } from "../../i18n/strings";
 import useFlagshipReveal from "../../hooks/useFlagshipReveal";
 import usePageTitle, { PAGE_TITLES } from "../../hooks/usePageTitle";
 import "../../styles/riso-page.css";
@@ -40,13 +41,13 @@ const CHAPTERS: CaseStudyChapter[] = [
   { id: "uxwoman-next", label: "Next step" },
 ];
 
-const THEMES: { title: string; line: string; crossCheck?: boolean }[] = [
+const THEMES = [
   { title: "No clear owner", line: "Staff can't see who has a request or where it is." },
   { title: "Life gets in the way", line: "Housing, transportation and caregivers can change the plan." },
   { title: "Following up by hand", line: "Staff follow up by phone, by fax and through many clicks." },
   { title: "AI helps, a human checks", line: "Staff still check what the AI tool makes." },
-  { title: "Proving the treatment is needed", line: "Insurers say no based on the paperwork.", crossCheck: true },
-  { title: "Insurer rules are unclear", line: "Rules change from insurer to insurer, and the reasons are hard to find.", crossCheck: true },
+  { title: "Proving the treatment is needed", line: "Insurers say no based on the paperwork." },
+  { title: "Insurer rules are unclear", line: "Rules change from insurer to insurer, and the reasons are hard to find." },
 ];
 
 const READER_NEEDS = ["Where things stand", "What is missing", "Who acts next", "The due date", "A person to call", "What counts as proof"];
@@ -118,9 +119,9 @@ export default function FlagshipUxWoman() {
         <div className="rp-grain" />
         <div className="rp-hero__content">
           <div className="rp-clearing">
-            <h1 className="rp-h1">Healthcare research based on changing Medicaid{"\u00a0"}requirements</h1>
+            <h1 className="rp-h1">{STRINGS.en["home.proj.uxwoman.title"]}</h1>
             <p className="rp-sub">
-              In UX Woman, a 7-month user experience (UX) design program, I interviewed six people who work at clinics and insurance companies. Then I designed a guide to one sample letter from New York Medicaid, the public health insurance program, about its new work requirement.
+              In the 7-month UX Woman program, I interviewed six people who work at clinics and insurers. I reviewed public rules and designed a guide around one sample New York Medicaid work-requirement letter.
             </p>
             <dl className="rp-heroEvidence" aria-label="UX Woman project at a glance">
               <div><dt>Role</dt><dd>Solo researcher and designer · 2026</dd></div>
@@ -138,19 +139,11 @@ export default function FlagshipUxWoman() {
         </div>
       </header>
 
-      {/* "It is untested" and "no patient was interviewed" are the hero sub-line's own words. */}
       <ResultLine
         eyebrow="Where it stands"
-        text="I designed a guide that starts from the letter in your hand. It is untested."
-        source="No patient was interviewed."
+        text="The guide is built. Reader testing is still ahead."
+        source="I interviewed staff only."
       />
-
-      <section className="rp-section" id="uxwoman-midterm" aria-labelledby="uxwoman-midterm-title">
-        <div className="rp-wrap">
-          <h2 className="rp-title" id="uxwoman-midterm-title">I recorded my midterm presentation.</h2>
-          <CaseStudyReel reel={MIDTERM} />
-        </div>
-      </section>
 
       <section className="rp-section" id="uxwoman-problem" data-language-anchor="uxwoman-problem" data-evidence="true">
         <div className="rp-wrap">
@@ -175,8 +168,8 @@ export default function FlagshipUxWoman() {
         <div className="rp-wrap">
           <p className="rp-kicker">{chapterLabel(CHAPTERS, "uxwoman-research")}</p>
           <h2 className="rp-title">Six themes came out of the interviews.</h2>
-          {/* Hillary's own line linking the themes to the guide (2026-11-16, R7). */}
-          <p className="rp-lede">In the interviews, people told me that switching insurance providers affected care. Later I read the public rules and saw a federal law changing how these programs run. I worried people would lose coverage. So I chose public insurance (Medicaid) and set aside private insurance and hospitals’ problems with prior authorizations (when insurance has to approve care first). I built a guide from New York’s Medicaid work-requirement letter, alone. A few healthcare admins and providers are helping me vet it.</p>
+          <p className="rp-lede">Staff told me that switching insurers affected care. Later, a review of public rules raised a narrower question for me. Could readers tell from one New York Medicaid letter what they needed to do to keep coverage?</p>
+          <p className="rp-lede">I focused on that letter and set aside hospital approval workflows.</p>
           {/* Interview-sourced human line (Better Stories pass, 2026-11-10); moved here from the hero 2026-11-17. */}
           <p className="rp-humanLine">A hospital leader told me: AI (artificial intelligence) helps hospitals prepare, and insurers deny.</p>
           <ol className="fp-themes rp-reveal">
@@ -184,12 +177,12 @@ export default function FlagshipUxWoman() {
               <li key={theme.title}>
                 <h3>{theme.title}</h3>
                 <p>{theme.line}</p>
-                {theme.crossCheck ? <span className="fp-themes__tag">Added after a second check with AI</span> : null}
               </li>
             ))}
           </ol>
           <CaseMore label="Who I interviewed, and what I did not hear">
             <p>UX Woman is a mentor-led UX design accelerator. For each interview, I grouped my notes by topic on one board. I also used six public sources. Nobody is named, and I collected no private health information.</p>
+            <p>I added the themes on treatment paperwork and unclear insurer rules after an AI-assisted review. The interview notes support both. I don’t have a record of what the tool reviewed or suggested.</p>
             <p>I mapped a patient's path step by step. I built it from the public rules and one sample letter, not from patients, so the feelings and chances to help on it are guesses. My map of clinic staff work blends several roles. Two of the people behind it work outside New York.</p>
           </CaseMore>
         </div>
@@ -239,7 +232,8 @@ export default function FlagshipUxWoman() {
               <figcaption>Rough screen sketches (wireframes): date found, or no date. Items in brackets are placeholders. Click to enlarge.</figcaption>
             </figure>
           <CaseMore label="My second idea: a status sheet for clinic staff">
-            <p>My second idea is a status sheet for clinic staff. It shows who has each open request, what is missing and who acts next. It answers one question: is the next step mine?</p>
+            <p>Four of the six interviewees described requests that waited on another team, got lost, or went to the wrong person.</p>
+            <p>That led to a separate concept for staff. The sheet shows who has the request, what’s missing, and who acts next. It hasn’t been tested.</p>
           </CaseMore>
         </div>
       </section>
@@ -251,10 +245,17 @@ export default function FlagshipUxWoman() {
         title="Built, not yet tested."
         metrics={[
           { tag: "Test 1", n: "Letter check", label: "Score the sample letter on the six things a reader needs to know. Guess 1 holds if at least one is missing or unclear." },
-          { tag: "Test 2", n: "Reader questions", label: "Adults ages 19 to 64 answer four questions about the letter, then say what else they needed. I'll set the passing score before the test runs." },
+          { tag: "Test 2", n: "Reader questions", label: "Ask adults ages 19 to 64 four questions about the letter, including what applies to them, what to send, and by when. I’ll set the passing score before the sessions." },
         ]}
         route={["Version 1: built, not tested", "Version 2: only if the tests find gaps", "Version 3: only if the state approves a way to offer it"]}
       /></div>
+
+      <section className="rp-section" id="uxwoman-midterm" aria-labelledby="uxwoman-midterm-title">
+        <div className="rp-wrap">
+          <h2 className="rp-title" id="uxwoman-midterm-title">Midterm presentation</h2>
+          <CaseStudyReel reel={MIDTERM} />
+        </div>
+      </section>
 
       {/* Next case study sits above the closing band, so the band and the footer read as one ending. */}
       <Link className="rp-next" to="/case-study/knowunity"><div className="rp-next__inner"><div><p className="rp-next__eyebrow">Next case study</p><p className="rp-next__title">Knowunity</p></div><span className="rp-next__arrow" aria-hidden="true">→</span></div></Link>
