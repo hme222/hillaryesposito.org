@@ -19,6 +19,12 @@ const en = {
   // Appended in a visually hidden span to links that open a new tab, so the
   // accessible name starts with the visible text (WCAG 2.5.3).
   "a11y.newTab": " (opens in new tab)",
+  "a11y.enlargeScreen": "Enlarge screen: {screen}",
+  "a11y.enlargedScreen": "Enlarged screen: {screen}",
+  "a11y.zoom": "Zoom",
+  "a11y.zoomIn": "Zoom in",
+  "a11y.zoomOut": "Zoom out",
+  "a11y.zoomStage": "Enlarged screen. Scroll to move around when zoomed in.",
 
   // ── Global footer + recovery ──
   "footer.eyebrow": "Hillary Esposito · UX Designer & Researcher",
@@ -216,6 +222,12 @@ const es: Partial<Record<StringKey, string>> = {
   // ── App shell ──
   "app.skip": "Saltar al contenido principal",
   "a11y.newTab": " (se abre en una pestaña nueva)",
+  "a11y.enlargeScreen": "Ampliar pantalla: {screen}",
+  "a11y.enlargedScreen": "Pantalla ampliada: {screen}",
+  "a11y.zoom": "Ampliación",
+  "a11y.zoomIn": "Acercar",
+  "a11y.zoomOut": "Alejar",
+  "a11y.zoomStage": "Pantalla ampliada. Desplázate para ver otras partes de la imagen.",
 
   // ── Global footer + recovery ──
   "footer.eyebrow": "Hillary Esposito · Diseñadora UX e investigadora",
