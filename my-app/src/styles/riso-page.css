@@ -4095,10 +4095,10 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
    current screen sits in front at -4deg, the previous one behind at +5deg, both at
    full strength (70% opacity washed the back screen out). Each phone keeps its true tall shape (390:844 or the guide's 452:800)
    and fits the frame's height; cropping the bottom made them read as squares. */
-.rp-index__visual:has(.rp-phonePair) { padding: 0; }
+.rp-index__visual:has(.rp-phonePair, .hgp) { padding: 0; }
 /* Phone rows get a portrait frame (4:5), not the 16:10 plate the queue and the
    map use: in a wide box the phones were small and read as squares. */
-.rp-index__row--visual .rp-index__visual:has(.rp-phonePair) { aspect-ratio: 4 / 5; }
+.rp-index__row--visual .rp-index__visual:has(.rp-phonePair, .hgp) { aspect-ratio: 4 / 5; }
 .rp-phonePair { position: absolute; inset: 0; }
 .rp-index__visual .rp-phonePair .rp-phoneReel {
   position: absolute; height: 76%; width: auto; aspect-ratio: var(--phone-ar, 390 / 844);

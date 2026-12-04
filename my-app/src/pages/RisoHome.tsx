@@ -7,6 +7,7 @@ import MSKJourney from "../components/MSKJourney";
 import LogisticsMoveMap from "../components/LogisticsMoveMap";
 import WorkIndex from "../components/WorkIndex";
 import PhoneReel from "../components/PhoneReel";
+import GuidePhonePair from "../components/flagship/GuidePhonePair";
 import type { WorkIndexItem } from "../components/WorkIndex";
 import usePageTitle from "../hooks/usePageTitle";
 import useFlagshipReveal from "../hooks/useFlagshipReveal";
@@ -95,19 +96,7 @@ export default function RisoHome() {
         <LogisticsMoveMap decorative />
       </div>
     ),
-    "/case-study/ux-woman": (
-      <PhoneReel
-        pair
-        paused={reelsPaused}
-        aspect="452 / 800"
-        label={lang === "es" ? "Pantallas de la guía (concepto)" : "Guide concept screens"}
-        frames={[
-          { src: "/assets/uxwoman/guide-1.webp", name: lang === "es" ? "Inicio" : "Home" },
-          { src: "/assets/uxwoman/guide-2.webp", name: lang === "es" ? "¿Aplica?" : "Does it apply?" },
-          { src: "/assets/uxwoman/guide-3.webp", name: lang === "es" ? "Fecha de renovación" : "Renewal date" },
-        ]}
-      />
-    ),
+    "/case-study/ux-woman": <GuidePhonePair />,
     "/case-study/grove": (
       <PhoneReel
         pair
