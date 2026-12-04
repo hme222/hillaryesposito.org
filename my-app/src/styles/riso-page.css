@@ -5228,7 +5228,9 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer :is(.rp-copyEmail__add
    step labels use the smaller step so every word fits. */
 @media (min-width: 761px) and (max-width: 1000px) {
   .rp-index__row--visual { grid-template-columns: minmax(0, 1fr) clamp(300px, 46vw, 520px); }
-  .rp-index__shot--msk .msk-journey--static .msk-journey__track { gap: .3rem; }
+  /* 16px labels no longer fit five across in this column ("messa/ge"): wrap 3 + 2 as on phones, in the same 7:6 frame (2026-12-04). */
+  .rp-index__row--visual .rp-index__visual { aspect-ratio: 7 / 6; }
+  .rp-index__shot--msk .msk-journey--static .msk-journey__track { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
   .rp-index__shot--msk .msk-journey--static .msk-journey__track li { padding-inline: .15rem; }
   .rp-index__shot--msk .msk-journey--static .msk-journey__track li > b { font-size: var(--fs-small); overflow-wrap: anywhere; }
 }
