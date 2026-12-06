@@ -37,7 +37,23 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/r/:slug*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/riso/grove",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/riso/grove/",
       "destination": "/index.html"
     }
   ],

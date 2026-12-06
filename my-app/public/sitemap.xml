@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Regenerated at build by scripts/prerender-routes.mjs from src/seo/routeMeta.json. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.hillaryesposito.com/</loc></url>
-  <url><loc>https://www.hillaryesposito.com/about/</loc></url>
-  <url><loc>https://www.hillaryesposito.com/case-study/grove/</loc></url>
-  <url><loc>https://www.hillaryesposito.com/case-study/msk/</loc></url>
-  <url><loc>https://www.hillaryesposito.com/case-study/logistics/</loc></url>
-  <url><loc>https://www.hillaryesposito.com/case-study/ux-woman/</loc></url>
-  <url><loc>https://www.hillaryesposito.com/case-study/knowunity/</loc></url>
+  <url><loc>https://www.hillaryesposito.com/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://www.hillaryesposito.com/about/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.hillaryesposito.com/case-study/grove/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://www.hillaryesposito.com/case-study/msk/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://www.hillaryesposito.com/case-study/logistics/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.hillaryesposito.com/case-study/ux-woman/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://www.hillaryesposito.com/case-study/knowunity/</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>

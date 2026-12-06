@@ -55,6 +55,25 @@ function setMeta(html, matcher, replacement) {
   return matcher.test(html) ? html.replace(matcher, replacement) : html.replace("</head>", `  ${replacement}\n</head>`);
 }
 
+/** A plain-text summary for crawlers that do not run JavaScript. It lives in <noscript>, so people with JavaScript never see it. */
+const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const SUMMARY_NAV = [
+  ["Home", "/"],
+  ["About", "/about/"],
+  ...PUBLIC_ROUTES.filter((route) => route.path.startsWith("case-study/")).map((route) => [route.title.replace(/ \| .*$/, ""), `/${route.path}/`]),
+];
+function summaryFor(heading, description, summary) {
+  return (
+    `<noscript id="prerender-summary"><main><h1>${escapeHtml(heading)}</h1><p>${description}</p>${summary ? `<p>${escapeHtml(summary)}</p>` : ""}` +
+    `<nav aria-label="Pages"><ul>${SUMMARY_NAV.map(([label, href]) => `<li><a href="${ORIGIN}${href}">${escapeHtml(label)}</a></li>`).join("")}</ul></nav></main></noscript>`
+  );
+}
+function setSummary(html, summary) {
+  return /<noscript id="prerender-summary">[\s\S]*?<\/noscript>/.test(html)
+    ? html.replace(/<noscript id="prerender-summary">[\s\S]*?<\/noscript>/, summary)
+    : html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${summary}`);
+}
+
 let written = 0;
 for (const route of ROUTES) {
   // Trailing slash matches what's actually served: each shell is written to
@@ -84,6 +103,8 @@ for (const route of ROUTES) {
     html = setMeta(html, /<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="${route.robots}"/>`);
   }
 
+  html = setSummary(html, summaryFor(route.title.replace(/ \| .*$/, ""), route.description, route.summary));
+
   const dir = join(DOCS, route.path);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), html);
@@ -96,11 +117,29 @@ console.log(`✅ ${written} route shells written`);
 // exactly how it drifted out of trailing-slash sync with the prerendered
 // shells above. Generate it from the same source instead — one place to
 // add a route, not two to keep in sync.
-const sitemapUrls = [`${ORIGIN}/`, ...PUBLIC_ROUTES.map((route) => `${ORIGIN}/${route.path}/`)];
+const sitemapEntries = [
+  { loc: `${ORIGIN}/`, lastmod: META.homeLastmod },
+  ...PUBLIC_ROUTES.map((route) => ({ loc: `${ORIGIN}/${route.path}/`, lastmod: route.lastmod })),
+];
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  sitemapUrls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n") +
+  sitemapEntries.map(({ loc, lastmod }) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`).join("\n") +
   `\n</urlset>\n`;
 writeFileSync(join(DOCS, "sitemap.xml"), sitemap);
-console.log(`✅ sitemap.xml regenerated (${sitemapUrls.length} URLs)`);
+console.log(`✅ sitemap.xml regenerated (${sitemapEntries.length} URLs)`);
+
+// The home shell gets the same crawler summary. The description is read from the shell itself.
+const homeDescription = (shell.match(/<meta\s+name="description"\s+content="([^"]*)"/) || [])[1] || "";
+writeFileSync(join(DOCS, "index.html"), setSummary(shell, summaryFor(META.siteName, homeDescription, META.homeSummary)));
+console.log("✅ home shell summary written");
+
+// Real 404 page. vercel.json no longer rewrites every unknown URL to the home page, so Vercel serves this file with a 404 status.
+// The app still loads from it and shows its own "not found" page.
+let notFound = setSummary(shell, summaryFor("Page not found", "This page is not on the site. Use the links below."));
+notFound = notFound.replace(/<title>[^<]*<\/title>/, `<title>Page not found | ${META.siteName}</title>`);
+notFound = setMeta(notFound, /<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="This page is not on the site."/>`);
+notFound = setMeta(notFound, /<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="noindex,nofollow"/>`);
+notFound = notFound.replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, "").replace(/\s*<meta property="og:url" content="[^"]*"\s*\/?>/, "");
+writeFileSync(join(DOCS, "404.html"), notFound);
+console.log("✅ 404.html written");
