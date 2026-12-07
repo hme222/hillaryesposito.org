@@ -165,3 +165,22 @@ request; she wanted to make sure students were recalling information.
   turn for this case is probably the limits (recall mocked, no student tested, speech-
   to-text next), not a personal scene.
 - TODO: her own words for why proof beats praise are still not captured.
+
+---
+
+## Decision-story interview — 2026-11-30 (lens: "show how you think")
+
+**Q4 (what did Knowunity say in the review?):**
+
+**A (verbatim):** "great job lol"
+
+**Captured (UNCONFIRMED reading):** probably means Knowunity's review amounted to "great job", with no specific feedback. TODO: confirm. If so, the page should stop presenting the review as an outcome; "Knowunity reviewed it" claims more than the review gave.
+
+**Q4b (confirm: the review was basically "great job"?):**
+
+**A (verbatim):** "yeah they didn't say much, they loved my end result video,"
+
+**Captured:**
+- CONFIRMED: Knowunity's review had no specific feedback ("they didn't say much").
+- NEW: they loved her end-result video. TODO: is that video on the case study page? Is this the sprint deliverable video?
+- Copy implication: the outcome should rest on the badge plus "they liked the final video". Don't frame the review as validation of the design decisions.

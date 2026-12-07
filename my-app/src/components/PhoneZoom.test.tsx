@@ -11,9 +11,16 @@ function Page() {
         <img src="/b.webp" alt="Second app" />
       </div>
       <div className="fp-fan">
-        <img src="/fan.webp" alt="" id="fan" />
+        <img src="/fan.webp" alt="Correct-answer screen" id="fan" />
+        <div id="side-wrapper" aria-hidden="true">
+          <img src="/side.webp" alt="Review screen" id="side" />
+        </div>
+        <img src="/duplicate.webp" alt="" id="duplicate" />
       </div>
-      <a href="/x"><div className="fp-fan"><img src="/linked.webp" alt="" id="linked" /></div></a>
+      <a href="/x"><div className="fp-fan"><img src="/linked.webp" alt="Linked screen" id="linked" /></div></a>
+      <div className="iph" role="img" aria-label="Start of the guide" id="live">
+        <div aria-hidden="true"><span id="live-content">Open the guide</span></div>
+      </div>
       <PhoneZoom />
     </>
   );
@@ -42,12 +49,30 @@ describe("PhoneZoom", () => {
 
   const dialog = () => document.querySelector<HTMLDialogElement>("dialog.pz-dialog")!;
 
-  it("makes phones keyboard-reachable buttons, except phones inside a link", () => {
+  it("gives meaningful screens distinct button names and skips hidden, unnamed and linked images", () => {
     const stack = document.getElementById("stack")!;
     expect(stack.getAttribute("role")).toBe("button");
     expect(stack.tabIndex).toBe(0);
-    expect(document.getElementById("fan")!.getAttribute("role")).toBe("button");
-    expect(document.getElementById("linked")!.getAttribute("role")).toBeNull();
+    expect(stack.getAttribute("aria-label")).toBe("Enlarge screen: First app");
+    expect(document.getElementById("fan")!.getAttribute("aria-label")).toBe("Enlarge screen: Correct-answer screen");
+    expect(document.getElementById("live")!.getAttribute("aria-label")).toBe("Enlarge screen: Start of the guide");
+    for (const id of ["side", "duplicate", "linked"]) {
+      const element = document.getElementById(id)!;
+      expect(element.getAttribute("tabindex")).toBeNull();
+      expect(element.getAttribute("role")).toBeNull();
+    }
+  });
+
+  it("removes the zoom control when its parent becomes hidden", async () => {
+    const wrapper = document.getElementById("side-wrapper")!;
+    const screen = document.getElementById("side")!;
+    await act(async () => { wrapper.removeAttribute("aria-hidden"); });
+    expect(screen.getAttribute("aria-label")).toBe("Enlarge screen: Review screen");
+    await act(async () => { wrapper.setAttribute("aria-hidden", "true"); });
+    expect(screen.hasAttribute("data-phone-zoom")).toBe(false);
+    expect(screen.getAttribute("tabindex")).toBeNull();
+    await act(async () => { screen.click(); });
+    expect(dialog()?.open ?? false).toBe(false);
   });
 
   it("opens the visible screen of a stack, then zooms in and out, and closes with the X", async () => {
@@ -74,5 +99,16 @@ describe("PhoneZoom", () => {
     await act(async () => { document.getElementById("fan")!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); });
     expect(dialog().hasAttribute("open")).toBe(true);
     expect(dialog().querySelector("img")!.getAttribute("src")).toMatch(/\/fan\.webp$/);
+  });
+
+  it("opens a live phone from its visible contents and returns focus on Escape", async () => {
+    const phone = document.getElementById("live")!;
+    await act(async () => { document.getElementById("live-content")!.click(); });
+    expect(dialog().open).toBe(true);
+    expect(dialog().querySelector("h2")?.textContent).toBe("Enlarged screen: Start of the guide");
+    expect(dialog().querySelector(".iph")?.hasAttribute("tabindex")).toBe(false);
+    await act(async () => { dialog().dispatchEvent(new Event("cancel", { cancelable: true })); });
+    expect(dialog().open).toBe(false);
+    expect(document.activeElement).toBe(phone);
   });
 });

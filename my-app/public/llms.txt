@@ -8,11 +8,11 @@ Contact: espositohillary@gmail.com
 
 ## Case studies
 
-- [Service design project for Memorial Sloan Kettering Cancer Center](https://www.hillaryesposito.com/case-study/msk/): she proposed a digital filing workflow that replaced a four-department paper detour; IT and UX built it after she changed roles.
-- [Product design and research for FloraGrove, a pre-launch plant-care app](https://www.hillaryesposito.com/case-study/grove/): a plant-care prototype scoped with 5 moderated sessions and a 37-person self-report survey.
+- [Service design project for Memorial Sloan Kettering Cancer Center](https://www.hillaryesposito.com/case-study/msk/): she proposed a filing queue that replaced a four-department paper detour; IT and UX built a version of it.
+- [Product design and research for FloraGrove, a pre-launch plant-care app](https://www.hillaryesposito.com/case-study/grove/): a plant-care prototype tested with five people, then a 37-response survey that narrowed twelve features to three.
 - [2.5-week design sprint with an edtech startup, run by Yummy Labs](https://www.hillaryesposito.com/case-study/knowunity/): a voice active-recall prototype; recall is mocked.
 - [Service design for U.S. Army medical supply, cutting resupply from months to weeks](https://www.hillaryesposito.com/case-study/logistics/): a warehouse relocation serving seven aid stations; figures are from her Officer Evaluation Report.
-- [Healthcare research based on changing Medicaid requirements](https://www.hillaryesposito.com/case-study/ux-woman/): six interviews with clinic and insurer staff, two hypotheses about one public New York Medicaid letter, and a guide built from it; untested, no patient interviews.
+- [Who owns the next step on a request?](https://www.hillaryesposito.com/case-study/ux-woman/): six interviews with clinic and insurer staff pointed to a hypothesis about who owns the next step; a status sheet concept for staff, and a second idea, a guide for one New York Medicaid letter, with its known open defects as of Dec 4, 2026. Untested.
 
 ## More
 

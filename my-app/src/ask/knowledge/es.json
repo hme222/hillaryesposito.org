@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Batches 1–3 approved by Hillary 2026-10-09. Quotes stay in her original English (labelled) — never translated into her mouth.",
+ "note": "Batches 1–3 approved by Hillary 2026-10-09. Quotes stay in her original English (labelled) — never translated into her mouth. 2026-12-01: Mobbin page entries removed with the Mobbin case study (Hillary).",
  "entries": [
   {
    "id": "es:es-msk-start:0",
@@ -291,7 +291,7 @@
   {
    "id": "es:es-log-outcomes:2",
    "lang": "es",
-   "text": "1–2 semanas: tiempo reportado de reabastecimiento médico después de acercar el almacén, antes 1–2 meses · 85% más rápido según mi expediente de servicio.",
+   "text": "1–2 semanas: tiempo reportado de reabastecimiento médico después de acercar el almacén, antes 1–2 meses · cerca de 85% más rápido según mi expediente de servicio.",
    "source": {
     "type": "page",
     "label": "Estudio de caso de logística médica · Medido en tiempo, dinero y cosas que no pasaron.",
@@ -487,61 +487,6 @@
    "batch": 1
   },
   {
-   "id": "es:es-mobbin-start:0",
-   "lang": "es",
-   "text": "Mobbin es una biblioteca de capturas de apps donde los diseñadores buscan ejemplos. Trabajo freelance para Mobbin documentando experiencias móviles de principio a fin. Capturé, organicé y anoté flujos de tres apps de finanzas para la biblioteca de referencia Finance+. Documenté Kikoff, Polymarket y Discover; no diseñé esos productos ni Mobbin.",
-   "source": {
-    "type": "page",
-    "label": "Estudio de caso Mobbin · Más de 200 pantallas por app, buscables por tarea",
-    "url": "/case-study/mobbin/#es-mobbin-start"
-   },
-   "batch": 1
-  },
-  {
-   "id": "es:es-mobbin-start:1",
-   "lang": "es",
-   "text": "Esta es una versión condensada. El estudio completo está disponible en inglés.",
-   "source": {
-    "type": "page",
-    "label": "Estudio de caso Mobbin · Más de 200 pantallas por app, buscables por tarea",
-    "url": "/case-study/mobbin/#es-mobbin-start"
-   },
-   "batch": 1
-  },
-  {
-   "id": "es:es-mobbin-brief:0",
-   "lang": "es",
-   "text": "El trabajo no era capturar pantallas al azar. Era caminar productos reales como usuaria, entender secuencias completas, identificar patrones reutilizables y escribir anotaciones útiles para diseñadores que llegarían sin contexto.",
-   "source": {
-    "type": "page",
-    "label": "Estudio de caso Mobbin · Documentar flujos es criterio editorial",
-    "url": "/case-study/mobbin/#es-mobbin-brief"
-   },
-   "batch": 1
-  },
-  {
-   "id": "es:es-mobbin-work:0",
-   "lang": "es",
-   "text": "Organicé onboarding, rutas de conversión, puntos de entrada a funciones, comportamientos de interacción y estados especiales. Revisé cada flujo para claridad, completitud y precisión.",
-   "source": {
-    "type": "page",
-    "label": "Estudio de caso Mobbin · Captura, taxonomía y calidad",
-    "url": "/case-study/mobbin/#es-mobbin-work"
-   },
-   "batch": 1
-  },
-  {
-   "id": "es:es-mobbin-outcomes:0",
-   "lang": "es",
-   "text": "Estudiar cómo apps líderes estructuran información, guían usuarios y reducen fricción fortaleció mi criterio de producto. También me enseñó a nombrar patrones según cómo otros diseñadores los buscarían.",
-   "source": {
-    "type": "page",
-    "label": "Estudio de caso Mobbin · Aprender de productos reales fortaleció mi juicio",
-    "url": "/case-study/mobbin/#es-mobbin-outcomes"
-   },
-   "batch": 1
-  },
-  {
    "id": "es:about-start:0",
    "lang": "es",
    "text": "HILLARY ESPOSITO · DISEÑADORA DE PRODUCTOS DE SALUD · NUEVA YORK",
@@ -643,7 +588,7 @@
   {
    "id": "es:about-story:7",
    "lang": "es",
-   "text": "Inicié un rediseño del flujo del expediente médico electrónico (EMR) para un trabajo que alcanzaba a más de 21,000 clínicos y personal; contribuyó a una reducción organizacional del 20% en costos. Los equipos de tecnología de la información (TI) y de experiencia de usuario (UX) lo construyeron después de que cambié de puesto.",
+   "text": "Inicié un rediseño del flujo del expediente médico electrónico (EMR) para un trabajo que alcanzaba a más de 21,000 clínicos y personal; contribuyó a una iniciativa más amplia que redujo un 20% los costos del EMR en toda la organización. Los equipos de tecnología de la información (TI) y de experiencia de usuario (UX) lo construyeron después de que cambié de puesto.",
    "source": {
     "type": "page",
     "label": "Sobre mí · De dónde viene",
@@ -834,28 +779,6 @@
    "source": {
     "type": "resume",
     "label": "Currículum (traducción aprobada) · Fundadora, diseñadora de producto y desarrolladora · FloraGrove",
-    "url": "/assets/Hillary_Esposito_Portfolio_Resume.pdf"
-   },
-   "batch": 1
-  },
-  {
-   "id": "es:resume-mobbin:0",
-   "lang": "es",
-   "text": "Documenté más de 200 pantallas móviles por app en Kikoff, Polymarket y Discover, mapeando la navegación, los patrones de interacción, la jerarquía visual y el microcopy para una biblioteca reutilizable de referencias de UX.",
-   "source": {
-    "type": "resume",
-    "label": "Currículum (traducción aprobada) · Diseñadora de contenido, por contrato · Mobbin",
-    "url": "/assets/Hillary_Esposito_Portfolio_Resume.pdf"
-   },
-   "batch": 1
-  },
-  {
-   "id": "es:resume-mobbin:1",
-   "lang": "es",
-   "text": "Apliqué una taxonomía coherente para que los equipos de producto y diseño pudieran comparar flujos completos de apps financieras. El encargo abarcó la documentación, no la propiedad de los productos.",
-   "source": {
-    "type": "resume",
-    "label": "Currículum (traducción aprobada) · Diseñadora de contenido, por contrato · Mobbin",
     "url": "/assets/Hillary_Esposito_Portfolio_Resume.pdf"
    },
    "batch": 1

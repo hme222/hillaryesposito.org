@@ -14,7 +14,6 @@ import { Navigate } from "react-router-dom";
 // All three flagship case studies load on demand. None of them is reachable
 // without a click from the home page, so shipping them in the always-loaded
 // main bundle only slows down the one view every visitor actually sees.
-const FlagshipMobbin = lazy(() => import("../pages/case-studies/FlagshipMobbin"));
 const RisoGrove = lazy(() => import("../pages/case-studies/RisoGrove"));
 const FlagshipMSK = lazy(() => import("../pages/case-studies/FlagshipMSK"));
 const FlagshipLogistics = lazy(() => import("../pages/case-studies/FlagshipLogistics"));
@@ -199,7 +198,6 @@ const ROUTE_NAMES: Record<string, string> = {
   "/about": "About",
   "/case-study/msk": "MSK case study",
   "/case-study/grove": "FloraGrove case study",
-  "/case-study/mobbin": "Mobbin case study",
   "/case-study/logistics": "Medical logistics case study",
   "/case-study/knowunity": "Knowunity case study",
   "/case-study/ux-woman": "UX Woman case study",
@@ -248,7 +246,6 @@ export default function AppRoutes() {
 
       <Route path="/case-study/grove" element={<LazyPage name="FloraGrove"><RisoGrove /></LazyPage>} />
       <Route path="/riso/grove" element={<Navigate to="/case-study/grove" replace />} />
-      <Route path="/case-study/mobbin" element={<LazyPage name="Mobbin"><FlagshipMobbin /></LazyPage>} />
       <Route path="/case-study/msk" element={<LazyPage name="MSK"><FlagshipMSK /></LazyPage>} />
       <Route path="/case-study/logistics" element={<LazyPage name="Medical logistics" nameEs="Logística médica"><FlagshipLogistics /></LazyPage>} />
       <Route path="/case-study/knowunity" element={<LazyPage name="Knowunity"><FlagshipKnowunity /></LazyPage>} />

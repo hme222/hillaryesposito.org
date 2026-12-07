@@ -23,12 +23,19 @@ function build(root: Document) {
   // Hero: the name's own weight animation (CSS) is its one entrance; the
   // support text follows quickly. Case heroes move the headline a little.
   const notInReveal = (el: HTMLElement) => !el.closest(".rp-reveal");
-  if (!q(".rp-nameSplash__word").length) {
-    gsap.from(q(".rp-hero .rp-h1, .rp-clearing .rp-h1"), { y: 14, opacity: 0.25, duration: 0.5, ease: "expo.out" });
+  // Each of these only runs when its targets exist on this page. GSAP logs
+  // "GSAP target not found" for an empty list, and About, for one, has none of
+  // these hero pieces (2026-11-24).
+  const heroH1 = q(".rp-hero .rp-h1, .rp-clearing .rp-h1");
+  if (!q(".rp-nameSplash__word").length && heroH1.length) {
+    gsap.from(heroH1, { y: 14, opacity: 0.25, duration: 0.5, ease: "expo.out" });
   }
-  gsap.from(q(".rp-heroProof, .rp-sub, .rp-hero__ctas, .rp-readtime"), {
-    y: 12, opacity: 0.25, duration: 0.5, ease: "expo.out", stagger: 0.06, delay: 0.1,
-  });
+  const heroSupport = q(".rp-heroProof, .rp-sub, .rp-hero__ctas");
+  if (heroSupport.length) {
+    gsap.from(heroSupport, {
+      y: 12, opacity: 0.25, duration: 0.5, ease: "expo.out", stagger: 0.06, delay: 0.1,
+    });
+  }
   // The portrait drifts a little slower than the page. GSAP owns its transform;
   // the CSS hover lift that fought it was removed.
   q(".rp-headshot").forEach((el) => {
@@ -38,14 +45,6 @@ function build(root: Document) {
   // Section headings rise as they enter.
   q(".rp-title, .rp-section h2").filter(notInReveal).forEach((el) => {
     gsap.from(el, { y: 14, opacity: 0.25, duration: 0.5, ease: "expo.out", scrollTrigger: enter(el) });
-  });
-
-  // Home work rows: artifacts drift against the scroll, titles step in.
-  q(".rp-work__thumb").forEach((el) => {
-    gsap.fromTo(el, { y: 18 }, { y: -18, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 } });
-  });
-  q(".rp-work__title").forEach((el) => {
-    gsap.from(el, { x: -22, opacity: 0.3, duration: 0.7, ease: "power3.out", scrollTrigger: enter(el, "top 90%") });
   });
 
   // Grove: the twelve bars fill in, then the nine that waited settle back.
@@ -59,23 +58,20 @@ function build(root: Document) {
     }
   }
 
-  // Build gates: each condition steps in.
-  q(".fp-gates").forEach((el) => {
-    gsap.from(el.querySelectorAll("li"), { y: 14, opacity: 0.3, duration: 0.5, ease: "power2.out", stagger: 0.08, scrollTrigger: enter(el, "top 85%") });
-  });
-
   // Order status board: rows step in when the board arrives.
   q(".fp-statusBoard").forEach((el) => {
     gsap.from(el.querySelectorAll("tbody tr"), { y: 12, opacity: 0.3, duration: 0.5, ease: "power2.out", stagger: 0.06, scrollTrigger: enter(el, "top 85%") });
   });
 
-  // Confidence map: each level bar fills left to right as the table arrives.
+  // Confidence map: each level bar fills left to right as the table arrives. Kept on purpose
+  // (Hillary, 2026-12-02): the fill shows how strong the evidence is. No page renders the
+  // table right now; this waits for it.
   q(".fp-confidence").forEach((el) => {
     gsap.from(el.querySelectorAll(".fp-confidence__bar i"), { scaleX: 0, transformOrigin: "left center", duration: 0.5, ease: "power2.out", stagger: 0.03, scrollTrigger: enter(el, "top 85%") });
   });
 
   // Case-study artifacts ease in as they arrive.
-  q(".fp-artifactLabel, .fp-dashboardFrame, .rp-device, .fp-heroArt").filter(notInReveal).forEach((el) => {
+  q(".rp-device, .fp-heroArt").filter(notInReveal).forEach((el) => {
     gsap.from(el, { y: 16, opacity: 0.3, duration: 0.5, ease: "expo.out", scrollTrigger: enter(el, "top 92%") });
   });
 }

@@ -7,6 +7,7 @@ import MSKJourney from "../components/MSKJourney";
 import LogisticsMoveMap from "../components/LogisticsMoveMap";
 import WorkIndex from "../components/WorkIndex";
 import PhoneReel from "../components/PhoneReel";
+import GuidePhonePair from "../components/flagship/GuidePhonePair";
 import type { WorkIndexItem } from "../components/WorkIndex";
 import usePageTitle from "../hooks/usePageTitle";
 import useFlagshipReveal from "../hooks/useFlagshipReveal";
@@ -31,8 +32,8 @@ type WorkItem = {
 // The case studies, in the order they are read: the lead case first, then
 // the ones that show a different kind of evidence.
 // 2026-11-17 positioning (Hillary): healthcare and internal workflow tools
-// lead; consumer work follows as range. Mobbin hidden 2026-11-22 (Hillary):
-// route and page files stay, nothing links to it. design-docs/briefs/positioning.md.
+// lead; consumer work follows as range. Mobbin removed from the site
+// 2026-12-01 (Hillary). design-docs/briefs/positioning.md.
 const WORK: WorkItem[] = [
   { n: "01", titleKey: "home.proj.msk.title", subKey: "home.proj.msk.subtitle", descKey: "home.riso.mskDesc", path: "/case-study/msk" },
   { n: "02", titleKey: "home.proj.uxwoman.title", subKey: "home.proj.uxwoman.subtitle", descKey: "home.riso.uxwomanDesc", path: "/case-study/ux-woman" },
@@ -95,19 +96,7 @@ export default function RisoHome() {
         <LogisticsMoveMap decorative />
       </div>
     ),
-    "/case-study/ux-woman": (
-      <PhoneReel
-        pair
-        paused={reelsPaused}
-        aspect="452 / 800"
-        label={lang === "es" ? "Pantallas de la guía (concepto)" : "Guide concept screens"}
-        frames={[
-          { src: "/assets/uxwoman/guide-1.webp", name: lang === "es" ? "Inicio" : "Home" },
-          { src: "/assets/uxwoman/guide-2.webp", name: lang === "es" ? "¿Aplica?" : "Does it apply?" },
-          { src: "/assets/uxwoman/guide-3.webp", name: lang === "es" ? "Fecha de renovación" : "Renewal date" },
-        ]}
-      />
-    ),
+    "/case-study/ux-woman": <GuidePhonePair />,
     "/case-study/grove": (
       <PhoneReel
         pair
@@ -138,6 +127,10 @@ export default function RisoHome() {
   };
   const WORK_ITEMS: WorkIndexItem[] = WORK.map((work) => ({
     n: work.n, title: t(work.titleKey), sub: t(work.subKey), desc: t(work.descKey), to: work.path, external: work.path.startsWith("http"), visual: WORK_VISUALS[work.path],
+    result: work.path === "/case-study/msk" ? {
+      lead: t("home.riso.mskResultLead"),
+      outcome: t("home.riso.mskResultOutcome"),
+    } : undefined,
   }));
 
   return (
@@ -147,7 +140,7 @@ export default function RisoHome() {
       {/* HERO */}
       <header className="rp-hero" id="home" data-visual="true">
         <CartoField
-          mapSrc="/riso/painted-cartography-01.jpg"
+          mapSrc="/riso/painted-cartography-01.webp"
           edition="paint"
           mapZoom={1.03}
           mapPosition="58% 48%"

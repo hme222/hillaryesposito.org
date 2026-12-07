@@ -130,7 +130,7 @@
   margin: 0;
   font-family: var(--sans);
   font-weight: 800;
-  font-size: clamp(1.2rem, 1rem + 1.2vw, 1.5rem);
+  font-size: var(--fs-body);
   line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -231,14 +231,14 @@
 }
 .ask-dialog__intro {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--muted);
 }
 .ask-kicker {
   margin: 0;
   font-family: var(--label);
-  font-size: 0.66rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -259,7 +259,7 @@
   padding: 0.6rem 0.85rem;
   text-align: left;
   font-family: var(--sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   line-height: 1.35;
   color: var(--ink);
   background: color-mix(in srgb, var(--paper-2) 60%, transparent);
@@ -290,7 +290,7 @@
   border: none;
   color: var(--coral-text);
   font-family: var(--sans);
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -315,7 +315,7 @@
   min-height: 44px;
   padding: 0.55rem 0.8rem;
   font-family: var(--sans);
-  font-size: var(--ts-body);
+  font-size: var(--fs-body);
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--ink);
@@ -342,7 +342,7 @@
 .ask-result__status {
   margin: 0;
   font-family: var(--label);
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   color: var(--muted);
 }
 .ask-result__heading {
@@ -352,7 +352,7 @@
   margin: 0.25rem 0 0;
   font-family: var(--sans);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: var(--fs-body);
   line-height: 1.25;
   color: var(--ink);
   text-wrap: balance;
@@ -360,7 +360,7 @@
 .ask-answer {
   margin: 0.25rem 0 0;
   padding: 0.85rem 1rem;
-  font-size: 1.02rem;
+  font-size: var(--fs-small);
   line-height: 1.55;
   color: var(--ink);
   background: color-mix(in srgb, var(--paper-2) 70%, transparent);
@@ -383,7 +383,7 @@
 }
 .ask-source__text {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--ink);
 }
@@ -393,7 +393,7 @@
   align-items: center;
   min-height: 44px;
   font-family: var(--label);
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -418,7 +418,7 @@ span.ask-source__label {
 }
 .ask-quote__text {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--ink);
   font-style: italic;
@@ -432,13 +432,13 @@ span.ask-source__label {
 }
 .ask-quote__attribution {
   font-family: var(--label);
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.04em;
   color: var(--muted);
 }
 .ask-result__email {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   color: var(--ink);
 }
 .ask-email {

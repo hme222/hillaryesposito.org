@@ -30,7 +30,7 @@
   max-width: 34ch;
   color: var(--ink);
   font-family: var(--shell-sans);
-  font-size: var(--ts-result);
+  font-size: var(--fs-large);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -.01em;
@@ -43,7 +43,7 @@
   margin: var(--pull-gap) 0 0;
   max-width: 64ch;
   color: var(--muted);
-  font-size: var(--ts-small);
+  font-size: var(--fs-small);
 }
 
 @supports (animation-timeline: view()) {

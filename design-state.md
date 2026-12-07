@@ -1,5 +1,22 @@
 # Design State: Full Portfolio Redesign — Hybrid Positioning
 
+## 2026-12-01 — MSK result on the first Home card
+
+- Hillary chose preview B. The MSK card shows what she proposed, who implemented it, and what changed. On phones, the smaller 4:5 portrait sits beside the availability status.
+- Rendered English and Spanish at 375×812 and 390×844 with the full result in the first viewport. At 320×700, the result reflows and is reached by scrolling. Home axe scans reported zero violations in both languages. The focused Jest suites passed 72/72.
+
+## 2026-11-27 — Simulated top-tech portfolio panel
+
+**Status:** Conditional; focused repair round. Full record: `design-docs/reviews/2026-11-27-top-tech-portfolio-panel.md` (validator passed).
+
+**Panel verdict:** Advance to a hiring-manager screen for healthcare, internal-tools, service-design, or research-heavy Product Designer roles. Do not infer senior generalist Product Designer readiness from the portfolio alone.
+
+**Priority findings:** Align every surface to one Product Designer thesis; place one attributable result in the first mobile viewport; fix hidden and ambiguously named `PhoneZoom` keyboard controls; separate UX Woman's interview-derived themes from later AI/source cross-checks; add stronger evidence of cross-functional decision authority and post-launch iteration.
+
+**Evidence:** 16 rendered captures across Home, About, and six public cases; 14/22 applicable recruiter checks; 78/78 structural accessibility tests; 12/16 real-browser route/viewport combinations clean; no Critical findings; fresh-context anti-AI review reported low-to-moderate tell density.
+
+**Authority:** Review only. No portfolio implementation changes were authorized or made in this round.
+
 _Last updated: 2026-11-20 by Claude (case-study chapter nav; figure trays + fold bands; prior checkpoints preserved below)_
 
 ## 2026-11-20 — Case-study chapter nav: left column (wide) + floating chip (narrow)

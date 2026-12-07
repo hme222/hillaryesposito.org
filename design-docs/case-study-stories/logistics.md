@@ -379,3 +379,35 @@ Purpose: same as MSK's 2026-11-13 round. What it was, the problem for the people
 **A (verbatim):** "yes 6 plus main station make 7"
 
 **Captured (resolves the conflict):** six satellite aid stations plus the main station = seven. The site's "seven aid stations" stays accurate. If copy ever says what she was "in charge of resupply for", use her split: six satellites, plus the main station.
+
+---
+
+## Decision-story interview — 2026-11-30 (lens: "show how you think"; who approved the move)
+
+Raw answers, verbatim first. Nothing below is site copy; it needs her approval.
+
+**Q3 (who had to approve moving the warehouse into the combat zone; did anyone object?):**
+
+**A (verbatim):** "My direct boss and my boss'es boss, they objected at first but then once i presented my full plan, it was approved"
+
+**Captured:**
+- Approvers: her direct boss and her boss's boss (two levels up).
+- They objected at first.
+- After she presented her full plan, it was approved.
+- TODO: what the objection was (the risk of the location?), and which part of the plan changed their minds. Do not assume it was the risk.
+- Pending (awaiting her OK): the 2026-11-30 content-writer draft adds the combat-zone trade-off to move 01.
+
+**Q3b (what was the objection; what in the plan changed their minds?):**
+
+**A (verbatim):** "they needed more of the details to flush out for logistics and i gave them the numbers to showcase in my full presentation"
+
+**Captured:**
+- The objection: not enough detail. They needed the logistics fleshed out. Copy must NOT call it a risk objection, because she never said that.
+- What changed their minds: she gave them the numbers in a full presentation.
+- TODO (optional): which numbers? For example, the projected time from 1–2 months to 1–2 weeks, the cost, or the supply volume. Do not assume. If she doesn't say, copy says "the numbers" with no figures.
+
+**Q6 (the time she delivered the vaccines herself; why her and not the team?):**
+
+**A (verbatim):** "I took a trip to deliver the vaccines when my team was burned out"
+
+**Captured:** CONFIRMED, and it matches the 2026-08-29 Q3 Chapter 3 note ("Ran one mission herself instead of pushing an already burnt-out team further") and the 2026-11-10 vaccine answers above. The why is the burnt-out team. Copy can now join "Once, I delivered them myself." to the reason.

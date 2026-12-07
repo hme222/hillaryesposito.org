@@ -1,4 +1,3 @@
-import CopyEmail from "../../components/CopyEmail";
 import React, { lazy, Suspense, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../app/LanguageContext";
@@ -18,7 +17,7 @@ import SpanishCaseStudy from "../../components/SpanishCaseStudy";
 import { MSK_ES } from "../../data/spanishCaseStudies";
 import { MSK_COPY } from "../../data/mskCaseStudy";
 import useFlagshipReveal from "../../hooks/useFlagshipReveal";
-import usePageTitle from "../../hooks/usePageTitle";
+import usePageTitle, { PAGE_TITLES } from "../../hooks/usePageTitle";
 import "../../styles/riso-page.css";
 import "../../styles/flagship-case-study.css";
 
@@ -109,7 +108,7 @@ const REDESIGNS: { n: string; title: React.ReactNode; finding: string; change: s
 
 export default function FlagshipMSK() {
   const { lang } = useLanguage();
-  usePageTitle("MSK: Clinical Systems Case Study", lang !== "es");
+  usePageTitle(PAGE_TITLES.msk, lang !== "es");
   const rootRef = useRef<HTMLElement>(null);
   useFlagshipReveal(rootRef);
 
@@ -130,17 +129,17 @@ export default function FlagshipMSK() {
 
       <header className="rp-hero fp-hero" id="msk-start" data-language-anchor="msk-start">
         <CartoField
-          mapSrc="/assets/msk/mskcc-map.jpg"
+          mapSrc="/assets/msk/mskcc-map.webp"
           edition="eucalyptus"
           mapZoom={1.8}
           mapPosition="59% 73%"
-          secondaryMapSrc="/riso/elevation-04.jpg"
+          secondaryMapSrc="/riso/elevation-04.webp"
         />
         <div className="rp-hero__content">
           <div className="rp-clearing">
             <h1 className="rp-h1">Service design project{"\u00a0"}for <span className="rp-keep">Memorial Sloan Kettering</span> Cancer{"\u00a0"}Center</h1>
             <p className="rp-sub">
-              As an office coordinator, I mapped how patient portal messages passed through four departments. They didn’t save to the patient’s electronic medical record (EMR), so we printed them and waited for the scanning team. I proposed a Send to EMR button to file them directly. <b>The hospital’s information technology (IT) and user experience (UX) teams built the real version.</b>
+              As an office coordinator, I mapped how patient portal messages passed through four departments. They didn’t save to the patient’s electronic medical record (EMR), so we printed them and waited for the scanning team. I proposed a Send to EMR button to file them directly. The hospital’s information technology (IT) and user experience (UX) teams built the real version.
             </p>
             {/* The "Role route" row (her career path) was cut 2026-11-15 at
                 Hillary's direction: Lex asked for her role on this project,
@@ -176,7 +175,8 @@ export default function FlagshipMSK() {
               removed at Hillary's request (2026-11-20). */}
           {/* The word-for-word step lists were cut 2026-11-17 (repetition cut):
               both journey pictures already list the six and five steps as text. */}
-          <p className="rp-lede rp-reveal">Four departments: clinical, IT, operations, and health information management (HIM). I learned the path by doing the jobs, talking with each department, and reading the paper trail. I worked with leadership on the rollout. I walked IT and UX through every decision in a full pitch.</p>
+          <p className="rp-lede rp-reveal">I mapped the route across clinical, IT, operations, and health information management (HIM). I did the work, talked with each team, and followed the paper trail.</p>
+          <p className="rp-lede rp-reveal">The hospital needed to fund a new role to oversee digital filing. While the build waited for funding, I worked through the design decisions with IT and UX.</p>
         </div>
       </section>
 
@@ -301,7 +301,7 @@ export default function FlagshipMSK() {
       <section className="rp-section" id="msk-sustainment" data-language-anchor="msk-sustainment">
         <div className="rp-wrap">
           <h2 className="rp-title">What happened after I left that role.</h2>
-          <p className="rp-lede rp-reveal">IT was in the middle of a big overhaul, and the plan needed funding for a permanent role: someone to oversee the digital side of scanning and the EMR. IT approved it once funding came in and built it as I pitched it. I don’t know what changed behind the scenes. Later, while training new employees, I saw it in the live system.</p>
+          <p className="rp-lede rp-reveal">By the time funding came through, I’d moved to an administrative role at MSK. IT built a version that differed from my proposal.</p>
           {/* Added 2026-10-22 (portfolio review, UXfolio 2026 ch. 4.3): the
               outcome is owner-reported and no post-launch measurement is
               known, so the page says what would have shown it. Hillary
@@ -346,7 +346,7 @@ export default function FlagshipMSK() {
         // the new employees she trained; the 20% is printing and scanning costs.
         metrics={[
           { n: "1 month", label: "early: the whole department certified before the original deadline, with no 4-month extension" },
-          { n: "~2,000", label: "new employees I trained on Epic, HIPAA, and compliance. My estimate: about one group of 30 a week for two years." },
+          { n: "~2,000", label: "new employees I trained on Epic, HIPAA, and compliance. My estimate: groups of about 30, most weeks, for two years." },
           { n: "20%", label: "lower printing and scanning costs in 2018–2019, from my review of the numbers with the head of the finance department; not attributed solely to this filing workflow" },
           { n: "~$1M/year", label: "projected paper savings in my Process Improvement Fair pitch, not measured savings" },
         ]}
@@ -355,13 +355,6 @@ export default function FlagshipMSK() {
       {/* Next case study sits above the closing band, so the band and the footer read as one ending. */}
       <Link className="rp-next" to="/case-study/ux-woman"><div className="rp-next__inner"><div><p className="rp-next__eyebrow">Next case study</p><p className="rp-next__title">UX Woman</p></div><span className="rp-next__arrow" aria-hidden="true">→</span></div></Link>
 
-      <section className="rp-section">
-        <div className="rp-wrap rp-close">
-          <h2>I find the workaround. Then I get it built.</h2>
-          <a className="rp-cta" href="mailto:espositohillary@gmail.com">Email me →</a>
-          <CopyEmail compact />
-        </div>
-      </section>
 
     </main>
   );

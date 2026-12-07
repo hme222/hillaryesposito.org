@@ -1,0 +1,47 @@
+/* LogisticsMechanism: the three before/after drawings with real 16px text.
+   Before-states are coral (what changed), after-states green. */
+.lm { display: grid; gap: 1.1rem; }
+.lm__block { display: grid; gap: .35rem; }
+.lm__tag { margin: 0; font-size: var(--fs-small); font-weight: 600; line-height: 1.3; }
+.lm__block.is-before .lm__tag { color: var(--coral); }
+.lm__block.is-after .lm__tag { color: var(--green); }
+.lm__row { display: flex; align-items: center; gap: .6rem; min-height: 1.75rem; }
+.lm__ends { display: flex; justify-content: space-between; font-size: var(--fs-small); line-height: 1.3; }
+.lm__ends--forward span:first-child { margin-left: 45%; }
+.lm__gap { flex: 0 0 45%; }
+.lm__dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); }
+.lm__dot.is-hollow { background: transparent; border: 2px solid var(--coral); }
+.lm__block.is-after .lm__dot { background: var(--green); }
+.lm__line { position: relative; flex: 1; height: 0; border-top: 3px solid var(--green); }
+.lm__line.is-dashed { border-top: 2px dashed var(--coral); }
+.lm__line::after { content: ""; position: absolute; right: -1px; top: -7px; border: 6px solid transparent; border-right: 0; border-left: 9px solid var(--green); }
+.lm__line.is-dashed::after { border-left-color: var(--coral); }
+.lm__line--short { flex: 0 1 3.75rem; }
+.lm__stockout { color: var(--coral); font-size: var(--fs-small); font-weight: 600; white-space: nowrap; }
+.lm__dots { display: flex; flex-wrap: wrap; gap: .85rem; align-items: center; }
+.lm__dots.is-joined { position: relative; display: inline-flex; width: fit-content; flex-wrap: nowrap; }
+.lm__dots.is-joined::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 3px solid var(--green); }
+.lm__dots.is-joined .lm__dot { position: relative; z-index: 1; }
+.lm__result { margin: 0; color: var(--green); font-size: var(--fs-small); font-weight: 600; line-height: 1.3; }
+.lm__bars { display: flex; align-items: flex-end; gap: 6px; height: 44px; }
+.lm__bars i { width: 12px; border-radius: 3px; background: var(--green); }
+.lm__row--bars { align-items: flex-end; }
+@media (max-width: 480px) { .lm__ends--forward span:first-child { margin-left: 30%; } .lm__gap { flex-basis: 30%; } }
+
+/* MSKMechanism shares these shapes. */
+.lm__bar-stack { display: grid; gap: 6px; }
+.lm__bar { display: block; height: 10px; border-radius: 3px; background: var(--coral); opacity: .5; }
+.lm__bar--after { background: var(--green); opacity: .55; flex: none; }
+.lm__note { margin: 0; color: var(--coral); font-size: var(--fs-small); line-height: 1.3; }
+.lm__step { color: var(--ink-2); font-size: var(--fs-small); white-space: nowrap; }
+.lm__groups { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: var(--fs-small); line-height: 1.3; }
+.lm__groups li { display: flex; align-items: center; gap: .5rem; }
+.lm__merge { display: flex; align-items: center; gap: .5rem; }
+.lm__join { align-self: stretch; width: 14px; margin: .7rem 0; border: 2px solid var(--coral); border-left: 0; border-radius: 0 8px 8px 0; }
+.lm__line--solid { border-top-style: solid; min-width: 2rem; }
+.lm__line--solid::after { display: none; }
+.lm__row--group { gap: .6rem; }
+.lm__group { font-size: var(--fs-small); min-width: 9.5rem; }
+.lm__row--group .lm__line { flex: 1; }
+@media (max-width: 480px) { .lm__group { min-width: 8.5rem; } }
+.lm__groups li { font-size: var(--fs-small); }

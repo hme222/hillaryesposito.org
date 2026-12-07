@@ -1,52 +1,21 @@
 import { useEffect } from "react";
 import type { Lang } from "../i18n/strings";
 
-const BASE = "Hillary Esposito";
+import routeMeta from "../seo/routeMeta.json";
+
+const BASE = routeMeta.siteName;
 const DEFAULT_TITLE = `${BASE} | UX Designer & Researcher`;
 const DEFAULT_TITLE_ES = `${BASE} | Diseñadora UX e investigadora`;
 const NOT_FOUND_PAGES = new Set(["Page not found", "Página no encontrada"]);
-const DEFAULT_DESCRIPTION =
-  "Hillary Esposito, UX designer and researcher for healthcare and internal tools, in New York. Six years in cancer-care operations and 13+ years in the Army National Guard. Case studies show the evidence and its limits.";
-const ORIGIN = "https://www.hillaryesposito.com";
+const DEFAULT_DESCRIPTION = routeMeta.defaultDescription;
+const ORIGIN = routeMeta.origin;
 
-const ROUTE_META: Array<{ match: RegExp; description: string; image: string }> = [
-  {
-    match: /\/case-study\/grove$/,
-    description:
-      "How a 37-person survey narrowed FloraGrove, a functional plant-care prototype, from twelve features to three, with calmer interaction design and explicit AI judgment.",
-    image: "/assets/grove/grove1.png",
-  },
-  {
-    match: /\/case-study\/msk$/,
-    description:
-      "How a filing queue I proposed at Memorial Sloan Kettering replaced a four-department paper detour. IT and UX built it.",
-    image: "/assets/msk/mskcc-map.jpg",
-  },
-  {
-    match: /\/case-study\/mobbin$/,
-    description:
-      "Freelance app-capture work for Mobbin: 200+ screens per app across Kikoff, Polymarket and Discover, sequenced and labeled so designers can search them by task.",
-    image: "/assets/mobbin/discover.jpg",
-  },
-  {
-    match: /\/case-study\/ux-woman$/,
-    description:
-      "Six interviews with clinic and insurer staff led to one public New York Medicaid letter and a guide that starts from it. Two hypotheses, two planned tests, nothing tested with readers yet.",
-    image: "/assets/about/now.jpg",
-  },
-  {
-    match: /\/case-study\/knowunity$/,
-    description:
-      "A design-sprint case study: a voice active-recall prototype for Knowunity where a clean pass quotes the student's own words back as the proof. Recall is mocked.",
-    image: "/assets/knowunity/say-it-back-pass.jpg",
-  },
-  {
-    match: /\/about$/,
-    description:
-      "About Hillary Esposito, UX designer and researcher: six years in cancer-care operations, 13+ years in the Army National Guard, and life outside work.",
-    image: "/assets/about/now.jpg",
-  },
-];
+type RouteKey = "about" | "grove" | "msk" | "logistics" | "uxWoman" | "knowunity";
+
+/** English page titles, shared with the static shells so the two never drift. */
+export const PAGE_TITLES = Object.fromEntries(
+  routeMeta.routes.map((route) => [route.key, route.title]),
+) as Record<RouteKey, string>;
 
 function setMeta(selector: string, attribute: "name" | "property", value: string, content: string) {
   let node = document.head.querySelector<HTMLMetaElement>(selector);
@@ -71,16 +40,18 @@ export default function usePageTitle(page?: string, enabled = true, lang: Lang =
     if (!enabled) return;
     const title = page ? `${page} | ${BASE}` : lang === "es" ? DEFAULT_TITLE_ES : DEFAULT_TITLE;
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
-    const routeMeta = ROUTE_META.find((item) => item.match.test(path));
-    const description = routeMeta?.description ?? DEFAULT_DESCRIPTION;
-    const image = `${ORIGIN}${routeMeta?.image ?? "/riso/painted-cartography-01.jpg"}`;
+    const route = routeMeta.routes.find((item) => `/${item.path}` === path);
+    const description = route?.description ?? DEFAULT_DESCRIPTION;
+    const image = `${ORIGIN}${route?.image ?? routeMeta.defaultImage}`;
     const isNotFound = page !== undefined && NOT_FOUND_PAGES.has(page);
     // /r/<company> is a tagged copy of the home page (one link per application, so
     // analytics can tell applications apart). Search engines should treat it as the home page.
     const isTaggedHome = /^\/r\/[^/]+$/.test(path);
+    // Trailing slash matches the static shells and vercel.json's trailingSlash
+    // redirect. Google: a JS-set canonical must equal the one in the original HTML.
     const canonical = isNotFound || isTaggedHome
       ? ORIGIN
-      : `${ORIGIN}${path === "/" ? "" : path}`;
+      : `${ORIGIN}${path === "/" ? "" : `${path}/`}`;
     const isPrivateRoute = path.startsWith("/lab/");
 
     document.title = title;

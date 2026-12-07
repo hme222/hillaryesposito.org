@@ -6,6 +6,7 @@ import { FileText, Mail, Briefcase, User, X } from "lucide-react";
 import AskBirdIcon from "./ask/AskBirdIcon";
 import { ASK_ENABLED } from "./ask/askEnabled";
 import CopyEmail from "./CopyEmail";
+import { STRINGS } from "../i18n/strings";
 
 /**
  * @status: stable
@@ -116,8 +117,8 @@ export default function RecruiterPanel() {
               </li>
               <li>
                 <button type="button" className="recruiter-panel__project" onClick={() => go("/case-study/ux-woman")}>
-                  <strong>Healthcare research based on changing Medicaid requirements</strong>
-                  <span className="recruiter-panel__project-proof">Six interviews with clinic and insurer staff led to one public New York Medicaid letter. The guide is untested, and no patient was interviewed.</span>
+                  <strong>{STRINGS.en["home.proj.uxwoman.title"]}</strong>
+                  <span className="recruiter-panel__project-proof">{STRINGS.en["home.riso.uxwomanDesc"]}</span>
                 </button>
               </li>
               <li>

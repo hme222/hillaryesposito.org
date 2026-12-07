@@ -93,7 +93,7 @@ export default function CartoField({
       {edition !== "paint" && (
         <div
           className="carto__paintPlate"
-          style={{ backgroundImage: "url(/riso/painted-cartography-01.jpg)" }}
+          style={{ backgroundImage: "url(/riso/painted-cartography-01.webp)" }}
         />
       )}
       <div

@@ -71,7 +71,7 @@ HTML = """<!doctype html>
   <main>
     <section aria-labelledby="summary-heading">
       <h2 id="summary-heading">Professional summary</h2>
-      <p>UX designer, product designer and researcher with six years at a cancer center (MSK) and 13+ years of Army service. I turn frontline observation, workflow analysis, stakeholder input, and technical constraints into clearer internal tools and testable product flows. At MSK, a workflow redesign I initiated contributed to a 20% organization-wide electronic medical record (EMR) cost reduction, as part of a larger initiative. MHA, Lean Six Sigma Green Belt, U.S. Army veteran, and bilingual English/Spanish communicator.</p>
+      <p>UX designer, product designer and researcher with six years at a cancer center (MSK) and 13+ years of Army service. I turn frontline observation, workflow analysis, stakeholder input, and technical constraints into clearer internal tools and testable product flows. At MSK, printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to the filing workflow I pitched. MHA, Lean Six Sigma Green Belt, U.S. Army veteran, and bilingual English/Spanish communicator.</p>
     </section>
 
     <section aria-labelledby="product-heading">
@@ -99,7 +99,7 @@ HTML = """<!doctype html>
         <p class="meta">New York, NY · 2018–2022</p>
         <ul>
           <li>Found patient-portal messages being printed so they could be scanned into the chart. Checked a fix with clinical, IT, HIM, and operations, then pitched a button that files them straight to the chart (pitch projected ~$1M/year).</li>
-          <li>IT and UX built the button after I changed roles. It contributed to a broader organization-wide initiative that reduced EMR costs by 20%.</li>
+          <li>IT and UX built the button after I changed roles. Printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to this workflow.</li>
           <li>Rewrote CPR certification language with physicians and legal. The department certified a month before the original deadline, no extension.</li>
         </ul>
       </article>
@@ -134,8 +134,8 @@ def healthcare_html() -> str:
             '<title>Hillary Esposito - Healthcare Product and Service Designer Resume</title>',
         '<p class="role">UX Designer, Product Designer &amp; Researcher · Healthcare and Consumer Products</p>':
             '<p class="role">Healthcare Product &amp; Service Designer · Clinical Workflows &amp; Care Services</p>',
-        'UX designer, product designer and researcher with six years at a cancer center (MSK) and 13+ years of Army service. I turn frontline observation, workflow analysis, stakeholder input, and technical constraints into clearer internal tools and testable product flows. At MSK, a workflow redesign I initiated contributed to a 20% organization-wide electronic medical record (EMR) cost reduction, as part of a larger initiative. MHA, Lean Six Sigma Green Belt, U.S. Army veteran, and bilingual English/Spanish communicator.':
-            'Healthcare product and service designer with six years at a cancer center (MSK) and 13+ years of Army service, including medical logistics. I map what staff do, where work changes hands, and who owns the next step. I stay through prototyping and implementation. At MSK, a workflow redesign I initiated contributed to a 20% organization-wide electronic medical record (EMR) cost reduction, as part of a larger initiative. MHA, Lean Six Sigma Green Belt, Army veteran, and bilingual English/Spanish communicator.',
+        'UX designer, product designer and researcher with six years at a cancer center (MSK) and 13+ years of Army service. I turn frontline observation, workflow analysis, stakeholder input, and technical constraints into clearer internal tools and testable product flows. At MSK, printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to the filing workflow I pitched. MHA, Lean Six Sigma Green Belt, U.S. Army veteran, and bilingual English/Spanish communicator.':
+            'Healthcare product and service designer with six years at a cancer center (MSK) and 13+ years of Army service, including medical logistics. I map what staff do, where work changes hands, and who owns the next step. I stay through prototyping and implementation. At MSK, printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to the filing workflow I pitched. MHA, Lean Six Sigma Green Belt, Army veteran, and bilingual English/Spanish communicator.',
         '<h2 id="product-heading">Product design experience</h2>':
             '<h2 id="product-heading">Current product design</h2>',
         '<h2 id="healthcare-heading">Healthcare systems and workflow experience</h2>':

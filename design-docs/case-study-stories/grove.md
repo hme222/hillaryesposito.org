@@ -212,3 +212,45 @@ conducted before the redesign.
 - So the human line can say the first user testing changed her mind. It must not imply
   the redesign has been tested.
 - TODO: which finding from those five sessions most changed her thinking is not captured.
+
+---
+
+## Decision-story interview — 2026-11-30 (lens: "show how you think"; the observed moment)
+
+**Q5 (on the feed screen, what did one tester actually do or say?):**
+
+**A (verbatim):** "they were having issues with navigation which made me re-think information archeituatue"
+
+**Captured:**
+- Testers had trouble with navigation.
+- That made her rethink the information architecture (IA).
+- No single person or moment was captured. It's a group pattern, not an anecdote. The page's "They got stuck right there" (RisoGrove.tsx:208) stays general unless she recalls a specific one.
+- TODO: what the navigation problem was (e.g., couldn't find their own plants from the feed?), and what the IA rethink changed. Do not infer from the page's "opened on a feed and a mission, not on your own plants".
+
+**Q5b (what couldn't they reach; what did the IA change?):**
+
+**A (verbatim):** "they couldn't find their own plants from the feed"
+
+**Captured:**
+- CONFIRMED observed problem: from the feed, testers couldn't find their own plants.
+- This matches the page's "It opened on a feed and a mission, not on your own plants". She has now confirmed it directly.
+- TODO: what the IA rethink changed (e.g., opening on "my plants"?). The page says the redesign is planned. Don't claim it shipped.
+
+**Q5c (what changed: does it now open on your own plants, or is that still planned?):**
+
+**A (verbatim):** "yes it does, before it was a different landing area"
+
+**Captured:**
+- CONFIRMED: the app now opens on the user's own plants. Before, it landed on a different area (the feed and mission).
+- The IA change is DONE, not planned.
+- CONFLICT TO SURFACE: the live page describes the redesign as planned (per the 2026-11-25 scan). It needs updating to say the landing moved to "your plants". TODO: check which page lines say "planned" and what else they cover. Did the whole redesign ship, or only the landing change?
+- Full chain now captured: testers couldn't find their own plants from the feed → she rethought the IA → the app now opens on their plants.
+
+**Q5d (did the whole redesign ship, or only the landing change?):**
+
+**A (verbatim):** "the whole redesign is going to ship"
+
+**Captured:**
+- The whole redesign has NOT shipped yet; it "is going to ship" (future).
+- The page's "planned" status is roughly right for the full redesign.
+- OPEN: Q5c said "yes it does" open on your plants. Is that landing change live for users now, or only in the build that will ship? Page copy must not say users see it today until she confirms. Grove is pre-launch ("nothing here has shipped").

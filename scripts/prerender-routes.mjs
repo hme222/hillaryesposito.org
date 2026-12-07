@@ -20,59 +20,31 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = process.env.PORTFOLIO_BUILD_DIR
   ? resolve(process.env.PORTFOLIO_BUILD_DIR)
   : join(ROOT, "my-app", "build");
-const ORIGIN = "https://www.hillaryesposito.com";
+// Per-route metadata lives in my-app/src/seo/routeMeta.json, which the SPA's
+// usePageTitle hook also reads, so the static shell and the hydrated page can't disagree.
+const META = JSON.parse(readFileSync(join(ROOT, "my-app", "src", "seo", "routeMeta.json"), "utf8"));
+const ORIGIN = META.origin;
+const PUBLIC_ROUTES = META.routes.map((route) => ({
+  ...route,
+  title: `${route.title} | ${META.siteName}`,
+}));
 
-const PUBLIC_ROUTES = [
-  {
-    path: "about",
-    title: "About | Hillary Esposito",
-    description:
-      "About Hillary Esposito: a product designer combining research rigor, systems thinking, consumer craft, and responsible AI judgment.",
-    image: "/assets/about/now.jpg",
-  },
-  {
-    path: "case-study/grove",
-    title: "Grove — Research-to-Scope Case Study | Hillary Esposito",
-    description:
-      "How a 37-person survey narrowed Grove, a functional plant-care prototype, from twelve features to three, with calmer interaction design and explicit AI judgment.",
-    image: "/assets/grove/grove1.png",
-  },
-  {
-    path: "case-study/msk",
-    title: "MSK — Clinical Systems Case Study | Hillary Esposito",
-    description:
-      "A healthcare systems case study: designing clearer operational workflows for more than 21,000 people at Memorial Sloan Kettering.",
-    image: "/assets/msk/mskcc-map.png",
-  },
-  {
-    path: "case-study/mobbin",
-    title: "Mobbin — UX Flow Documentation Case Study | Hillary Esposito",
-    description:
-      "A pattern study documenting more than 200 consumer app screens to understand onboarding, discovery, trust, and interaction craft.",
-    image: "/assets/mobbin/discover.jpg",
-  },
-  {
-    path: "case-study/logistics",
-    title: "Medical Logistics — Army Operations Case Study | Hillary Esposito",
-    description:
-      "A service design case study: directing medical resupply for 5,000+ soldiers across seven aid stations in three countries, where resupply went from 1–2 months to 1–2 weeks.",
-    image: "/assets/about/army.jpg",
-  },
-  {
-    path: "case-study/ux-woman",
-    title: "UX Woman — Healthcare Research Case Study | Hillary Esposito",
-    description:
-      "A healthcare research case study: six healthcare interviews and one adjacent HR interview point to a hypothesis about who owns the next step. No patient interviews yet; five pretotypes designed, none run.",
-    image: "/assets/about/now.jpg",
-  },
-  {
-    path: "case-study/knowunity",
-    title: "Knowunity — Voice Active Recall Case Study | Hillary Esposito",
-    description:
-      "A design-sprint case study: a voice active-recall prototype for Knowunity where a clean pass quotes the student's own words back as the proof. Recall is mocked.",
-    image: "/assets/knowunity/say-it-back-pass.jpg",
-  },
-];
+/** ProfilePage markup belongs on a page whose main focus is one person (Google's "About me" example). */
+function profilePageJsonLd(url) {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url,
+    mainEntity: {
+      "@type": "Person",
+      name: META.siteName,
+      jobTitle: "UX Designer and Researcher",
+      url: `${ORIGIN}/`,
+      image: `${ORIGIN}/assets/about/headshot.jpg`,
+      sameAs: ["https://www.linkedin.com/in/hillaryesposito/", "https://github.com/hme222"],
+    },
+  });
+}
 
 const ROUTES = PUBLIC_ROUTES;
 
@@ -81,6 +53,25 @@ const shell = readFileSync(join(DOCS, "index.html"), "utf8");
 /** Replace a tag's content attribute, or append the tag if the shell lacks it. */
 function setMeta(html, matcher, replacement) {
   return matcher.test(html) ? html.replace(matcher, replacement) : html.replace("</head>", `  ${replacement}\n</head>`);
+}
+
+/** A plain-text summary for crawlers that do not run JavaScript. It lives in <noscript>, so people with JavaScript never see it. */
+const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const SUMMARY_NAV = [
+  ["Home", "/"],
+  ["About", "/about/"],
+  ...PUBLIC_ROUTES.filter((route) => route.path.startsWith("case-study/")).map((route) => [route.title.replace(/ \| .*$/, ""), `/${route.path}/`]),
+];
+function summaryFor(heading, description, summary) {
+  return (
+    `<noscript id="prerender-summary"><main><h1>${escapeHtml(heading)}</h1><p>${description}</p>${summary ? `<p>${escapeHtml(summary)}</p>` : ""}` +
+    `<nav aria-label="Pages"><ul>${SUMMARY_NAV.map(([label, href]) => `<li><a href="${ORIGIN}${href}">${escapeHtml(label)}</a></li>`).join("")}</ul></nav></main></noscript>`
+  );
+}
+function setSummary(html, summary) {
+  return /<noscript id="prerender-summary">[\s\S]*?<\/noscript>/.test(html)
+    ? html.replace(/<noscript id="prerender-summary">[\s\S]*?<\/noscript>/, summary)
+    : html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${summary}`);
 }
 
 let written = 0;
@@ -105,9 +96,14 @@ for (const route of ROUTES) {
   html = setMeta(html, /<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${route.description}"/>`);
   html = setMeta(html, /<meta name="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${ORIGIN}${route.image}"/>`);
   html = setMeta(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}"/>`);
+  if (route.profilePage) {
+    html = html.replace("</head>", `  <script type="application/ld+json">${profilePageJsonLd(url)}</script>\n</head>`);
+  }
   if (route.robots) {
     html = setMeta(html, /<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="${route.robots}"/>`);
   }
+
+  html = setSummary(html, summaryFor(route.title.replace(/ \| .*$/, ""), route.description, route.summary));
 
   const dir = join(DOCS, route.path);
   mkdirSync(dir, { recursive: true });
@@ -121,11 +117,29 @@ console.log(`✅ ${written} route shells written`);
 // exactly how it drifted out of trailing-slash sync with the prerendered
 // shells above. Generate it from the same source instead — one place to
 // add a route, not two to keep in sync.
-const sitemapUrls = [`${ORIGIN}/`, ...PUBLIC_ROUTES.map((route) => `${ORIGIN}/${route.path}/`)];
+const sitemapEntries = [
+  { loc: `${ORIGIN}/`, lastmod: META.homeLastmod },
+  ...PUBLIC_ROUTES.map((route) => ({ loc: `${ORIGIN}/${route.path}/`, lastmod: route.lastmod })),
+];
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  sitemapUrls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n") +
+  sitemapEntries.map(({ loc, lastmod }) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`).join("\n") +
   `\n</urlset>\n`;
 writeFileSync(join(DOCS, "sitemap.xml"), sitemap);
-console.log(`✅ sitemap.xml regenerated (${sitemapUrls.length} URLs)`);
+console.log(`✅ sitemap.xml regenerated (${sitemapEntries.length} URLs)`);
+
+// The home shell gets the same crawler summary. The description is read from the shell itself.
+const homeDescription = (shell.match(/<meta\s+name="description"\s+content="([^"]*)"/) || [])[1] || "";
+writeFileSync(join(DOCS, "index.html"), setSummary(shell, summaryFor(META.siteName, homeDescription, META.homeSummary)));
+console.log("✅ home shell summary written");
+
+// Real 404 page. vercel.json no longer rewrites every unknown URL to the home page, so Vercel serves this file with a 404 status.
+// The app still loads from it and shows its own "not found" page.
+let notFound = setSummary(shell, summaryFor("Page not found", "This page is not on the site. Use the links below."));
+notFound = notFound.replace(/<title>[^<]*<\/title>/, `<title>Page not found | ${META.siteName}</title>`);
+notFound = setMeta(notFound, /<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="This page is not on the site."/>`);
+notFound = setMeta(notFound, /<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="noindex,nofollow"/>`);
+notFound = notFound.replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, "").replace(/\s*<meta property="og:url" content="[^"]*"\s*\/?>/, "");
+writeFileSync(join(DOCS, "404.html"), notFound);
+console.log("✅ 404.html written");

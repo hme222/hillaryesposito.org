@@ -1,0 +1,66 @@
+{
+  "_comment": "Single source for per-route SEO metadata. Read by src/hooks/usePageTitle.ts (in the browser) and scripts/prerender-routes.mjs (static shells Google and link previews see). Edit here only.",
+  "origin": "https://www.hillaryesposito.com",
+  "siteName": "Hillary Esposito",
+  "defaultDescription": "Hillary Esposito, UX designer and researcher for healthcare and internal tools, in New York. Six years in cancer-care operations and 13+ years in the Army National Guard. Case studies show the evidence and its limits.",
+  "defaultImage": "/riso/painted-cartography-01.jpg",
+  "routes": [
+    {
+      "key": "about",
+      "path": "about",
+      "title": "About",
+      "description": "About Hillary Esposito, UX designer and researcher: six years in cancer-care operations, 13+ years in the Army National Guard, and life outside work.",
+      "image": "/assets/about/now.jpg",
+      "profilePage": true,
+      "lastmod": "2026-12-03",
+      "summary": "Hillary lives in New York. She enjoys home-cooked meals, blooming plants and her cat, Luna. She has run 10 half marathons and one full marathon."
+    },
+    {
+      "key": "grove",
+      "path": "case-study/grove",
+      "title": "FloraGrove: Pre-Launch Plant-Care App",
+      "description": "How a 37-person survey narrowed FloraGrove, a functional plant-care prototype, from twelve features to three, with calmer interaction design and explicit AI judgment.",
+      "image": "/assets/grove/grove1.png",
+      "lastmod": "2026-12-04",
+      "summary": "FloraGrove is a plant-care app for new plant owners. It tells you what each plant needs today, from water and light to soil, and why. It is a functional prototype in Phase 2 of 3, and nothing has shipped. The first prototype opened on a feed. From March to May 2026, Hillary tested it with five people, who could not find their own plants from the feed. A survey of 37 people then helped narrow twelve features to three."
+    },
+    {
+      "key": "msk",
+      "path": "case-study/msk",
+      "title": "MSK: Clinical Systems Case Study",
+      "description": "How a filing queue I proposed at Memorial Sloan Kettering replaced a four-department paper detour. IT and UX built it.",
+      "image": "/assets/msk/mskcc-map.jpg",
+      "lastmod": "2026-12-04",
+      "summary": "As an office coordinator at Memorial Sloan Kettering, Hillary mapped how patient portal messages passed through four departments. They did not save to the patient's electronic medical record, so staff printed them and waited for the scanning team. She proposed a Send to EMR button to file them directly. The hospital needed to fund a new role to oversee digital filing, so the build waited for funding. The hospital's IT and UX teams then built a version that differed from her proposal, and staff no longer wait for a scan."
+    },
+    {
+      "key": "logistics",
+      "path": "case-study/logistics",
+      "title": "Medical Logistics: Army Operations Case Study",
+      "description": "A service design case study: directing medical resupply for 5,000+ soldiers across seven aid stations in three countries, where resupply went from 1–2 months to 1–2 weeks.",
+      "image": "/assets/about/army.jpg",
+      "lastmod": "2026-12-03",
+      "summary": "On an Army National Guard deployment to Iraq and two neighboring countries, Hillary was in charge of medical supplies for seven aid stations. Restocking them took 1 to 2 months. She proposed moving the warehouse closer, presented a full plan with the numbers, and it was approved. Restocking then took 1 to 2 weeks, according to her Officer Evaluation Report."
+    },
+    {
+      "key": "uxWoman",
+      "path": "case-study/ux-woman",
+      "title": "UX Woman: Healthcare Research Case Study",
+      "description": "Four of six clinic and insurer staff described a request that waited on another team or got lost. A status sheet concept for staff and a second idea, a guide for one Medicaid letter. Nothing is tested yet.",
+      "image": "/assets/about/now.jpg",
+      "lastmod": "2026-12-06",
+      "summary": "Interviews with six clinic and insurance staff pointed to a hypothesis: once a request leaves your hands, staff cannot see where it is or who acts next. Four of the six described a request that waited on another team, got lost, or went to the wrong person. Hillary designed a status sheet concept and planned two tests. A second idea is a guide for one New York Medicaid letter, an unreviewed design concept with three known open defects as of Dec 4, 2026. Nothing has been tested."
+    },
+    {
+      "key": "knowunity",
+      "path": "case-study/knowunity",
+      "title": "Knowunity: Say It Back Case Study",
+      "description": "A design-sprint case study: a voice active-recall prototype for Knowunity where a clean pass quotes the student's own words back as the proof. Recall is mocked.",
+      "image": "/assets/knowunity/say-it-back-pass.jpg",
+      "lastmod": "2026-12-03",
+      "summary": "In a 2.5-week design sprint run by Yummy Labs, Hillary worked alone on a real assignment from Knowunity, a study app whose mascot is Knowie. She designed and built a working prototype in which students explain an idea out loud and, when they get it right, see their own words. It cannot hear or grade real speech yet, and no student has tried it."
+    }
+  ],
+  "homeLastmod": "2026-12-04",
+  "homeSummary": "Hillary Esposito is a UX designer and researcher for healthcare and internal tools, based in New York. She spent six years in cancer center operations and 13+ years in the Army National Guard. Her case studies show the evidence and its limits: a filing queue at Memorial Sloan Kettering, a medical supply move in the Army, a plant-care prototype, a voice-recall design sprint, and a research case on who owns the next step in a request."
+}

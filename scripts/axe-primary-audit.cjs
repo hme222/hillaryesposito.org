@@ -35,7 +35,7 @@ const RUNS = path.join(root, "tmp", "panel-render");
 const RUN_ID = `${new Date().toISOString().replace(/[:.]/g, "-")}-${process.pid}`;
 const OUT = path.resolve(arg("out", path.join(RUNS, RUN_ID)));
 const LOCK = path.join(RUNS, ".lock");
-const ROUTES = (arg("routes", "") || "/,/about,/case-study/grove,/case-study/mobbin,/case-study/msk,/case-study/logistics,/case-study/knowunity,/case-study/ux-woman")
+const ROUTES = (arg("routes", "") || "/,/about,/case-study/grove,/case-study/msk,/case-study/logistics,/case-study/knowunity,/case-study/ux-woman")
   .split(",").filter(Boolean);
 const WIDTHS = [{ w: 1440, h: 900 }, { w: 390, h: 844 }];
 const BANNED = /\b(seamless|leverag\w*|elevat\w*|unlock\w*|cutting-edge|game-changing|functional beta|shipped consumer app|production product)\b/i;

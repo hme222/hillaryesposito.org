@@ -2,7 +2,6 @@ import React, { act } from "react";
 import { createRoot, Root } from "react-dom/client";
 import axe from "axe-core";
 import FlagshipMSK from "./FlagshipMSK";
-import FlagshipMobbin from "./FlagshipMobbin";
 import FlagshipLogistics from "./FlagshipLogistics";
 import FlagshipKnowunity from "./FlagshipKnowunity";
 import FlagshipUxWoman from "./FlagshipUxWoman";
@@ -89,7 +88,6 @@ describe("flagship case-study accessibility", () => {
 
   it.each([
     ["MSK", <FlagshipMSK />],
-    ["Mobbin", <FlagshipMobbin />],
     ["Medical logistics", <FlagshipLogistics />],
     ["Knowunity", <FlagshipKnowunity />],
     ["UX Woman", <FlagshipUxWoman />],
@@ -196,10 +194,11 @@ describe("flagship case-study accessibility", () => {
     // "Twelve features became three" is said once, in the result sentence under the hero.
     expect(container.querySelector(".rp-resultLine")?.textContent?.replace(/\u00a0/g, " ")).toContain("Twelve features became three.");
     expect(container.querySelector("#grove-survey")?.textContent).not.toContain("Twelve features became three.");
-    expect(container.textContent).toContain("not finished screens");
+    expect(container.textContent).toContain("The three changes below are still plans.");
     expect(container.querySelectorAll('.rp-decisionRecord[aria-label="FloraGrove’s three planned changes"] dt')).toHaveLength(3);
     expect(container.querySelectorAll(".rp-decision")).toHaveLength(0);
-    expect(container.textContent).toContain("Not built yet: the polished redesign, screens for empty or error moments, and a second round of testing");
+    expect(container.querySelector("#grove-survey")?.textContent).toContain("the rankings reflect what respondents said mattered");
+    expect(container.querySelector("#grove-decisions")?.textContent).toContain("In the next test");
   });
 
   it("ties each logistics result to its mechanism and its Officer Evaluation Report source", async () => {
@@ -431,19 +430,6 @@ describe("flagship case-study accessibility", () => {
     expect(text).not.toContain("70%");
   });
 
-  it("rebuilds the Spanish Mobbin study on the English chapters", async () => {
-    mockLang = "es";
-    await act(async () => {
-      root.render(<FlagshipMobbin />);
-    });
-    const chapterLinks = Array.from(container.querySelectorAll<HTMLAnchorElement>(".rp-chapters a"), (a) => a.textContent);
-    expect(chapterLinks).toEqual(["Problema", "Qué hice", "Decisiones", "Resultados"]);
-    const text = container.textContent || "";
-    expect(text).toContain("Mobbin es un sitio donde los diseñadores buscan capturas de apps");
-    expect(text).toContain("Kikoff muestra el avance. Polymarket muestra el riesgo. Discover se siente familiar.");
-    ["Remoto", "mar.–jun."].forEach((phrase) => expect(text).not.toContain(phrase));
-  });
-
   it("renders the condensed Spanish Knowunity study", async () => {
     mockLang = "es";
     await act(async () => {
@@ -461,14 +447,20 @@ describe("flagship case-study accessibility", () => {
     await act(async () => {
       root.render(<FlagshipUxWoman />);
     });
-    expect(container.querySelector("h1")?.textContent).toBe("Healthcare research based on changing Medicaid\u00a0requirements");
+    expect(container.querySelector("h1")?.textContent).toBe("A guide for one New York Medicaid letter");
     expect(container.querySelector(".rp-heroEvidence dt")?.textContent).toBe("Role");
     ["uxwoman-start", "uxwoman-problem", "uxwoman-research", "uxwoman-findings", "uxwoman-guide", "uxwoman-next"].forEach((id) => {
       expect(container.querySelector(`#${id}`)).not.toBeNull();
     });
     expect(container.querySelectorAll(".fp-themes li")).toHaveLength(6);
+    expect(container.querySelector(".fp-themes")?.textContent).not.toContain("AI-assisted review");
+    expect(container.querySelector("#uxwoman-research details")?.textContent).toContain("The interview notes support both.");
+    expect(container.querySelector("#uxwoman-guide details")?.textContent).toContain("Four of the six interviewees described requests");
+    expect(container.querySelector("#uxwoman-guide details")?.textContent).toContain("It hasn’t been tested.");
+    const sections = Array.from(container.querySelectorAll("section"), (section) => section.id);
+    expect(sections.indexOf("uxwoman-midterm")).toBeGreaterThan(sections.indexOf("uxwoman-next"));
     expect(container.querySelectorAll(".fp-hypotheses article")).toHaveLength(2);
-    expect(container.querySelectorAll(".fp-guideScreens img")).toHaveLength(3);
+    expect(container.querySelectorAll(".fp-guideScreens [role=\"img\"]")).toHaveLength(3);
     const text = container.textContent || "";
     // The limits stay on the page: no patient interviews, untested, and the
     // projection is labeled as a different measure from the observed count.
@@ -490,8 +482,8 @@ describe("flagship case-study accessibility", () => {
     expect(container.querySelector(".rp-breadcrumb")).toBeNull();
     expect(container.querySelector("#es-uxwoman-findings")).not.toBeNull();
     expect(container.querySelector("#es-uxwoman-guide")).not.toBeNull();
-    expect(container.querySelector("h1")?.textContent).toBe("Investigación en salud basada en los requisitos cambiantes de\u00a0Medicaid");
-    expect(container.textContent).toContain("UX Woman es una aceleradora de diseño de experiencia de usuario (UX) de 7 meses, guiada por mentores.");
+    expect(container.querySelector("h1")?.textContent).toBe("Una guía para una carta de Medicaid de Nueva York");
+    expect(container.textContent).toContain("entrevisté a seis personas de clínicas y aseguradoras");
     ["UserTesting", "pretotipo"].forEach((phrase) => expect(container.textContent).not.toContain(phrase));
   });
 
@@ -510,7 +502,6 @@ describe("flagship case-study accessibility", () => {
     ["Knowunity", <FlagshipKnowunity />, "/case-study/grove", "FloraGrove"],
     ["FloraGrove", <RisoGrove />, "/case-study/logistics", "Medical logistics"],
     ["Medical logistics", <FlagshipLogistics />, "/case-study/msk", "Memorial Sloan\u00a0Kettering"],
-    ["Mobbin", <FlagshipMobbin />, "/case-study/msk", "Memorial Sloan\u00a0Kettering"],
   ])("keeps the approved next-case sequence from %s", async (_name, page, href, title) => {
     await act(async () => {
       root.render(page);
@@ -599,7 +590,7 @@ describe("flagship case-study accessibility", () => {
     expect(container.querySelector(".rp-hero .msk-dashboard-mockup")).toBeNull();
   });
 
-  it("lists the hackathon project as a numbered row like the case studies (Mobbin is hidden)", async () => {
+  it("lists the hackathon project as a numbered row like the case studies", async () => {
     await act(async () => {
       root.render(<RisoHome />);
     });
@@ -638,7 +629,6 @@ describe("flagship case-study accessibility", () => {
   // request. Asserted rather than merely absent so they cannot creep back.
   it.each([
     ["FloraGrove", <RisoGrove />],
-    ["Mobbin", <FlagshipMobbin />],
     ["MSK", <FlagshipMSK />],
   ])("%s carries no evidence-poster decision trace", async (_name, page) => {
     await act(async () => {
@@ -756,7 +746,7 @@ describe("flagship case-study accessibility", () => {
 
     const dialog = container.querySelector<HTMLDialogElement>(".recruiter-panel");
     expect(dialog?.open).toBe(true);
-    expect(dialog?.textContent).toContain("Healthcare research based on changing Medicaid requirements");
+    expect(dialog?.textContent).toContain("A guide for one New York Medicaid letter");
     expect(dialog?.textContent).toContain("Service design project for Memorial Sloan Kettering Cancer Center");
     expect(dialog?.textContent).toContain("See all work");
 
@@ -766,7 +756,7 @@ describe("flagship case-study accessibility", () => {
     );
     expect(projectTitles).toEqual([
       "Service design project for Memorial Sloan Kettering Cancer Center",
-      "Healthcare research based on changing Medicaid requirements",
+      "A guide for one New York Medicaid letter",
       "2.5-week design sprint with an edtech startup, run by Yummy Labs",
     ]);
     expect(dialog?.textContent).toContain("I mapped the four-department workaround and presented the queue to leadership and IT, who later built it.");
@@ -834,8 +824,7 @@ describe("flagship case-study accessibility", () => {
 
   it.each([
     ["MSK", <FlagshipMSK />, "Service design project\u00a0for Memorial Sloan Kettering Cancer\u00a0Center", "They are not MSK’s actual design."],
-    ["FloraGrove", <RisoGrove />, "Product design and research for\u00a0FloraGrove, a pre-launch plant-care\u00a0app", "it does not prove what people would actually do"],
-    ["Mobbin", <FlagshipMobbin />, "Freelance documentation of three finance apps for\u00a0Mobbin", "I did not design"],
+    ["FloraGrove", <RisoGrove />, "Product design and research for\u00a0FloraGrove, a pre-launch plant-care\u00a0app", "the rankings reflect what respondents said mattered"],
   ])("%s leads with a project-label title and visible evidence boundary", async (_name, page, title, boundary) => {
     await act(async () => {
       root.render(page);
@@ -849,7 +838,6 @@ describe("flagship case-study accessibility", () => {
     ["MSK", <FlagshipMSK />],
     ["Medical logistics", <FlagshipLogistics />],
     ["FloraGrove", <RisoGrove />],
-    ["Mobbin", <FlagshipMobbin />],
     ["Knowunity", <FlagshipKnowunity />],
     ["UX Woman", <FlagshipUxWoman />],
   ])("%s keeps outcome and orientation evidence ahead of the hero artifact in source order", async (_name, page) => {
@@ -947,10 +935,10 @@ describe("flagship case-study accessibility", () => {
       ]);
       // The new-hire drawing shows its After as well as its Before.
       const cards = section.querySelectorAll("article");
-      const drawing = cards[1].querySelector(".fp-mechanism svg")?.textContent ?? "";
-      expect(drawing).toContain("BEFORE");
-      expect(drawing).toContain("AFTER");
-      expect(drawing).toContain("ADJUSTED FOR EACH GROUP");
+      // (Redrawn 2026-12-01 as real 16px HTML text in sentence case, not SVG capitals.)
+      const drawing = cards[1].querySelector(".fp-mechanism")?.textContent ?? "";
+      expect(drawing).toContain("Before: one course for every group");
+      expect(drawing).toContain("After: adjusted for each group");
     });
 
     it("mirrors the theme and check lines in Spanish", async () => {
@@ -973,25 +961,6 @@ describe("flagship case-study accessibility", () => {
     expect(container.textContent).toContain("My scope:");
   });
 
-  it("supports the Mobbin gallery and a direct next-project path", async () => {
-    await act(async () => {
-      root.render(<FlagshipMobbin />);
-    });
-
-    const next = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Show next documented app"]',
-    );
-    expect(next).not.toBeNull();
-
-    await act(async () => next?.click());
-    expect(container.textContent).toContain("02 / 03");
-    expect(container.textContent).toContain("Polymarket");
-    const nextProject = Array.from(container.querySelectorAll<HTMLAnchorElement>("a")).find(
-      (link) => link.textContent?.includes("Next case study") && link.textContent?.includes("Memorial Sloan"),
-    );
-    expect(nextProject?.getAttribute("href")).toBe("/case-study/msk");
-  });
-
   // Pre-launch rebuild (2026-11-19, Hillary's direction): the page is a short
   // landing section plus a short research story. The build-process material
   // (system lab, Storybook link, "AI's job / My job") and every mention of the
@@ -1002,7 +971,7 @@ describe("flagship case-study accessibility", () => {
     });
 
     const hero = container.querySelector<HTMLElement>("#grove-start");
-    expect(hero?.querySelector(".rp-eyebrow")?.textContent).toBe("Pre-launch");
+    expect(hero?.querySelector(".rp-eyebrow")).toBeNull();
     expect(hero?.textContent).toContain("Pre-launch: nothing here has shipped. FloraGrove is a functional prototype in Phase 2 of 3.");
     expect(hero?.textContent).toContain("what each plant needs today, from water and light to soil, and why");
 
@@ -1044,7 +1013,7 @@ describe("flagship case-study accessibility", () => {
 
   it("does not insert a completion modal into the case-study reading path", async () => {
     await act(async () => {
-      root.render(<FlagshipMobbin />);
+      root.render(<FlagshipKnowunity />);
     });
 
     expect(container.querySelector("dialog")).toBeNull();
@@ -1055,7 +1024,6 @@ describe("flagship case-study accessibility", () => {
   it.each([
     ["FloraGrove", <RisoGrove />],
     ["MSK", <FlagshipMSK />],
-    ["Mobbin", <FlagshipMobbin />],
     ["Knowunity", <FlagshipKnowunity />],
     ["UX Woman", <FlagshipUxWoman />],
   ])("%s chapter shortcuts resolve to real sections", async (_name, page) => {

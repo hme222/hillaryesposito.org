@@ -47,26 +47,23 @@ describe("Riso accent contrast (WCAG AA, normal text)", () => {
 /**
  * .rp-override panels are pinned dark in BOTH themes, so anything inside them
  * must use fixed colors. Inheriting a themed var here is the exact bug that put
- * Mobbin's taxonomy labels at 2.46:1 in light mode — --coral darkened with the
+ * a case study's taxonomy labels at 2.46:1 in light mode — --coral darkened with the
  * theme while the background stayed dark. These guard the fixed values.
  */
 describe("Flagship override-panel accents (fixed, both themes)", () => {
   const OVERRIDE_GREEN = "#17321b"; // .rp-override default
-  const OVERRIDE_MOBBIN = "#262925"; // .flagship-page--mobbin .rp-override
   const OVERRIDE_CORAL = "#ff8171"; // .rp-override kicker + label accent
   const OVERRIDE_SAGE = "#a9d28f"; // .rp-override numeric/system accent
   const OVERRIDE_INK = "#f4f1e6"; // .rp-override body ink
 
   it.each([
     ["default green", OVERRIDE_GREEN],
-    ["mobbin", OVERRIDE_MOBBIN],
   ])("%s panel keeps its coral label readable", (_name, bg) => {
     expect(contrast(OVERRIDE_CORAL, bg)).toBeGreaterThanOrEqual(AA_NORMAL);
   });
 
   it.each([
     ["default green", OVERRIDE_GREEN],
-    ["mobbin", OVERRIDE_MOBBIN],
   ])("%s panel keeps its sage accent and body ink readable", (_name, bg) => {
     expect(contrast(OVERRIDE_SAGE, bg)).toBeGreaterThanOrEqual(AA_NORMAL);
     expect(contrast(OVERRIDE_INK, bg)).toBeGreaterThanOrEqual(AA_NORMAL);

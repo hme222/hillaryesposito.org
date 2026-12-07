@@ -36,14 +36,17 @@ type Lane = {
 // (390), under the 13 px label floor. WIDE's small labels went 8.5 -> 10.5 units
 // (about 13 px at desktop width); COMPACT was redrawn 330 units wide so it sits
 // near 1:1 on a phone, with 13.5-unit labels.
-const WIDE = { W: 760, LANE_H: 82, LINE_X1: 566, nameSize: 12, smallSize: 10.5, outcomeSize: 11.5 };
-const COMPACT = { W: 330, LANE_H: 112, LINE_X1: 306, nameSize: 14.5, smallSize: 13.5, outcomeSize: 14 };
+// 2026-12-01 (Hillary, three-size type scale): every label is 16 units and each drawing is
+// painted at 1 unit = 1 px (the svg's inline width), so labels render at exactly 16px.
+// The wide drawing is used when the column is wide enough to hold it (viewport over
+// COMPACT_QUERY); the compact one, drawn for ~330px, is used below that and on small plates.
+const WIDE = { W: 920, LANE_H: 100, LINE_X1: 640, LINE_OFF: 54, nameSize: 16, smallSize: 16, outcomeSize: 16 };
+const COMPACT = { W: 290, LANE_H: 136, LINE_X1: 266, LINE_OFF: 60, nameSize: 16, smallSize: 16, outcomeSize: 16 };
 // About's two-column row: the compact drawing at desktop width, and a still narrower
-// one at phone width so its labels stay near 12px on screen (see the type audit,
-// 2026-11-10). Selected with the `tight` prop.
-const TIGHT_PHONE = { W: 300, LANE_H: 104, LINE_X1: 280, nameSize: 13.5, smallSize: 12.5, outcomeSize: 12.5 };
+// one at phone width (selected with the `tight` prop).
+const TIGHT_PHONE = { W: 290, LANE_H: 136, LINE_X1: 266, LINE_OFF: 60, nameSize: 16, smallSize: 16, outcomeSize: 16 };
 const LINE_X0 = 4;
-const COMPACT_QUERY = "(max-width: 560px)";
+const COMPACT_QUERY = "(max-width: 1040px)";
 
 
 /**
@@ -66,15 +69,15 @@ export default function MSKSustainment({ copy = MSK_COPY.en.sustainment, tight =
     return () => query.removeEventListener?.("change", onChange);
   }, []);
   const compact = tight || narrow;
-  const { W, LANE_H, LINE_X1, nameSize, smallSize, outcomeSize } = tight ? (narrow ? TIGHT_PHONE : COMPACT) : (narrow ? COMPACT : WIDE);
+  const { W, LANE_H, LINE_X1, LINE_OFF, nameSize, smallSize, outcomeSize } = tight ? (narrow ? TIGHT_PHONE : COMPACT) : (narrow ? COMPACT : WIDE);
   const LANES = copy.lanes;
   const H = LANE_H * LANES.length;
   return (
     <div className="fp-sustainment" aria-hidden="true">
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="presentation" focusable="false">
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} style={{ width: W, maxWidth: "100%", height: "auto" }} role="presentation" focusable="false">
         {LANES.map((lane, index) => {
           const y = index * LANE_H;
-          const lineY = y + (compact ? 46 : 40);
+          const lineY = y + LINE_OFF;
           return (
             <g key={lane.name}>
               <text x={LINE_X0} y={y + 16} fontSize={nameSize} fontWeight="700" fill="currentColor">
@@ -84,7 +87,7 @@ export default function MSKSustainment({ copy = MSK_COPY.en.sustainment, tight =
               {/* The run itself. */}
               <line x1={LINE_X0} y1={lineY} x2={LINE_X1} y2={lineY} stroke="var(--green)" strokeWidth="2" />
               <circle cx={LINE_X0 + 3} cy={lineY} r="4.5" fill="var(--green)" />
-              <text x={LINE_X0} y={lineY + (compact ? 24 : 19)} fontSize={smallSize} letterSpacing="0.8" fill="currentColor" fillOpacity="0.5">
+              <text x={LINE_X0} y={lineY + (compact ? 26 : 22)} fontSize={smallSize} fill="currentColor" fillOpacity="0.5">
                 {copy.shipped}
               </text>
 
@@ -95,7 +98,7 @@ export default function MSKSustainment({ copy = MSK_COPY.en.sustainment, tight =
                 return (
                   <g key={`${event.label}-${i}`}>
                     <line x1={x} y1={lineY - 9} x2={x} y2={lineY + 9} stroke="var(--coral)" strokeWidth="2" />
-                    <text x={x} y={below ? lineY + 24 : lineY - 15} fontSize={smallSize} textAnchor="middle" fill="var(--coral)">
+                    <text x={x} y={below ? lineY + 26 : lineY - 15} fontSize={smallSize} textAnchor="middle" fill="var(--coral)">
                       {event.label}
                     </text>
                   </g>
@@ -111,7 +114,7 @@ export default function MSKSustainment({ copy = MSK_COPY.en.sustainment, tight =
               />
               <text
                 x={compact ? LINE_X0 : LINE_X1 + 18}
-                y={compact ? lineY + 50 : lineY + 4}
+                y={compact ? lineY + 56 : lineY + 5}
                 fontSize={outcomeSize}
                 fontWeight="700"
                 fill="var(--green)"

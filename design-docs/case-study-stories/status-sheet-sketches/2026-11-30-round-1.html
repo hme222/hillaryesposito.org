@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status sheet, round 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#2b2b2b; --soft:#8a8a8a; --line:#9a9a9a; --paper:#fbfaf7; --hi:#ffe9a8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Instrument Sans",system-ui,sans-serif; padding:32px 16px 64px; }
+  header { max-width:1180px; margin:0 auto 24px; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  header p { margin:0; color:#555; font-size:14px; max-width:760px; line-height:1.5; }
+  .grid { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:24px; }
+  .opt { border:2px dashed var(--line); border-radius:10px; padding:16px; background:#fff; }
+  .opt h2 { font-family:Kalam,cursive; font-size:24px; margin:0 0 2px; }
+  .opt .why { font-size:13px; color:#555; margin:0 0 14px; line-height:1.45; }
+  .hand { font-family:Kalam,cursive; }
+  .box { border:1.5px solid var(--ink); border-radius:6px; padding:10px; }
+  .muted { color:var(--soft); }
+  .tag { display:inline-block; border:1.5px solid var(--ink); border-radius:999px; padding:1px 8px; font-size:12px; }
+  .you { background:var(--hi); }
+  .row { display:flex; justify-content:space-between; gap:8px; }
+  .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft); }
+  .val { font-size:14px; font-weight:600; margin:2px 0 8px; }
+  .scribble { height:8px; border-bottom:1.5px solid #ccc; margin:6px 0; }
+  .note { font-family:Kalam,cursive; font-size:14px; color:#6b5b2a; margin-top:12px; line-height:1.35; }
+  /* A: EHR panel */
+  .ehr { display:grid; grid-template-columns:1fr 150px; gap:10px; }
+  .ehr .main .scribble:nth-child(odd){ width:80%; }
+  .panel { border:2px solid var(--ink); border-radius:6px; padding:8px; background:#fff; }
+  /* B: board */
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; font-weight:600; font-size:11px; color:var(--soft); text-transform:uppercase; letter-spacing:.05em; border-bottom:1.5px solid var(--ink); padding:4px 4px; }
+  td { border-bottom:1px dashed #ccc; padding:6px 4px; vertical-align:top; }
+  .filter { display:flex; gap:6px; margin-bottom:8px; }
+  /* C: receipt */
+  .receipt { border:1.5px solid var(--ink); padding:14px; font-family:"Courier New",monospace; font-size:12.5px; line-height:1.5; }
+  .receipt .big { font-size:15px; font-weight:700; }
+  .check { display:flex; gap:6px; align-items:flex-start; }
+  .sq { width:12px; height:12px; border:1.5px solid var(--ink); flex:none; margin-top:3px; }
+  footer { max-width:1180px; margin:28px auto 0; font-size:12px; color:#777; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Status sheet: round 1 sketches (2026-11-30)</h1>
+  <p>Each version shows the same three things: <strong>who has the request</strong>, <strong>what is missing</strong> and <strong>who acts next</strong>. It also answers one question at a glance: is the next step mine? All data is made up. These are rough wireframes for comparing placement, not designs.</p>
+</header>
+
+<div class="grid">
+  <!-- A -->
+  <section class="opt" aria-labelledby="a">
+    <h2 id="a">A · Inside the request</h2>
+    <p class="why">A small panel on the request in the system staff already use. Nothing new to open.</p>
+    <div class="ehr">
+      <div class="box main" aria-hidden="true">
+        <div class="lbl">Request · MRI, lower back</div>
+        <div class="scribble"></div><div class="scribble"></div><div class="scribble"></div>
+        <div class="scribble"></div><div class="scribble"></div><div class="scribble"></div>
+        <div class="muted hand" style="font-size:13px">(existing chart / order screen)</div>
+      </div>
+      <div class="panel">
+        <div class="tag you">Next step: yours</div>
+        <div style="margin-top:8px" class="lbl">Has it</div>
+        <div class="val">Clinic coordinator</div>
+        <div class="lbl">Missing</div>
+        <div class="val">Physical therapy notes</div>
+        <div class="lbl">Acts next</div>
+        <div class="val">You → send notes to insurer</div>
+        <div class="lbl">Waiting since</div>
+        <div class="val">3 days</div>
+      </div>
+    </div>
+    <p class="note">+ no new screen, and it fixes "message went to the wrong person"<br>– depends on the EHR vendor; only works inside one system</p>
+  </section>
+
+  <!-- B -->
+  <section class="opt" aria-labelledby="b">
+    <h2 id="b">B · Shared team board</h2>
+    <p class="why">One list of every open request for the team, with "waiting on you" first.</p>
+    <div class="box">
+      <div class="filter"><span class="tag you">Waiting on you (2)</span><span class="tag">On others (5)</span><span class="tag">All</span></div>
+      <table>
+        <thead><tr><th>Request</th><th>Has it</th><th>Missing</th><th>Acts next</th></tr></thead>
+        <tbody>
+          <tr class="you"><td>MRI, lower back</td><td>Coordinator</td><td>PT notes</td><td><strong>You</strong></td></tr>
+          <tr class="you"><td>Med refill, appeal</td><td>Pharmacy</td><td>Denial reason</td><td><strong>You</strong></td></tr>
+          <tr><td>Infusion visit</td><td>Insurer</td><td>—</td><td>Insurer</td></tr>
+          <tr><td>Wheelchair order</td><td>Case mgmt</td><td>Vendor quote</td><td>Case mgmt</td></tr>
+          <tr><td>Sleep study</td><td>Physician</td><td>Signature</td><td>Physician</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">+ the whole team sees the same list, which works across systems<br>– one more screen to check, and someone has to keep it current</p>
+  </section>
+
+  <!-- C -->
+  <section class="opt" aria-labelledby="c">
+    <h2 id="c">C · One-page receipt</h2>
+    <p class="why">One sheet that travels with the request, including by fax. Builds on the 10/11 "handoff receipt" idea.</p>
+    <div class="receipt">
+      <div class="big">REQUEST RECEIPT · MRI, lower back</div>
+      <div>Patient: ••••4821 &nbsp; Opened: day 1</div>
+      <div style="margin:8px 0">────────────────────────</div>
+      <div><strong>HAS IT NOW:</strong> Clinic coordinator</div>
+      <div><strong>MISSING:</strong></div>
+      <div class="check"><span class="sq"></span>Physical therapy notes (6 wks)</div>
+      <div class="check"><span class="sq"></span>Ordering doctor signature</div>
+      <div style="margin-top:6px"><strong>ACTS NEXT:</strong> Coordinator → insurer</div>
+      <div><strong>IF STUCK, CALL:</strong> (555) 010-0000</div>
+      <div style="margin:8px 0">────────────────────────</div>
+      <div class="muted">Handed off by: ______ &nbsp; Date: ______</div>
+    </div>
+    <p class="note">+ works on paper and fax, with no software change<br>– goes stale the moment it's printed; nobody updates paper</p>
+  </section>
+</div>
+
+<footer>Sketch session with Hillary, 2026-11-30. Round 1 of the status sheet concept for the UX Woman case study. Placeholder data and phone number.</footer>
+</body>
+</html>

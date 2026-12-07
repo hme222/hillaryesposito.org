@@ -13,42 +13,41 @@ import { useLanguage } from "../app/LanguageContext";
  *
  * Decorative: the finding and change text sits beside each one, so these are
  * aria-hidden rather than repeating the same sentence to a screen reader.
+ *
+ * Redrawn 2026-12-01 (Hillary, three-size type scale): the words are real HTML text
+ * at the 16px small size, in sentence case, instead of SVG text that scaled down with
+ * the drawing to 9-12px. Only the shapes are SVG, and they carry no text.
  */
 
-const INK = "currentColor";
+import "../styles/logistics-mechanism.css";
 
-// Small labels are solid ink at fontSize 9: at 390px the 260-unit viewBox
-// renders ~1.07x, so 9 units is ~9.6px. The old 7-unit, 55%-opacity labels
-// were ~7.5px and under 4.5:1.
-// SVG text the case-study captions sit beside. Spanish uses the usted
-// register the rest of the site uses; the numbers stay as they are.
 const LABELS = {
   en: {
-    moveBefore: "BEFORE · SUPPLY POINT FAR BACK",
-    moveAfter: "AFTER · MOVED FORWARD",
+    moveBefore: "Before: supply point far back",
+    moveAfter: "After: moved forward",
     supply: "supply",
     aid: "aid",
     moveResult: "months → weeks",
-    protocolBefore: "BEFORE · SEVEN WAYS OF ASKING",
-    protocolAfter: "AFTER · ONE PROTOCOL",
+    protocolBefore: "Before: seven ways of asking",
+    protocolAfter: "After: one protocol",
     protocolResult: "3 countries, one format",
-    statusBefore: "BEFORE · NO ONE SEES ORDER STATUS",
+    statusBefore: "Before: no one sees order status",
     stockout: "stockout",
-    statusAfter: "AFTER · SHARED REAL-TIME STATUS",
+    statusAfter: "After: shared real-time status",
     statusResult: "60% less spend",
   },
   es: {
-    moveBefore: "ANTES · PUNTO DE ABASTECIMIENTO LEJOS",
-    moveAfter: "DESPUÉS · MÁS CERCA DEL FRENTE",
+    moveBefore: "Antes: punto de abastecimiento lejos",
+    moveAfter: "Después: más cerca del frente",
     supply: "almacén",
     aid: "puesto",
     moveResult: "meses → semanas",
-    protocolBefore: "ANTES · SIETE FORMAS DE PEDIR",
-    protocolAfter: "DESPUÉS · UN SOLO PROTOCOLO",
+    protocolBefore: "Antes: siete formas de pedir",
+    protocolAfter: "Después: un solo protocolo",
     protocolResult: "3 países, un formato",
-    statusBefore: "ANTES · NADIE VE EL ESTADO DEL PEDIDO",
+    statusBefore: "Antes: nadie ve el estado del pedido",
     stockout: "agotado",
-    statusAfter: "DESPUÉS · ESTADO COMPARTIDO EN TIEMPO REAL",
+    statusAfter: "Después: estado compartido en tiempo real",
     statusResult: "60% menos gasto",
   },
 };
@@ -58,22 +57,19 @@ function WarehouseMove({ l }: { l: Labels }) {
   // The supply point sat far from the aid stations it served. Moving it forward
   // shortened every run that followed.
   return (
-    <svg viewBox="0 0 260 96" width="100%" role="presentation" focusable="false">
-      <text x="0" y="9" fontSize="7.5" letterSpacing="1" fill="var(--coral)">{l.moveBefore}</text>
-      <circle cx="6" cy="30" r="4" fill="var(--coral)" />
-      <text x="14" y="23" fontSize="9" fill={INK}>{l.supply}</text>
-      <path d="M12,30 H210" fill="none" stroke="var(--coral)" strokeWidth="1.5" strokeDasharray="4 3" />
-      <path d="M204,26 l6,4 l-6,4" fill="none" stroke="var(--coral)" strokeWidth="1.5" />
-      <text x="214" y="32.5" fontSize="9" fill={INK}>{l.aid}</text>
-
-      <text x="0" y="66" fontSize="7.5" letterSpacing="1" fill="var(--green)">{l.moveAfter}</text>
-      <circle cx="130" cy="86" r="4" fill="var(--green)" />
-      <text x="112" y="78" fontSize="9" fill={INK}>{l.supply}</text>
-      <path d="M136,86 H210" fill="none" stroke="var(--green)" strokeWidth="2" />
-      <path d="M204,82 l6,4 l-6,4" fill="none" stroke="var(--green)" strokeWidth="2" />
-      <text x="214" y="88.5" fontSize="9" fill={INK}>{l.aid}</text>
-      <text x="0" y="89" fontSize="9" fill="var(--green)">{l.moveResult}</text>
-    </svg>
+    <div className="lm">
+      <div className="lm__block is-before">
+        <p className="lm__tag">{l.moveBefore}</p>
+        <div className="lm__row"><i className="lm__dot" /><i className="lm__line is-dashed" /></div>
+        <div className="lm__ends"><span>{l.supply}</span><span>{l.aid}</span></div>
+      </div>
+      <div className="lm__block is-after">
+        <p className="lm__tag">{l.moveAfter}</p>
+        <div className="lm__row"><i className="lm__gap" /><i className="lm__dot" /><i className="lm__line" /></div>
+        <div className="lm__ends lm__ends--forward"><span>{l.supply}</span><span>{l.aid}</span></div>
+        <p className="lm__result">{l.moveResult}</p>
+      </div>
+    </div>
   );
 }
 
@@ -82,29 +78,17 @@ function OneProtocol({ l }: { l: Labels }) {
   // own way. One protocol replaced the improvisation.
   const stations = [0, 1, 2, 3, 4, 5, 6];
   return (
-    <svg viewBox="0 0 260 96" width="100%" role="presentation" focusable="false">
-      <text x="0" y="9" fontSize="7.5" letterSpacing="1" fill="var(--coral)">{l.protocolBefore}</text>
-      {stations.map((i) => (
-        <g key={`b-${i}`}>
-          <circle cx={8 + i * 20} cy="26" r="2.6" fill="none" stroke="var(--coral)" strokeWidth="1.2" />
-          <path
-            d={`M${8 + i * 20},29 C${8 + i * 20},38 ${120},34 ${150 + (i % 3) * 6},42`}
-            fill="none"
-            stroke="var(--coral)"
-            strokeOpacity=".45"
-            strokeWidth="1"
-            strokeDasharray="2 3"
-          />
-        </g>
-      ))}
-
-      <text x="0" y="66" fontSize="7.5" letterSpacing="1" fill="var(--green)">{l.protocolAfter}</text>
-      {stations.map((i) => (
-        <circle key={`a-${i}`} cx={8 + i * 20} cy="78" r="2.6" fill="var(--green)" />
-      ))}
-      <path d="M8,78 H128" fill="none" stroke="var(--green)" strokeWidth="2" />
-      <text x="134" y="81" fontSize="9" fill={INK}>{l.protocolResult}</text>
-    </svg>
+    <div className="lm">
+      <div className="lm__block is-before">
+        <p className="lm__tag">{l.protocolBefore}</p>
+        <div className="lm__dots">{stations.map((i) => <i key={i} className="lm__dot is-hollow" />)}</div>
+      </div>
+      <div className="lm__block is-after">
+        <p className="lm__tag">{l.protocolAfter}</p>
+        <div className="lm__dots is-joined">{stations.map((i) => <i key={i} className="lm__dot" />)}</div>
+        <p className="lm__result">{l.protocolResult}</p>
+      </div>
+    </div>
   );
 }
 
@@ -113,21 +97,22 @@ function Forecasting({ l }: { l: Labels }) {
   // monthly consumption.
   const bars = [24, 34, 20, 40, 28, 44, 30];
   return (
-    <svg viewBox="0 0 260 96" width="100%" role="presentation" focusable="false">
-      <text x="0" y="9" fontSize="7.5" letterSpacing="1" fill="var(--coral)">{l.statusBefore}</text>
-      <path d="M0,34 H210" fill="none" stroke="var(--coral)" strokeOpacity=".4" strokeWidth="1" strokeDasharray="3 3" />
-      <circle cx="196" cy="34" r="3.4" fill="var(--coral)" />
-      <text x="210" y="37" fontSize="9" fill="var(--coral)">{l.stockout}</text>
-
-      <text x="0" y="62" fontSize="7.5" letterSpacing="1" fill="var(--green)">{l.statusAfter}</text>
-      {bars.map((h, i) => (
-        <rect key={i} x={4 + i * 15} y={92 - h * 0.6} width="8" height={h * 0.6} rx="1.5"
-          fill="var(--green)" fillOpacity={0.35 + (i % 3) * 0.2} />
-      ))}
-      <path d="M116,74 H170" fill="none" stroke="var(--green)" strokeWidth="2" />
-      <path d="M164,70 l6,4 l-6,4" fill="none" stroke="var(--green)" strokeWidth="2" />
-      <text x="176" y="77" fontSize="9" fill="var(--green)">{l.statusResult}</text>
-    </svg>
+    <div className="lm">
+      <div className="lm__block is-before">
+        <p className="lm__tag">{l.statusBefore}</p>
+        <div className="lm__row"><i className="lm__line is-dashed" /><i className="lm__dot" /><span className="lm__stockout">{l.stockout}</span></div>
+      </div>
+      <div className="lm__block is-after">
+        <p className="lm__tag">{l.statusAfter}</p>
+        <div className="lm__row lm__row--bars">
+          <span className="lm__bars">
+            {bars.map((h, i) => <i key={i} style={{ height: `${h}px`, opacity: 0.35 + (i % 3) * 0.2 }} />)}
+          </span>
+          <i className="lm__line lm__line--short" />
+        </div>
+        <p className="lm__result">{l.statusResult}</p>
+      </div>
+    </div>
   );
 }
 
@@ -139,7 +124,7 @@ const MAP: Record<string, (props: { l: Labels }) => React.ReactElement> = {
 
 /**
  * @status: stable
- * @purpose: Renders one of three decorative before/after SVG diagrams (warehouse move, shared protocol, order statusting) illustrating a medical-logistics redesign, selected by the `n` prop; used on the logistics case study page.
+ * @purpose: Renders one of three decorative before/after diagrams (shapes only, with real 16px HTML text for every label) (warehouse move, shared protocol, order statusting) illustrating a medical-logistics redesign, selected by the `n` prop; used on the logistics case study page.
  */
 export default function LogisticsMechanism({ n }: { n: string }) {
   const { lang } = useLanguage();

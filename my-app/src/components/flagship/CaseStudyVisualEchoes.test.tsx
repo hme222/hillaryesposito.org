@@ -2,7 +2,6 @@ import React, { act } from "react";
 import { createRoot, Root } from "react-dom/client";
 import axe from "axe-core";
 import MSKFilingReceipt from "./MSKFilingReceipt";
-import MobbinIndexLens from "./MobbinIndexLens";
 
 describe("case-study visual echoes", () => {
   let container: HTMLDivElement;
@@ -44,21 +43,8 @@ describe("case-study visual echoes", () => {
     expect(container.querySelector(".fp-proofControl")).toBeNull();
   });
 
-  it("adds metadata beside untouched Mobbin captures", async () => {
-    await act(async () => root.render(<MobbinIndexLens />));
-    const button = container.querySelector<HTMLButtonElement>(".fp-proofControl");
-    expect(container.querySelectorAll(".fp-indexLens__phone img")).toHaveLength(3);
-
-    await act(async () => button?.click());
-
-    expect(container.querySelector(".fp-indexLens")?.classList.contains("is-indexed")).toBe(true);
-    expect(button?.getAttribute("aria-pressed")).toBe("true");
-    expect(container.querySelector(".fp-indexLens__index")?.getAttribute("aria-hidden")).toBe("false");
-    expect(container.querySelector(".fp-proofStatus")?.textContent).toMatch(/task labels visible/i);
-  });
-
   it("has no detectable structural accessibility violations", async () => {
-    await act(async () => root.render(<><MSKFilingReceipt /><MobbinIndexLens /></>));
+    await act(async () => root.render(<MSKFilingReceipt />));
     const results = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
     expect(results.violations).toEqual([]);
   });

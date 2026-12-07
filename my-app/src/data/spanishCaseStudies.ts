@@ -1,5 +1,6 @@
 import type { SpanishCaseStudyData } from "../components/SpanishCaseStudy";
 import { KNOWUNITY_BADGE_ASSET } from "./knowunityBadge";
+import { translate } from "../i18n/strings";
 
 export const GROVE_ES: SpanishCaseStudyData = {
   // No-break space before the last word, so it never strands on line two.
@@ -14,7 +15,7 @@ export const GROVE_ES: SpanishCaseStudyData = {
   humanLine: "Sé de plantas, así que quería más funciones. Cinco usuarios lo cambiaron.",
   heroLink: { label: "Unirse a la lista de espera", href: "https://floragrove.app" },
   // Said once, here; the survey section no longer repeats it.
-  resultLine: { eyebrow: "Lo que encontré", text: "Doce funciones se volvieron tres." },
+  resultLine: { eyebrow: "Lo que prioricé", text: "Doce funciones se volvieron tres." },
   stats: [
     { label: "Rol", value: "Diseñadora de producto (en solitario)" },
     { label: "Muestra", value: "37 respuestas de encuesta" },
@@ -26,9 +27,9 @@ export const GROVE_ES: SpanishCaseStudyData = {
       anchor: "grove-research",
       chapter: "Primera prueba",
       eyebrow: "Primera versión",
-      title: "La primera versión intentaba hacer demasiado.",
+      title: "La gente no encontraba sus plantas entre las publicaciones.",
       body: [
-        "Abría con publicaciones de otras personas y una misión, no con sus propias plantas. De marzo a mayo de 2026, la probé con cinco personas. Se atoraron justo ahí.",
+        "El primer prototipo abría con publicaciones de otras personas y una misión. Lo probé con cinco personas de marzo a mayo de 2026.",
         "Límite: las sesiones de prueba mostraron confusión, pero no guardé notas de cada tarea.",
       ],
     },
@@ -36,10 +37,10 @@ export const GROVE_ES: SpanishCaseStudyData = {
       anchor: "grove-survey",
       chapter: "Encuesta",
       eyebrow: "Encuesta",
-      title: "Luego 37 personas eligieron lo que la app necesitaba para lanzarse.",
+      title: "Usé una encuesta para decidir qué construir primero.",
       body: [
         "Del 22 de mayo al 16 de octubre, 37 personas respondieron una encuesta: 31 dueños y cuidadores de plantas, tres floristas y tres compradores de ramos. Cada una eligió tres funciones.",
-        "Límite: una encuesta muestra lo que la gente dice que quiere. Me sirvió para ordenar lo próximo que construyo, pero no prueba lo que la gente haría de verdad.",
+        "El orden refleja lo que la gente dijo que le importaba. Usé las respuestas para definir las prioridades de la siguiente versión.",
       ],
       bullets: [
         "Recordatorios inteligentes: 76%.",
@@ -51,10 +52,11 @@ export const GROVE_ES: SpanishCaseStudyData = {
       anchor: "grove-decisions",
       chapter: "Siguiente",
       eyebrow: "Lo que sigue",
-      title: "El rediseño está planeado. Después, lo pruebo con personas.",
+      title: "El prototipo ahora abre con sus propias plantas. Lo demás está planeado.",
       body: [
-        "Estos son planes para el próximo prototipo, no pantallas terminadas.",
-        "Todavía no está construido: el rediseño pulido, las pantallas para momentos vacíos o de error, y una segunda ronda de pruebas.",
+        "Antes, abría con las publicaciones de otras personas. Los tres cambios de abajo todavía son planes.",
+        "Las pantallas que faltan, incluidas las de estados vacíos y errores, siguen en el plan.",
+        "En la próxima prueba, observaría si quienes recién empiezan a cuidar plantas pueden encontrar las suyas y explicar cuáles necesitan atención hoy.",
       ],
       bullets: [
         "Recordatorios: cambiar las misiones insistentes y las publicaciones por un solo resumen tranquilo por la mañana.",
@@ -65,7 +67,6 @@ export const GROVE_ES: SpanishCaseStudyData = {
   ],
   otherProjects: [
     { title: "Proyecto de diseño de servicios para Memorial Sloan\u00a0Kettering Cancer\u00a0Center", desc: "MSK · Propuse la cola de archivo; TI y UX la construyeron.", path: "/case-study/msk" },
-    { title: "Documentación freelance de tres apps financieras para\u00a0Mobbin", desc: "Mobbin · Tres apps financieras, con las pantallas etiquetadas por tarea.", path: "/case-study/mobbin" },
     { title: "Sprint de diseño de 2.5 semanas con una startup de tecnología educativa, dirigido por Yummy\u00a0Labs", desc: "Knowunity · Prototipo de recuerdo activo por voz, de un sprint de diseño; recuerdo simulado.", path: "/case-study/knowunity" },
   ],
   close: {
@@ -108,7 +109,8 @@ export const MSK_ES: SpanishCaseStudyData = {
       eyebrow: "Así que conté los pasos",
       title: "Dibujé un mapa que las cuatro áreas podían ver.",
       body: [
-        "Hablé con todas las áreas que tocaba el papel: clínica, TI, operaciones y HIM (gestión de información de salud). Aprendí el recorrido haciendo esos trabajos, hablando con cada área y revisando el rastro en papel. Trabajé con la dirección en la implementación. Repasé cada decisión con TI y UX en una propuesta completa.",
+        "Mapeé el recorrido por cuatro áreas: clínica, TI, operaciones y HIM (gestión de información de salud). Hice el trabajo, hablé con cada equipo y seguí el rastro en papel.",
+        "El hospital necesitaba financiar un puesto para supervisar el archivo digital. Mientras el desarrollo esperaba los fondos, revisé las decisiones de diseño con TI y UX.",
       ],
       bullets: [
         "Antes · seis pasos: abrir la cola del panel, encontrar el mensaje, imprimirlo, enviar el papel a HIM, esperar a que lo escaneen y volver después a revisar que se archivó.",
@@ -166,7 +168,7 @@ export const MSK_ES: SpanishCaseStudyData = {
       eyebrow: "La prueba de verdad llegó después",
       title: "Lo que pasó después de que dejé ese puesto.",
       body: [
-        "TI estaba en medio de una gran renovación, y el plan necesitaba financiamiento para un puesto permanente: alguien que supervisara la parte digital del escaneo y del EMR. TI lo aprobó cuando llegó el financiamiento y lo construyó tal como lo propuse. No sé qué cambió por detrás. Más tarde, mientras capacitaba a nuevos empleados, lo vi en el sistema en uso.",
+        "Cuando llegaron los fondos, yo ya había pasado a un puesto administrativo en MSK. TI creó una versión que difería de mi propuesta.",
         "Un desvío personal pasó a ser parte del sistema compartido. El curso en lenguaje sencillo logró que el área se certificara antes de la fecha límite.",
         "Lo que habría medido: que yo sepa, nadie lo midió. Habría seguido tres cosas: los minutos desde que llega un mensaje hasta que queda en la historia clínica, los mensajes archivados en la historia clínica del paciente equivocado y las páginas impresas.",
       ],
@@ -186,7 +188,7 @@ export const MSK_ES: SpanishCaseStudyData = {
       ],
       bullets: [
         "Dirigí · 1 mes antes: toda el área se certificó antes de la fecha límite original, sin la prórroga de 4 meses.",
-        "Capacité · ~2,000: nuevos empleados que capacité en Epic, HIPAA y cumplimiento. Mi estimación: más o menos un grupo de 30 por semana durante dos años.",
+        "Capacité · ~2,000: nuevos empleados que capacité en Epic, HIPAA y cumplimiento. Mi estimación: grupos de unos 30, la mayoría de las semanas, durante dos años.",
         "Resultado de la iniciativa · 20%: menos costos de impresión y escaneo en 2018–2019, según mi revisión de las cifras con la persona a cargo del departamento de finanzas; no se atribuye solo a este flujo de archivo.",
         "Proyección · ~$1M/año: ahorro proyectado en papel en mi propuesta para la Feria de Mejora de Procesos, no un ahorro medido.",
       ],
@@ -194,93 +196,11 @@ export const MSK_ES: SpanishCaseStudyData = {
   ],
   otherProjects: [
     { title: "Diseño de producto e investigación para FloraGrove, una app de cuidado de plantas antes de su\u00a0lanzamiento", desc: "FloraGrove · Prototipo funcional de cuidado de plantas, Fase 2 de 3.", path: "/case-study/grove" },
-    { title: "Documentación freelance de tres apps financieras para\u00a0Mobbin", desc: "Mobbin · Tres apps financieras, con las pantallas etiquetadas por tarea.", path: "/case-study/mobbin" },
   ],
   close: {
     title: "Encuentro el desvío. Después logro que se construya.",
     body: "Lo mapeo para que cada área vea el mismo problema. Luego lo convierto en un plan que el hospital va a construir.",
   },
-};
-
-// Condensed from FlagshipMobbin.tsx and MobbinIndexLens.tsx, chapter by
-// chapter (rebuilt 2026-10-15). Nothing is added beyond the English page;
-// chapter names and section anchors match it.
-export const MOBBIN_ES: SpanishCaseStudyData = {
-  title: "Documentación freelance de tres apps financieras para\u00a0Mobbin",
-  breadcrumb: "Mobbin",
-  meta: "Mobbin · Etiquetado de pantallas de apps · tres apps financieras",
-  intro:
-    "Mobbin es un sitio donde los diseñadores buscan capturas de apps reales para inspirarse. Como freelance, pasé cuatro meses con tres apps: Kikoff, Polymarket y Discover. No diseñé estas apps ni Mobbin.",
-  resultLine: {
-    eyebrow: "Lo que hice",
-    text: "Tomé capturas de más de 200 pantallas por app y etiqueté cada una por tarea, para que los diseñadores puedan encontrarla.",
-  },
-  stats: [
-    { label: "Cliente", value: "Mobbin · trabajo freelance" },
-    { label: "Tiempo", value: "Contrato de cuatro meses" },
-    { label: "Entrega", value: "3 apps · más de 200 pantallas cada una · una biblioteca buscable" },
-  ],
-  sections: [
-    {
-      anchor: "mobbin-brief",
-      chapter: "Problema",
-      eyebrow: "El método · criterio antes de capturar",
-      title: "Una sola captura no muestra la tarea completa.",
-      body: [
-        "Los diseñadores llegan a Mobbin para ver cómo las apps resuelven una tarea, como iniciar sesión o abrir una cuenta.",
-      ],
-    },
-    {
-      anchor: "mobbin-work",
-      chapter: "Qué hice",
-      eyebrow: "Una captura tiene que encontrarse después",
-      title: "Nombrar la tarea, no solo la app.",
-      body: [
-        "Dejé cada captura original intacta y nombré la tarea a su lado con el vocabulario de la biblioteca.",
-      ],
-    },
-    {
-      anchor: "mobbin-decisions",
-      chapter: "Decisiones",
-      eyebrow: "Cuatro decisiones · un sistema de documentación",
-      title: "Elegir qué conservar fue el trabajo.",
-      body: [],
-      bullets: [
-        "Capturar la tarea completa: usar la app como lo haría una persona real. Conservar las pantallas vacías, los mensajes de error y las pantallas que solo tienen sentido en orden.",
-        "Recortar lo que no ayuda: las pantallas de bienvenida de marketing no merecían el mismo espacio que registrarse, pagar, manejar una cuenta o volver a entrar a ella.",
-        "Usar las palabras de Mobbin: una pantalla solo se encuentra fácil cuando su etiqueta coincide con lo que otro diseñador escribe en el buscador, no con las palabras que a mí me gustan.",
-        "Escribir para alguien que nunca voy a conocer: cada nota dice qué hace la pantalla, en qué parte de la app aparece y por qué importa, para que nadie necesite tener la app abierta.",
-      ],
-    },
-    {
-      anchor: "mobbin-apps",
-      chapter: false,
-      eyebrow: "Las apps",
-      title: "Kikoff muestra el avance. Polymarket muestra el riesgo. Discover se siente familiar.",
-      body: ["Las pantallas están en Mobbin Finance+, la biblioteca a la que se integraron."],
-      bullets: [
-        "Kikoff · construcción de crédito: el registro es largo, pero cada paso te devuelve algo: un puntaje, un plan o una señal de que funcionó.",
-        "Polymarket · apuestas sobre eventos reales: antes de poner dinero, las probabilidades, las reglas de cómo se paga una apuesta y el riesgo quedan a la vista.",
-        "Discover · banca: la app se parece a las apps de bancos y tarjetas que la gente ya conoce. La letra pequeña es fácil de encontrar.",
-      ],
-    },
-    {
-      anchor: "mobbin-outcomes",
-      chapter: "Resultados",
-      eyebrow: "A cuánto sumó",
-      title: "Un registro buscable de cómo funcionan tres apps\u00a0financieras.",
-      body: [
-        "Mis capturas y etiquetas entraron en la biblioteca Finance+ de Mobbin.",
-      ],
-    },
-  ],
-  otherProjects: [
-    { title: "Diseño de producto e investigación para FloraGrove, una app de cuidado de plantas antes de su\u00a0lanzamiento", desc: "FloraGrove · Prototipo funcional de cuidado de plantas, Fase 2 de 3.", path: "/case-study/grove" },
-    { title: "Proyecto de diseño de servicios para Memorial Sloan\u00a0Kettering Cancer\u00a0Center", desc: "MSK · Propuse la cola de archivo; TI y UX la construyeron.", path: "/case-study/msk" },
-  ],
-  // The closing line was cut (2026-11-20, matching the English page): the
-  // page ends on the outcomes, then the contact buttons.
-  close: {},
 };
 
 // Condensed from FlagshipLogistics.tsx. Every figure and limit here is already
@@ -292,9 +212,9 @@ export const LOGISTICS_ES: SpanishCaseStudyData = {
   title: "Diseño de servicios para el suministro médico del Ejército de EE.\u00a0UU., con reabastecimiento de 1–2 meses a 1–2\u00a0semanas",
   meta: "Logística médica del Ejército · Operaciones · Diseño de servicios · 2024",
   intro:
-    "En un despliegue de la Guardia Nacional del Ejército en Irak y dos países vecinos, estuve a cargo de los suministros médicos de siete estaciones de ayuda, donde primero se atiende a los soldados heridos. Cuando llegué, reabastecerlas tardaba 1–2 meses. Propuse acercar nuestro almacén, y luego planifiqué y di seguimiento a la mudanza.",
+    "En un despliegue de la Guardia Nacional del Ejército en Irak y dos países vecinos, estuve a cargo de los suministros médicos de siete estaciones de ayuda, donde primero se atiende a los soldados heridos. Cuando llegué, reabastecerlas tardaba 1–2 meses. Propuse acercar nuestro almacén. Mis dos jefes inmediatos se opusieron al principio: necesitaban más detalles de la logística. Presenté un plan completo con las cifras, y lo aprobaron.",
   /* Interview-sourced human line (Better Stories pass, 2026-11-10). Spanish is a draft translation for Hillary to review. */
-  humanLine: "Yo estaba a cargo de llevar vacunas contra la rabia a tres países. Una vez, las entregué yo misma.",
+  humanLine: "Yo estaba a cargo de llevar vacunas contra la rabia a tres países. Una vez, cuando mi equipo estaba agotado, las entregué yo misma.",
   // The result sentence lives only here (cut from the intro, 2026-11-19); 1–2 kept together with a word joiner, as on the English page.
   resultLine: {
     eyebrow: "Lo que cambió",
@@ -322,7 +242,7 @@ export const LOGISTICS_ES: SpanishCaseStudyData = {
         "Hice el trabajo físico de la mudanza con mi equipo. Después, las estaciones pidieron seguir sus propios pedidos.",
       ],
       bullets: [
-        "Acerqué el almacén: cada entrega de suministros empezaba demasiado lejos de las estaciones de ayuda. Planifiqué y di seguimiento a la mudanza de $2M en suministros. Movimos primero lo más esencial, y dividí al equipo para que todas las estaciones siguieran recibiendo suministros durante la mudanza.",
+        "Acerqué el almacén: cada entrega de suministros empezaba demasiado lejos de las estaciones de ayuda. Elegí mover el almacén a la zona de combate, junto a mi propio equipo, para supervisarlo directamente. Eso lo ponía en más riesgo. Lo acepté para que los sitios más vulnerables recibieran suministros en 1–2 semanas. Después planifiqué y di seguimiento a la mudanza de $2M en suministros, primero lo más esencial, y dividí al equipo para que todas las estaciones siguieran recibiendo suministros.",
         "Una sola forma de pedir para todas las estaciones: cada una de las siete estaciones pedía y reportaba en su propio formato. Creé una forma compartida de pedir y le enseñé a cada estación a usarla y qué significaba cada estado del pedido.",
         "Cada estación puede seguir sus pedidos: nadie veía dónde estaba un pedido, así que las estaciones pedían de más o se quedaban sin nada. Creé un sistema en línea que le mostraba a cada estación sus pedidos a medida que cambiaba su estado. Su trabajo era evitar que una estación “se quedara en negro”, es decir, sin suministros.",
       ],
@@ -359,9 +279,9 @@ export const LOGISTICS_ES: SpanishCaseStudyData = {
         "Las tres cifras vienen de mi Informe de Evaluación de Oficial. No se guardaron registros de cómo ni durante qué periodo se midieron. Aquí no se describen posiciones, rutas ni ubicaciones de unidades.",
       ],
       bullets: [
-        "1–2 semanas: para reabastecer suministros médicos después de acercar el almacén, antes 1–2 meses · cerca de 85% más rápido, mi estimación.",
+        "1–2 semanas: para reabastecer suministros médicos después de acercar el almacén, antes 1–2 meses · cerca de 85% más rápido.",
         "60%: menos gasto, con los suministros todavía disponibles, cuando las estaciones pudieron ver sus pedidos y dejaron de pedir de más o de quedarse sin nada.",
-        "15%: entrega más eficiente de suministros críticos después de crear una forma compartida de comunicarnos. Mi estimación.",
+        "15%: entrega más eficiente de suministros críticos después de crear una forma compartida de comunicarnos.",
       ],
     },
   ],
@@ -456,7 +376,7 @@ export const KNOWUNITY_ES: SpanishCaseStudyData = {
     {
       anchor: "knowunity-outcomes",
       eyebrow: "Resultado",
-      title: "Yummy Labs me dio una insignia, y Knowunity revisó el\u00a0trabajo.",
+      title: "Yummy Labs me dio una insignia, y a Knowunity le encantó mi video\u00a0final.",
       body: [
         "La escucha es simulada: en el prototipo, cuánto tiempo mantienes el micrófono decide el resultado, porque no entiende el habla. No se probó con estudiantes. No es parte de la app real de Knowunity.",
         "Siguiente paso: una versión que convierta la voz real en texto, frente a estudiantes.",
@@ -485,17 +405,16 @@ export const KNOWUNITY_ES: SpanishCaseStudyData = {
 // only. Section anchors match the English chapter ids so the language switch
 // lands in place.
 export const UXWOMAN_ES: SpanishCaseStudyData = {
-  title: "Investigación en salud basada en los requisitos cambiantes de\u00a0Medicaid",
+  title: translate("es", "home.proj.uxwoman.title"),
   breadcrumb: "UX Woman",
   meta: "UX Woman · Investigación en salud · Guía para una carta de Medicaid",
   intro:
-    "UX Woman es una aceleradora de diseño de experiencia de usuario (UX) de 7 meses, guiada por mentores. Entrevisté a seis personas que trabajan en clínicas y aseguradoras. Luego diseñé una guía para una carta pública de muestra de Medicaid de Nueva York, el programa público de seguro médico, sobre su nuevo requisito de trabajo.",
+    "En el programa de 7 meses de UX Woman, entrevisté a seis personas de clínicas y aseguradoras. Revisé las reglas públicas y diseñé una guía a partir de una carta de muestra de Medicaid de Nueva York sobre el requisito de trabajo.",
   /* Interview-sourced human line (Better Stories pass, 2026-11-10). Spanish is a draft translation for Hillary to review. */
   humanLine: "Un líder de hospital me dijo: la IA (inteligencia artificial) ayuda a los hospitales a prepararse y a las aseguradoras a denegar.",
-  // "La guía empieza por la carta…" is said once, here; "No está probada" stays in the intro too as the honesty limit.
   resultLine: {
     eyebrow: "En qué punto está",
-    text: "Diseñé una guía que empieza por la carta que tienes en la mano. No está probada.",
+    text: "La guía está hecha. Queda pendiente probarla con lectores.",
     source: "No se entrevistó a ningún paciente.",
   },
   stats: [
@@ -519,17 +438,18 @@ export const UXWOMAN_ES: SpanishCaseStudyData = {
       eyebrow: "Entrevistas",
       title: "De las entrevistas salieron seis temas.",
       body: [
-        // Hillary's themes line (2026-11-16); Spanish is a draft for her review.
-        "Mientras aprendía sobre rechazos y autorizaciones previas (cuando el seguro tiene que aprobar la atención primero), vi que algunos cambios en las reglas de Medicaid podrían dejar a pacientes sin cobertura en el próximo año. Quiero ayudar al personal que guía a los pacientes en esos cambios.",
+        "El personal me contó que cambiar de aseguradora afectaba la atención. Después, al revisar las reglas públicas, me hice una pregunta más concreta. ¿Podían los lectores saber, a partir de una carta de Medicaid de Nueva York, qué hacer para conservar su cobertura?",
+        "Me enfoqué en esa carta y dejé de lado las autorizaciones de los hospitales.",
         "Por cada entrevista, agrupé mis notas por tema en un tablero. También usé seis fuentes públicas. No se nombra a nadie y no recopilé información privada de salud.",
+        "Añadí los temas sobre el papeleo para justificar un tratamiento y las reglas poco claras de las aseguradoras tras una revisión con IA. Hay evidencia de ambos en las notas de las entrevistas. No tengo un registro de qué revisó o sugirió la herramienta.",
       ],
       bullets: [
         "Nadie es claramente responsable: el personal no ve quién tiene una solicitud ni dónde está.",
         "La vida se atraviesa: la vivienda, el transporte y el cuidado de otras personas pueden cambiar el plan.",
         "Seguimiento a mano: el personal da seguimiento por teléfono, por fax y con muchos clics.",
         "La IA ayuda, una persona revisa: el personal todavía revisa lo que produce la herramienta de IA.",
-        "Probar que el tratamiento es necesario: las aseguradoras dicen que no según el papeleo. Añadido tras una segunda revisión con IA.",
-        "Las reglas de las aseguradoras no son claras: cambian de una aseguradora a otra y las razones son difíciles de encontrar. Añadido tras una segunda revisión con IA.",
+        "Probar que el tratamiento es necesario: las aseguradoras dicen que no según el papeleo.",
+        "Las reglas de las aseguradoras no son claras: cambian de una aseguradora a otra y las razones son difíciles de encontrar.",
       ],
     },
     {
@@ -548,7 +468,7 @@ export const UXWOMAN_ES: SpanishCaseStudyData = {
       title: "La guía que hice.",
       body: [
         "Una pregunta elige el camino: ¿hay una fecha en la carta? Si la hay, la guía muestra lo que pide la carta y luego una lista de pasos con un botón que agrega la fecha límite a tu calendario. Si no, muestra dónde encontrar la fecha y cómo hablar con una persona. Cada pantalla tiene un botón para hablar con una persona.",
-        "Mi segunda idea es una hoja de estado para el personal de la clínica: quién tiene cada solicitud abierta, qué falta y quién actúa después. Responde una pregunta: ¿el siguiente paso me toca a mí? Es un concepto de diseño, no un aviso oficial.",
+        "Cuatro de las seis personas entrevistadas describieron solicitudes que quedaron en espera de otro equipo, se perdieron o llegaron a la persona equivocada. De ahí salió otra idea para el personal de la clínica. Una hoja muestra quién tiene la solicitud, qué falta y quién actúa después. Todavía no se ha probado.",
       ],
     },
     {
@@ -557,7 +477,7 @@ export const UXWOMAN_ES: SpanishCaseStudyData = {
       title: "Construida, aún sin probar.",
       body: [
         "Prueba 1, revisión de la carta: calificar la carta de muestra según las seis cosas que el lector necesita saber. La suposición 1 se sostiene si al menos una falta o no está clara.",
-        "Prueba 2, preguntas a lectores: adultos de 19 a 64 años responden cuatro preguntas sobre la carta y luego dicen qué más necesitaban. Fijaré la calificación para aprobar antes de hacer la prueba.",
+        "Prueba 2, preguntas a lectores: hacer cuatro preguntas sobre la carta a personas de 19 a 64 años. Entre ellas, qué les aplica, qué deben enviar y para cuándo. Fijaré el puntaje mínimo antes de las sesiones.",
         "Versión 1: construida, sin probar. Versión 2: solo si las pruebas encuentran vacíos. Versión 3: solo si el estado aprueba una forma de ofrecerla.",
       ],
     },

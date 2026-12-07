@@ -32,7 +32,6 @@ import { RefObject, useEffect } from "react";
 const CASE_STUDY_PATHS = new Set([
   "/case-study/msk",
   "/case-study/grove",
-  "/case-study/mobbin",
   "/case-study/logistics",
   "/case-study/knowunity",
   "/case-study/ux-woman",

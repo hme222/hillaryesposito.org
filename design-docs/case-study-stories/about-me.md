@@ -168,3 +168,16 @@ Feedback: didn't love the work-story About; "people make me curious, remove all 
 
 **Photos (2026-11-17):** race photo (26.2 sign) restored, cue on "running"; her food photo (IMG_6722, converted, metadata stripped) added as cooking.jpg, cue on "home-cooked meals". Dish name not given; caption is just "Home-cooked." until she names it.
 - Dish (her words): "prosuchutto app with mozzerella and balsamic glaze and honey drizzle and tomato" → caption "My prosciutto appetizer: mozzarella, tomato, balsamic glaze and a honey drizzle."
+
+---
+
+## Decision-story interview — 2026-11-30 (lens: what connects the person to the work)
+
+**Q9 (what made you move from the Army and MSK into design?):**
+
+**A (verbatim):** "I wanted to design the IT better for people in general"
+
+**Captured:**
+- Her reason: she wanted to design IT (the systems and software) better for people in general.
+- In her words, plain. It ties to MSK, where she worked around the EMR/IT systems as a user and trainer. That link is an inference; don't state it as hers without asking.
+- Possible use: the About lens flagged that nothing connects the person to the work. This is the missing line. Placement and wording need her OK.
