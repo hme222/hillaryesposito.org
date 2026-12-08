@@ -211,7 +211,7 @@ const en: MskCopy = {
     readTime: "6 min",
     readMeta: "read · 6 years, 3 jobs",
     ledeOpen:
-      "Messages from the patient portal didn’t save to the patient’s chart, so staff printed them to be scanned in. As an office coordinator, I mapped that workaround across four departments: clinical, IT, operations, and HIM (health information management, the team that scans paper into charts). Then I pitched an online fix. It was built two jobs later, at a cancer center of ",
+      "Messages from the patient portal didn’t save to the patient’s chart, so staff printed them to be scanned in. As an office coordinator, I mapped that workaround across four departments: clinical, IT, operations, and HIM (health information management, the team that scans paper into charts). Then I pitched an online fix. It was built one job later, at a cancer center of ",
     ledeScale: "21,000+ staff",
     ledeMiddle: ", and ",
     ledeSustain: "I later saw it in the live system while training new employees",
@@ -493,7 +493,7 @@ const en: MskCopy = {
     kicker: "What it added up to",
     title: "The numbers, and where each comes from.",
     intro:
-      "As a coordinator, I started the push to file portal messages straight to the online chart. It was built from my pitch two jobs later. I also rewrote the CPR course for the clinicians taking it. And I rebuilt training for new office staff: Epic, HIPAA, compliance, and the people skills of the job.",
+      "As a coordinator, I started the push to file portal messages straight to the online chart. It was built from my pitch one job later. I also rewrote the CPR course for the clinicians taking it. And I rebuilt training for new office staff: Epic, HIPAA, compliance, and the people skills of the job.",
     disclaimer: "Details anonymized · hospital-wide results belong to the whole effort, not just me · the ~$1M/year is a forecast from my pitch, not measured savings",
     metrics: [
       { tag: "Led", n: "1 month", label: "early: the whole department certified before the original deadline, with no 4-month extension" },
@@ -532,7 +532,7 @@ const es: MskCopy = {
     readTime: "6 min",
     readMeta: "de lectura · 6 años, 3 trabajos",
     ledeOpen:
-      "Los mensajes del portal de pacientes no se guardaban en la historia clínica del paciente, así que el personal los imprimía para escanearlos. Como coordinadora de oficina, mapeé ese desvío en cuatro áreas: clínica, TI (el equipo de tecnología), operaciones y HIM (gestión de información de salud, el equipo que escanea el papel a las historias). Luego propuse una solución en línea. Se construyó dos trabajos después, en un centro oncológico de ",
+      "Los mensajes del portal de pacientes no se guardaban en la historia clínica del paciente, así que el personal los imprimía para escanearlos. Como coordinadora de oficina, mapeé ese desvío en cuatro áreas: clínica, TI (el equipo de tecnología), operaciones y HIM (gestión de información de salud, el equipo que escanea el papel a las historias). Luego propuse una solución en línea. Se construyó un trabajo después, en un centro oncológico de ",
     ledeScale: "más de 21,000 empleados",
     ledeMiddle: ", y ",
     ledeSustain: "después la vi en el sistema en uso mientras capacitaba a nuevos empleados",
@@ -798,7 +798,7 @@ const es: MskCopy = {
     kicker: "A cuánto sumó",
     title: "Las cifras y de dónde viene cada una.",
     intro:
-      "Como coordinadora, impulsé que los mensajes del portal se archivaran directamente en la historia clínica en línea. Se construyó a partir de mi propuesta dos trabajos después. También reescribí el curso de RCP para el personal clínico que lo tomaba. Y reconstruí la capacitación del personal nuevo de oficina: Epic, HIPAA, cumplimiento y el trato con la gente que pide el puesto.",
+      "Como coordinadora, impulsé que los mensajes del portal se archivaran directamente en la historia clínica en línea. Se construyó a partir de mi propuesta un trabajo después. También reescribí el curso de RCP para el personal clínico que lo tomaba. Y reconstruí la capacitación del personal nuevo de oficina: Epic, HIPAA, cumplimiento y el trato con la gente que pide el puesto.",
     disclaimer: "Detalles anonimizados · los resultados de todo el hospital son del esfuerzo completo, no solo míos · los ~$1M/año son una previsión de mi propuesta, no un ahorro medido",
     metrics: [
       { tag: "Dirigí", n: "1 mes", label: "antes: toda el área se certificó antes de la fecha límite original, sin la prórroga de 4 meses" },

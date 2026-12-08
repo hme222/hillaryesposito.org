@@ -183,7 +183,7 @@ export const MSK_ES: SpanishCaseStudyData = {
       eyebrow: "A cuánto sumó",
       title: "Qué cambió, y a quién le corresponde el mérito.",
       body: [
-        "Como coordinadora, impulsé la idea de archivar los mensajes del portal directo en la historia clínica en línea. Se construyó a partir de mi propuesta dos puestos después. También reescribí el curso de RCP para el personal clínico que lo tomaba. Y, con el equipo de diseño, rehíce la capacitación del nuevo personal de oficina: Epic, HIPAA, cumplimiento y las habilidades sociales del puesto.",
+        "Como coordinadora, impulsé la idea de archivar los mensajes del portal directo en la historia clínica en línea. Se construyó a partir de mi propuesta un puesto después. También reescribí el curso de RCP para el personal clínico que lo tomaba. Y, con el equipo de diseño, rehíce la capacitación del nuevo personal de oficina: Epic, HIPAA, cumplimiento y las habilidades sociales del puesto.",
         "El 20% no se atribuye solo a la cola de archivo · los ~$1M/año son una proyección de mi propuesta, no un ahorro medido.",
       ],
       bullets: [

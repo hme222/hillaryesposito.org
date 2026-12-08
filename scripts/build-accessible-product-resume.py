@@ -108,7 +108,7 @@ HTML = """<!doctype html>
         <p class="meta">2013–2026 · Platoon Leader, Company Commander, Brigade Medical Supply Officer</p>
         <ul>
           <li>Cut medical resupply from 1–2 months to 1–2 weeks (85% faster per service record) by moving the warehouse into a combat zone.</li>
-          <li>Built real-time order-status tracking for seven aid stations in three countries. Sites stopped over-ordering and running out, cutting spending 60%; deployment coordination improved 15%.</li>
+          <li>Built real-time order tracking for seven aid stations in three countries; over-ordering and shortages stopped, cutting spending 60%. A shared protocol made critical delivery 15% more efficient.</li>
         </ul>
       </article>
     </section>
