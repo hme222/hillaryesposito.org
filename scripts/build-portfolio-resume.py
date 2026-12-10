@@ -179,8 +179,7 @@ def build_resume(output_path, variant="portfolio"):
             "summary": (
                 "Product designer with six years at a cancer center (MSK) and 13+ years of Army service. "
                 "I turn frontline observation, workflow analysis, stakeholder input, and technical constraints into "
-                "clearer internal tools and testable product flows. At MSK, a workflow redesign I initiated "
-                "contributed to a 20% organization-wide EMR cost reduction, as part of a larger initiative. MHA, "
+                "clearer internal tools and testable product flows. At MSK, printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to this filing workflow. MHA, "
                 "Lean Six Sigma Green Belt, U.S. Army veteran, and bilingual English/Spanish communicator."
             ),
             "skills": (
@@ -200,8 +199,7 @@ def build_resume(output_path, variant="portfolio"):
             "summary": (
                 "Healthcare product and service designer with six years at a cancer center (MSK) and 13+ years of Army "
                 "service, including medical logistics. I map what staff do, where work changes hands, and who owns the next step. I stay "
-                "through prototyping and implementation. At MSK, a workflow redesign I initiated contributed to a 20% organization-wide "
-                "EMR cost reduction, as part of a larger initiative. MHA, Lean Six Sigma Green Belt, Army veteran, and bilingual English/Spanish communicator."
+                "through prototyping and implementation. At MSK, printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to this filing workflow. MHA, Lean Six Sigma Green Belt, Army veteran, and bilingual English/Spanish communicator."
             ),
             "skills": (
                 "<b>Healthcare product/service:</b> clinical workflows, current/future-state mapping, journey mapping, "
@@ -276,7 +274,7 @@ def build_resume(output_path, variant="portfolio"):
         Paragraph(
             'New York City | '
             '<a href="mailto:espositohillary@gmail.com" color="#285943">espositohillary@gmail.com</a> | '
-            '<a href="https://hillaryesposito.org" color="#285943">hillaryesposito.org</a> | '
+            '<a href="https://www.hillaryesposito.com" color="#285943">www.hillaryesposito.com</a> | '
             '<a href="https://www.linkedin.com/in/hillaryesposito" color="#285943">linkedin.com/in/hillaryesposito</a>',
             styles["contact"],
         ),
@@ -356,7 +354,7 @@ def build_resume(output_path, variant="portfolio"):
             "New York, NY | 2018 - 2022",
             [
                 "Found patient-portal messages being printed so they could be scanned into the chart. Checked a fix with clinical, IT, HIM, and operations, then pitched a button that files them straight to the chart (pitch projected ~$1M/year).",
-                "IT and UX built the button after I changed roles. It contributed to a broader organization-wide initiative that reduced EMR costs by 20%.",
+                "IT and UX built the button after I changed roles. Printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to this filing workflow.",
                 "Rewrote CPR certification language with physicians and legal. The department certified a month before the original deadline, no extension.",
             ],
         )
@@ -370,7 +368,7 @@ def build_resume(output_path, variant="portfolio"):
             "2013 - 2026 | Platoon Leader, Company Commander, Brigade Medical Supply Officer",
             [
                 "Cut medical resupply from 1–2 months to 1–2 weeks (85% faster per service record) by moving the warehouse into a combat zone.",
-                "Built real-time order-status tracking for seven aid stations in three countries. Sites stopped over-ordering and running out, cutting spending 60%; deployment coordination improved 15%.",
+                "Built real-time order-status tracking for seven aid stations in three countries. Sites stopped over-ordering and running out, cutting spending 60%. After we set up one shared communication protocol, critical supplies reached the stations 15% more efficiently (per my Officer Evaluation Report).",
                 "Directed medical logistics for 5,000+ soldiers and $2M in supplies in Iraq while absorbing a vacant Medical Operations Officer role and reporting medical operations to the Pentagon.",
             ],
         )
