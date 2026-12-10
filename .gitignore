@@ -19,3 +19,6 @@ tmp/
 
 # Root deps were committed into the repo; package.json restores them with `npm i`
 node_modules/
+
+# Local design study previews (HTML/CSS/JS/screenshots), not part of the site
+design-docs/previews/
