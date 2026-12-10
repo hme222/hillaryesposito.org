@@ -1,6 +1,6 @@
 # Hillary's portfolio (Designpowers consumer)
 
-This repository is the portfolio implementation (live at hillaryesposito.org). It consumes the shared Designpowers workflow; it is not the canonical source for reusable agents or skills. `AGENTS.md` says the same and names where the canonical source lives.
+This repository is the portfolio implementation (live at www.hillaryesposito.com). It consumes the shared Designpowers workflow; it is not the canonical source for reusable agents or skills. `AGENTS.md` says the same and names where the canonical source lives.
 
 ## Mandatory: Welcome Sequence First
 

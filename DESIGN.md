@@ -19,7 +19,7 @@ component? If yes, it belongs on the shelf (the files above), not in this one.
   reintroduce a value that breaks it.
 - Voice register and hard bans in `voice-spec.md`. Headlines never cliffhang;
   copy is cut before it's added, not padded (see CLAUDE.md).
-- One canonical domain (hillaryesposito.org) and the per-route metadata
+- One canonical domain (www.hillaryesposito.com; hillaryesposito.org redirects to it) and the per-route metadata
   discipline already in place (title = who, description = what + proof,
   unique OG/canonical per route) — don't fork a page's metadata without
   the same rigor `scripts/prerender-routes.mjs` already applies.

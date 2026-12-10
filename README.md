@@ -1,6 +1,6 @@
 # Hillary Esposito – UX Designer Portfolio
 
-Live site: https://hillaryesposito.org
+Live site: https://www.hillaryesposito.com
 
 A UX portfolio built with React + TypeScript, focused on accessibility (WCAG-aware), performance, and modern UI motion.
 
