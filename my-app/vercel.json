@@ -32,6 +32,13 @@
       }
     },
     {
+      "src": "^/((?:[\\w-]+/)*)index\\.html/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
       "src": "/(.*)",
       "headers": {
         "Content-Security-Policy": "frame-ancestors 'none'",
