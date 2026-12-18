@@ -101,7 +101,7 @@
 .fp-contextLine {
   margin: 0;
   color: var(--ink-2);
-  font: 650 var(--fs-small)/1.45 var(--sans);
+  font: 600 var(--fs-small)/1.45 var(--sans);
   letter-spacing: -.005em;
   text-wrap: balance;
 }
@@ -109,7 +109,7 @@
 .rp-contextLine .rp-eyebrow__status { color: var(--green); }
 .rp-contextLine .rp-eyebrow__status::before { content: "•"; margin-right: .7rem; color: var(--muted); }
 .rp-cta { display: inline-flex; align-items: center; gap: .5rem; background: var(--green); color: var(--on-green);
-  font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
+  font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
   min-height: 44px; padding: .68rem 1.1rem; border-radius: 0; text-decoration: none; box-shadow: 5px 5px 0 color-mix(in srgb, var(--green) 16%, transparent); }
 /* One hover grammar for filled and ghost CTAs: a riso registration shift. The
    plate lifts a pixel up-left and leaves an ink offset behind it. The old
@@ -165,7 +165,7 @@
 .flagship-page--msk .rp-humanLine { order: 3; }
 .flagship-page--msk .rp-heroEvidence { order: 4; }
 .flagship-page--msk .rp-hero__ctas { order: 5; }
-.rp-h1 { font-size: var(--fs-large); line-height: 1.0; letter-spacing: -.024em; font-weight: 800; margin: .8rem 0 0; text-wrap: balance; }
+.rp-h1 { font-size: var(--fs-h1); line-height: 1.0; letter-spacing: -.024em; font-weight: 800; margin: .8rem 0 0; text-wrap: balance; }
 
 /* Case-study hero headlines stranded their last word on every flagship and on
    Grove. The cause was not wrapping: `.rp-clearing` caps at 40ch and `ch`
@@ -180,8 +180,13 @@
    sets in three lines. Logistics carries the longest title, so it keeps the
    old ceiling and stays at three lines instead of four. */
 .riso-page:not(.riso-home) .rp-hero .rp-clearing { max-width: min(50rem, 100%); }
-.riso-page:not(.riso-home) .rp-hero .rp-h1 { font-size: var(--fs-large); max-width: 100%; }
-.riso-page.flagship-page--logistics .rp-hero .rp-h1 { font-size: var(--fs-large); }
+/* Craft pass (2026-12-16): the H1 is --fs-h1 (56px on desktop), capped at 9%
+   of the hero column so the longest word still fits where the column is
+   narrow (the two-column hero at 761-1000px, a 320px phone, and Spanish
+   titles such as "reabastecimiento"). */
+.riso-page:not(.riso-home) .rp-hero__content { container-type: inline-size; }
+.riso-page:not(.riso-home) .rp-hero .rp-h1 { font-size: min(var(--fs-h1), 9cqi); max-width: 100%; }
+.riso-page.flagship-page--logistics .rp-hero .rp-h1 { font-size: min(var(--fs-h1), 9cqi); }
 @media (min-width: 761px) {
   .riso-page:not(.riso-home) .rp-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
   .riso-page:not(.riso-home) .rp-hero::after { left: 57.5%; }
@@ -204,11 +209,25 @@
    ("Memorial Sloan Kettering", 1100px at a 100px reference) in the plate,
    about 100vw minus 4rem of padding, so a proper name never splits. */
 @media (max-width: 760px) {
-  .riso-page:not(.riso-home) .rp-hero .rp-h1 { font-size: var(--fs-large); }
-  .riso-page.flagship-page--logistics .rp-hero .rp-h1 { font-size: var(--fs-large); }
+  .riso-page:not(.riso-home) .rp-hero .rp-h1 { font-size: min(var(--fs-h1), 9cqi); }
+  .riso-page.flagship-page--logistics .rp-hero .rp-h1 { font-size: min(var(--fs-h1), 9cqi); }
   .riso-page:not(.riso-home) .rp-hero__content { padding-inline: 1rem; }
 }
 .rp-keep { white-space: nowrap; }
+/* Words in a hero title held on one line: the last two words, or a number range
+   with its unit ("1–2 semanas"), so a title never ends on one word or splits a
+   range. Unlike .rp-keep it stays bound at 360px and below. */
+.rp-h1Hold { white-space: nowrap; }
+/* Below 360px "Memorial Sloan Kettering" at this size is wider than the plate
+   and was clipped (WCAG 1.4.10). Let the name wrap there. Only MSK's: Grove's
+   shorter kept phrases still fit, and unbinding them split "plant-/care" at 320
+   (2026-12-16). */
+@media (max-width: 360px) {
+  .flagship-page--msk .rp-h1 .rp-keep { white-space: normal; }
+}
+/* Fixed nav pill and chapter chip cover about 130px; keep anchored and
+   focused content clear of both. */
+html { scroll-padding-top: 96px; scroll-padding-bottom: 64px; }
 @media (max-width: 760px) {
   /* `balance` equalises line lengths, which is precisely how the last word ends
      up alone. `pretty` optimises the last line instead. */
@@ -467,7 +486,7 @@
 .rp-section--alt { background: var(--paper-2); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
 /* Eyebrows stay green on the paper-2 bands too (4.8:1), so the role reads
    the same everywhere (2026-11-23, I4-S4); they used to switch to ink here. */
-.rp-kicker { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .12em; text-transform: uppercase; color: var(--green); font-weight: 700; } /* green, not coral: 2026-11-22 coral pass */
+.rp-kicker { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .12em; text-transform: uppercase; color: var(--green); font-weight: 600; } /* green, not coral: 2026-11-22 coral pass */
 .rp-title { font-size: var(--fs-large); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .5rem 0 0; text-wrap: balance; }
 
 /* ---------- homepage opening film ---------- */
@@ -548,7 +567,7 @@
   color: #f7f4e8;
   font-family: var(--label);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
   backdrop-filter: blur(8px);
@@ -938,7 +957,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-heroEvidence > div:last-child,
 .rp-heroEvidence > div:nth-child(odd):nth-last-child(2) { border-bottom: 0; }
 .rp-heroEvidence dt {
-  font: 700 var(--fs-small)/1.25 var(--label);
+  font: 600 var(--fs-small)/1.25 var(--label);
   letter-spacing: .08em;
   text-transform: uppercase;
   /* Over a translucent clearing the plain coral measured 4.08–4.45:1. */
@@ -966,7 +985,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   border: 0;
 }
 .rp-heroEvidence--workflow dt {
-  font: 800 var(--fs-small)/1.25 var(--sans);
+  font: 600 var(--fs-small)/1.25 var(--sans);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -1152,7 +1171,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-notif { border-radius: var(--r-plate); padding: 1.1rem; border: 1px solid var(--hair); }
 .rp-notif--ai { background: color-mix(in srgb, var(--ink) 4%, var(--paper)); border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
 .rp-notif--me { background: color-mix(in srgb, var(--green) 7%, var(--paper)); border-color: color-mix(in srgb, var(--green) 26%, transparent); }
-.rp-notif__tag { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; margin: 0 0 .8rem; }
+.rp-notif__tag { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; margin: 0 0 .8rem; }
 .rp-notif--ai .rp-notif__tag { color: var(--ink); }
 .rp-notif--me .rp-notif__tag { color: var(--green); }
 .rp-notif__card { background: var(--paper); border: 1px solid var(--hair); border-radius: var(--r-plate); padding: .7rem .85rem; margin-bottom: .55rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
@@ -1177,7 +1196,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   align-items: center; max-width: 760px; margin: 0 auto; }
 @media (max-width: 760px) { .rp-decision__pair { grid-template-columns: 1fr; gap: 1.5rem; } }
 .rp-decision__col { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-.rp-decision__tag { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.rp-decision__tag { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
 .rp-decision__tag--old { color: var(--muted); }
 .rp-decision__tag--new { color: var(--green); }
 .rp-decision__col--dir { align-items: flex-start; justify-content: center; text-align: left; }
@@ -1191,7 +1210,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-fcard { border: 1px solid var(--hair); border-radius: var(--r-plate); padding: 1.3rem; background: var(--paper);
   border-left: 3px solid var(--green); }
 .rp-fcard__k { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
-.rp-fcard__t { font-size: var(--fs-body); font-weight: 700; margin: .4rem 0 .3rem; }
+.rp-fcard__t { font-size: var(--fs-body); font-weight: 600; margin: .4rem 0 .3rem; }
 .rp-fcard__d { font-size: var(--fs-small); color: var(--muted); }
 /* principle cards reflect Grove's palette */
 .rp-foundation .rp-fcard:nth-child(2) { border-left-color: var(--grove-amber); }
@@ -1203,7 +1222,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-decisionRecord { max-width: 760px; margin: 1.7rem 0 0; border-top: 2px solid var(--ink); }
 .rp-decisionRecord > div { display: grid; grid-template-columns: minmax(8rem, .7fr) minmax(0, 2fr); gap: 1rem;
   padding: .9rem 0; border-bottom: 1px solid var(--hair); }
-.rp-decisionRecord dt { font: 700 var(--fs-small)/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
+.rp-decisionRecord dt { font: 600 var(--fs-small)/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
 .rp-decisionRecord dd { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink); }
 @media (max-width: 560px) { .rp-decisionRecord > div { grid-template-columns: 1fr; gap: .3rem; } }
 @media (min-width: 900px) {
@@ -1236,7 +1255,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* ---------- accordion (progressive disclosure) ---------- */
 .rp-accordion { margin-top: 1.7rem; border-top: 1px solid var(--hair); max-width: 720px; }
 .rp-acc { border-bottom: 1px solid var(--hair); }
-.rp-acc summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; font-weight: 700; font-size: var(--fs-body); }
+.rp-acc summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; font-weight: 600; font-size: var(--fs-body); }
 .rp-acc summary::-webkit-details-marker { display: none; }
 .rp-acc summary::before { content: "+"; font-family: var(--label); color: var(--ink); font-size: var(--fs-body); width: 1ch; }
 .rp-acc[open] summary::before { content: "\2013"; }
@@ -1245,7 +1264,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 /* Marks a call being made now rather than one already in the build — the same
    labeling discipline as the recreated-artifact and AI-built tags. */
 .rp-acc__next { margin-left: auto; font-family: var(--label); font-size: var(--fs-small); letter-spacing: .09em;
-  text-transform: uppercase; font-weight: 700; color: var(--ink); white-space: nowrap;
+  text-transform: uppercase; font-weight: 600; color: var(--ink); white-space: nowrap;
   border: 1px solid var(--ink); border-radius: 999px; padding: .16rem .5rem; }
 .rp-override .rp-acc__next { color: #fff; border-color: #fff; }
 /* The author `display: grid` here defeats the UA rule that hides a closed
@@ -1262,7 +1281,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
    wrap's width up to 860px so it never overflows at 320, and the disclosure
    below reuses the .rp-acc summary styling. */
 .rp-reel { max-width: 860px; margin: var(--sp-sm) 0 0; }
-.rp-reel__kicker { margin: 0 0 .6rem; font-family: var(--label); font-size: var(--fs-small); font-weight: 700;
+.rp-reel__kicker { margin: 0 0 .6rem; font-family: var(--label); font-size: var(--fs-small); font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .rp-reel__plate { border: 1px solid var(--hair); border-radius: var(--r-plate); overflow: hidden; background: var(--ink); }
 .rp-reel__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
@@ -1356,7 +1375,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 @media (max-width: 760px) { .rp-metagrid { grid-template-columns: repeat(2,1fr); } }
 @media (max-width: 460px) { .rp-metagrid { grid-template-columns: 1fr; } }
 .rp-metagrid__k { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.rp-metagrid__v { font-weight: 650; font-size: var(--fs-small); margin-top: .3rem; line-height: 1.4; }
+.rp-metagrid__v { font-weight: 600; font-size: var(--fs-small); margin-top: .3rem; line-height: 1.4; }
 /* Linked "what to review" titles carry a persistent coral underline so it's clear
    which items open a case study and which are plain descriptions. */
 
@@ -1383,7 +1402,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-cta--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none; }
 .rp-cta--ghost:hover { background: transparent; color: var(--ink); }
 .rp-heroUtility { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .2rem;
-  border: 0; background: transparent; color: var(--muted); font: 700 var(--fs-small)/1.3 var(--label);
+  border: 0; background: transparent; color: var(--muted); font: 600 var(--fs-small)/1.3 var(--label);
   letter-spacing: .07em; text-transform: uppercase; text-decoration: underline;
   text-decoration-thickness: 1px; text-underline-offset: .32em; cursor: pointer; }
 .rp-heroUtility:hover { color: var(--ink); text-underline-offset: .48em; }
@@ -1443,8 +1462,8 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-work > div:first-child { transition: transform var(--dur) var(--ease-soft); }
 .rp-work:hover { background: color-mix(in srgb, var(--green) 5%, transparent); }
 .rp-work:hover > div:first-child { transform: translateX(.75rem); }
-.rp-work__n { font-family: var(--label); font-size: var(--fs-small); color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-.rp-work__title { font-size: var(--fs-large); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .3rem 0 .25rem; text-wrap: balance; }
+.rp-work__n { font-family: var(--label); font-size: var(--fs-small); color: var(--ink); font-weight: 600; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.rp-work__title { font-size: var(--fs-large); font-weight: 600; line-height: 1.05; letter-spacing: -.015em; margin: .3rem 0 .25rem; text-wrap: balance; }
 .rp-work__sub { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
 .rp-work__desc { color: var(--ink-2); margin: .75rem 0 0; max-width: 52ch; font-size: var(--fs-small); }
 /* Surfaces the MSK "simple button" decision story as its own hook — a small
@@ -1457,7 +1476,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   margin: 0;
   padding: 0 .25rem clamp(1rem, 2vw, 1.4rem);
   border-bottom: 1px solid var(--hair);
-  font: 700 var(--fs-small)/1.3 var(--label);
+  font: 600 var(--fs-small)/1.3 var(--label);
   letter-spacing: .04em;
   color: var(--coral);
   text-decoration: underline;
@@ -1475,10 +1494,10 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   filter: saturate(.96); transition: transform var(--dur) var(--ease-soft); }
 .rp-work:hover .rp-work__thumb img { transform: scale(1.03); }
 .rp-supportingLink { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
-.rp-supportingLink > span { font: 700 var(--fs-small)/1.3 var(--label); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.rp-supportingLink > span { font: 600 var(--fs-small)/1.3 var(--label); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 /* Same treatment as .rp-work__teaser: the "Supporting practice" kicker
    carries the demotion, not a quieter link style. */
-.rp-supportingLink a { min-height: 44px; display: inline-flex; align-items: center; font: 700 var(--fs-small)/1.3 var(--label);
+.rp-supportingLink a { min-height: 44px; display: inline-flex; align-items: center; font: 600 var(--fs-small)/1.3 var(--label);
   letter-spacing: .04em; color: var(--green); text-decoration: underline; text-underline-offset: .28em; }
 .rp-supportingLink a:hover { color: var(--ink); }
 .riso-home .rp-work {
@@ -1758,7 +1777,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   margin: 1.25rem 0 0;
   font-size: var(--fs-body);
   line-height: 1.2;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -.018em;
   text-wrap: balance;
 }
@@ -1779,8 +1798,8 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   border-block: 1px solid var(--hair);
 }
 .rp-dispatch__finding p { margin: 0; }
-.rp-dispatch__finding > p:last-child { max-width: 38ch; font-weight: 720; }
-.rp-dispatch__label { font-weight: 700; }
+.rp-dispatch__finding > p:last-child { max-width: 38ch; font-weight: 600; }
+.rp-dispatch__label { font-weight: 600; }
 .rp-dispatch__rule {
   margin: 1.5rem 0 0;
   padding: 1rem 0 1rem 1rem;
@@ -2104,7 +2123,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   background: var(--ink);
   font-family: var(--label);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -2165,7 +2184,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   border-radius: 0;
   font-family: var(--label);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.35;
   letter-spacing: .06em;
   text-align: left;
@@ -2182,7 +2201,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   border-radius: 50%;
   color: var(--green);
   font-size: var(--fs-body);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   transition: transform 220ms var(--ease-soft), background-color 220ms var(--ease-soft);
 }
@@ -2464,7 +2483,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
    negative margin keeps the text where it was. The first crumb is skipped:
    its left padding would sit outside the scroller and be clipped anyway. */
 .rp-breadcrumb a:not(:first-child) { padding-inline: 10px; margin-inline: -10px; }
-.rp-breadcrumb__name { font-weight: 700; }
+.rp-breadcrumb__name { font-weight: 600; }
 .rp-breadcrumb span { color: var(--ink); }
 @media (max-width: 400px) {
   .rp-breadcrumb { font-size: var(--fs-small); letter-spacing: .04em; }
@@ -2502,7 +2521,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
    arrow was already giving on the compositor. The arrow now carries it alone,
    travelling slightly further to keep the same sense of the row opening up. */
 .rp-next__eyebrow { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .09em; text-transform: uppercase; color: var(--on-green); }
-.rp-next__title { font-size: var(--fs-large); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; margin: .35rem 0 0; color: var(--on-green); text-wrap: pretty; }
+.rp-next__title { font-size: var(--fs-large); font-weight: 600; line-height: 1.05; letter-spacing: -.015em; margin: .35rem 0 0; color: var(--on-green); text-wrap: pretty; }
 .rp-next__tag { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .05em; text-transform: uppercase; color: var(--on-green); }
 /* The legacy `.dark-mode p` rule in App.css outranks these single-class
    selectors and painted peach text on the coral band (1.54:1). */
@@ -2511,7 +2530,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-next:hover .rp-next__arrow { transform: translateX(10px); }
 
 /* ---------- phase eyebrow ---------- */
-.rp-phase { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
+.rp-phase { font-family: var(--label); font-size: var(--fs-small); letter-spacing: .16em; text-transform: uppercase; font-weight: 600;
   color: var(--green); display: inline-flex; align-items: center; gap: .5rem; }
 .rp-phase span { color: var(--muted); font-weight: 400; }
 
@@ -2525,7 +2544,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-swatch:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .rp-swatch__chip { display: block; height: 58px; }
 .rp-swatch__meta { display: block; padding: .55rem .65rem .65rem; }
-.rp-swatch__name { display: block; font-size: var(--fs-small); font-weight: 700; margin-bottom: .12rem; }
+.rp-swatch__name { display: block; font-size: var(--fs-small); font-weight: 600; margin-bottom: .12rem; }
 .rp-swatch__hex { font-family: var(--label); font-size: var(--fs-small); color: var(--muted); letter-spacing: .02em; }
 .rp-swatch.is-copied .rp-swatch__hex { color: var(--green); }
 .rp-swatch__use { display: block; margin-top: .3rem; font-size: var(--fs-small); color: var(--muted); line-height: 1.35; }
@@ -2803,7 +2822,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
   background-size: 24px 24px; }
 .rp-demo__tabs { width: fit-content; display: flex; padding: 4px; gap: 3px; border: 1px solid var(--hair); border-radius: var(--r-control); background: var(--paper); }
 .rp-demo__tabs button { min-height: 44px; padding: .55rem 1rem; border: 0; border-radius: var(--r-control); background: transparent;
-  color: var(--muted); font: 700 var(--fs-small)/1 var(--label); letter-spacing: .03em; cursor: pointer; }
+  color: var(--muted); font: 600 var(--fs-small)/1 var(--label); letter-spacing: .03em; cursor: pointer; }
 .rp-demo__tabs button[aria-selected="true"] { color: var(--paper); background: var(--ink); }
 .rp-demo__tabs button:focus-visible, .rp-demoCard button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .rp-demo__panel { min-height: 320px; display: grid; place-items: center; padding: clamp(1.4rem,5vw,3.5rem) 0; outline: 0; }
@@ -2822,7 +2841,7 @@ html.rp-filmChoreo.rp-filmChoreo--go .rp-hero__content::after {
 .rp-demoCard h4 { margin: .55rem 0 0; font-size: var(--fs-large); line-height: 1.08; letter-spacing: -.015em; }
 .rp-demoCard p { margin-top: .55rem; color: #45503f; }
 .rp-demoCard button { min-height: 44px; margin-top: 1.15rem; padding: .65rem 1rem; border: 0; border-radius: var(--r-plate);
-  background: #3a6b2e; color: #fff; font: 700 var(--fs-small)/1 var(--label); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
+  background: #3a6b2e; color: #fff; font: 600 var(--fs-small)/1 var(--label); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
 .rp-demoCard.is-done { border-color: #3a6b2e; }
 .rp-demoSources { margin-top: 1rem; padding: .85rem 1rem; border-left: 3px solid #3a6b2e; background: rgba(58,107,46,.07); border-radius: 0; }
 .rp-demoSources[hidden] { display: none; }
@@ -3201,7 +3220,7 @@ html.cs-chrome .riso-page .fp-indexLens[id] { scroll-margin-top: calc(var(--cs-c
 }
 .about-evidenceLedger > div { padding: .9rem 0 .85rem; }
 .about-evidenceLedger dt { font-size: var(--fs-large); font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
-.about-evidenceLedger dd { margin: .25rem 0 0; font: 700 var(--fs-small)/1.35 var(--label); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.about-evidenceLedger dd { margin: .25rem 0 0; font: 600 var(--fs-small)/1.35 var(--label); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 /* The callout is the chapter's one line worth remembering — a ruled aside, not
    a tinted card. */
 .rp-chapter__callout {
@@ -3390,7 +3409,7 @@ h2.rp-kicker { margin: 0 0 .4rem; line-height: 1.3; }
   background: color-mix(in srgb, var(--ink) 3%, var(--paper));
 }
 .rp-careerNote .rp-note__k {
-  margin-bottom: .3rem; font-family: var(--sans); font-size: var(--fs-small); font-weight: 700;
+  margin-bottom: .3rem; font-family: var(--sans); font-size: var(--fs-small); font-weight: 600;
   letter-spacing: -.005em; text-transform: none; line-height: 1.35;
 }
 .rp-careerNote p:not(.rp-note__k) { font-size: var(--fs-small); line-height: 1.5; }
@@ -3714,11 +3733,12 @@ body:has(.riso-home) .riso-home h2.rp-kicker { font-family: var(--sans) !importa
 .riso-page .rp-cinema__bridge h2 { font-weight: 800; }
 /* The closing ask is a size above the chapter headings. */
 .riso-page .rp-section > .rp-close > h2 { font-size: var(--fs-large); text-wrap: balance; }
-/* Minor H3s: one size. */
-.riso-page :is(.fp-redesigns h3, .fp-themes h3, .fp-readerNeeds__title, .fp-findings h3, .fp-workSplit h3, .rp-decisionStory__steps h3, .rp-subhead) {
-  font-size: var(--fs-body);
+/* Minor H3s: one size, the 24px step between H2 and body (craft pass,
+   2026-12-16). */
+.riso-page :is(.fp-redesigns h3, .fp-themes h3, .fp-readerNeeds__title, .fp-findings h3, .fp-workSplit h3, .rp-decisionStory__steps h3, .rp-subhead, .fp-guidePaths__title) {
+  font-size: var(--fs-sub);
 }
-.riso-page .fp-redesigns--logistics article:first-child h3 { font-size: var(--fs-body); }
+.riso-page .fp-redesigns--logistics article:first-child h3 { font-size: var(--fs-sub); }
 
 /* Page-level labels (read times, badges, captions, definition terms, log tags)
    follow the same sentence-case rule as the chrome above. Labels inside product
@@ -3857,7 +3877,7 @@ body .riso-home .rp-hero__media .rp-headshot { width: min(260px, 70%); }
 .rp-copyEmail__address { font: 600 var(--fs-small)/1.3 var(--shell-sans); color: var(--ink); user-select: all; overflow-wrap: anywhere; }
 .rp-copyEmail__button {
   min-height: 44px; min-width: 44px; padding: .4rem .9rem; cursor: pointer;
-  font: 700 var(--fs-small)/1 var(--shell-sans); color: var(--ink); background: transparent;
+  font: 600 var(--fs-small)/1 var(--shell-sans); color: var(--ink); background: transparent;
   border: 1px solid var(--ink); border-radius: var(--r-control, 3px);
 }
 .rp-copyEmail__button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
@@ -3897,7 +3917,7 @@ body:has(.riso-home) .riso-home .rp-nameSplash__word {
 /* Work titles are project labels (2026-11-19), longer than the old outcome
    lines, so they take the card-heading size: at the old display size
    "Medicaid requirements" split mid-word in the 370px column at 1440. */
-.rp-index__title { display: block; font-weight: 800; font-size: var(--fs-large); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+.rp-index__title { display: block; margin: 0; font-weight: 800; font-size: var(--fs-sub); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
 .rp-index__sub { display: block; margin-top: .35rem; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.4; }
 .rp-index__result { display: block; margin-top: .55rem; color: var(--ink); font-size: var(--fs-body); line-height: 1.5; }
 .rp-index__result strong { color: var(--ink); font-weight: inherit; } /* results are ink and not bold (2026-12-03, Hillary) */
@@ -3930,9 +3950,13 @@ body:has(.riso-home) .riso-home .rp-index__title {
    decorative (aria-hidden). One frame for all three (2026-11-22): the same
    square paper plate, hairline and inset, fixed to 16:10 so rows never shift
    as images load and the queue and the phones read as one set. */
-.rp-index__row--visual { grid-template-columns: minmax(0, 1fr) clamp(240px, 38vw, 520px); align-items: center; }
+/* One row template (craft pass, 2026-12-16): every picture row uses the same
+   4:3 tray in the same column, and the text sits at the top of the row. The
+   phone rows were 4:5 and the queue 16:10, so the phone rows ran twice as
+   tall as their text and left a large empty block beside the tray. */
+.rp-index__row--visual { grid-template-columns: minmax(0, 1fr) clamp(240px, 34vw, 460px); align-items: start; }
 .rp-index__visual {
-  display: block; position: relative; box-sizing: border-box; aspect-ratio: 16 / 10; overflow: hidden;
+  display: block; position: relative; box-sizing: border-box; aspect-ratio: 4 / 3; overflow: hidden;
   padding: var(--tray-inset); border: 1px solid var(--hair); border-radius: var(--r-plate); background: var(--paper-2);
 }
 .rp-index__shot { display: block; width: 100%; height: 100%; }
@@ -4096,12 +4120,11 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
    full strength (70% opacity washed the back screen out). Each phone keeps its true tall shape (390:844 or the guide's 452:800)
    and fits the frame's height; cropping the bottom made them read as squares. */
 .rp-index__visual:has(.rp-phonePair, .hgp) { padding: 0; }
-/* Phone rows get a portrait frame (4:5), not the 16:10 plate the queue and the
-   map use: in a wide box the phones were small and read as squares. */
-.rp-index__row--visual .rp-index__visual:has(.rp-phonePair, .hgp) { aspect-ratio: 4 / 5; }
+/* Phone rows used a portrait 4:5 frame (2026-11-23); they now share the 4:3
+   tray above, with the phones taller in it so they still read as phones. */
 .rp-phonePair { position: absolute; inset: 0; }
 .rp-index__visual .rp-phonePair .rp-phoneReel {
-  position: absolute; height: 76%; width: auto; aspect-ratio: var(--phone-ar, 390 / 844);
+  position: absolute; height: 82%; width: auto; aspect-ratio: var(--phone-ar, 390 / 844);
   border-radius: var(--r-device);
 }
 .rp-index__visual .rp-phonePair .rp-phoneReel__screen { height: 100%; width: 100%; aspect-ratio: auto; }
@@ -4121,7 +4144,14 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
   /* Five stops wrap to 3 + 2 on phones; tall enough that neither row crops.
      The phone rows share that shape so all three frames match. */
   .rp-index__row--visual .rp-index__visual { aspect-ratio: 7 / 6; }
-  .rp-index__shot--msk .msk-journey--static .msk-journey__track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rp-index__shot--msk .msk-journey--static .msk-journey__track { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+/* Five steps on a 3-wide grid left an empty sixth tile. A six-track grid with
+   each step two tracks wide centers the last two steps under the first three
+   (3 + 2, no hole). */
+@media (max-width: 1000px) {
+  .rp-index__shot--msk .msk-journey--static .msk-journey__track li { grid-column: span 2; }
+  .rp-index__shot--msk .msk-journey--static .msk-journey__track li:nth-child(4) { grid-column: 2 / span 2; }
 }
 
 /* Grove hero: one quiet line under the demo button saying what the demo is. */
@@ -4287,8 +4317,8 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 .about-stage__text { container-type: inline-size; padding: 0 clamp(28px, 3.4vw, 56px) 0 clamp(36px, 5vw, 80px); }
 /* The headline sizes itself to the column it sits in, so the period never pokes past the glass. */
 .about-stage__hook { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: .92;
-  font-size: var(--fs-large); margin: 0 0 .4em; white-space: nowrap; max-width: none; font-variation-settings: "opsz" 96; }
-.about-stage:lang(es) .about-stage__hook { font-size: var(--fs-large); }
+  font-size: var(--fs-h1); margin: 0 0 .4em; white-space: nowrap; max-width: none; font-variation-settings: "opsz" 96; }
+.about-stage:lang(es) .about-stage__hook { font-size: var(--fs-h1); }
 .about-stage__text p { max-width: 38ch; margin: 0; font-size: var(--fs-large); line-height: 1.45; }
 .about-stage__text p + p { margin-top: .9em; }
 .about-stage__show { justify-self: center; width: min(420px, calc(100% - 12vw)); min-width: 0; }
@@ -4534,7 +4564,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 }
 .pz__bar button {
   min-width: 44px; min-height: 44px; padding: 0 .9rem; cursor: pointer;
-  font: 700 var(--fs-small)/1 var(--shell-sans); color: var(--pz-chip-fg); background: var(--pz-chip-bg);
+  font: 600 var(--fs-small)/1 var(--shell-sans); color: var(--pz-chip-fg); background: var(--pz-chip-bg);
   border: 1px solid var(--shell-hair); border-radius: 999px;
 }
 .pz__bar button:disabled { opacity: .45; cursor: default; }
@@ -4542,7 +4572,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 .pz__close { font-size: var(--fs-large) !important; }
 .pz__level {
   min-width: 4.5ch; padding: .5rem .6rem; text-align: center; border-radius: 999px;
-  font: 700 var(--fs-small)/1 var(--shell-sans); color: var(--pz-fg);
+  font: 600 var(--fs-small)/1 var(--shell-sans); color: var(--pz-fg);
   background: color-mix(in srgb, var(--pz-fg) 14%, transparent);
 }
 .pz__stage {
@@ -4620,7 +4650,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: 56px; padding: .6rem .7rem .6rem 1.1rem; cursor: pointer; list-style: none;
   border-radius: var(--r-plate); color: var(--disc-ink);
-  font-family: var(--shell-sans); font-size: var(--fs-body); font-weight: 700; line-height: 1.3;
+  font-family: var(--shell-sans); font-size: var(--fs-body); font-weight: 600; line-height: 1.3;
 }
 :is(.flagship-page, .spanish-riso-case) .rp-reel__transcript > summary::before { content: none; }
 
@@ -4666,7 +4696,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 :is(.flagship-page, .spanish-riso-case) .rp-deepDive[open] > summary { border-bottom: 1px solid var(--disc-line-hover); border-color: var(--disc-line-hover); }
 :is(.flagship-page, .spanish-riso-case) .rp-deepDive__state {
   display: inline-flex; align-items: center; gap: .6rem; min-height: 44px;
-  color: var(--disc-ink); font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 700;
+  color: var(--disc-ink); font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 600;
 }
 :is(.flagship-page, .spanish-riso-case) .rp-deepDive__stateClosed::after,
 :is(.flagship-page, .spanish-riso-case) .rp-deepDive__stateOpen::after { content: none; }
@@ -4902,7 +4932,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
   cursor: pointer;
   min-height: 44px;
 }
-.rp-chapters__chip .rp-chapters__step { min-width: 44px; padding: 0 14px; font-size: var(--fs-body); font-weight: 700; line-height: 1; }
+.rp-chapters__chip .rp-chapters__step { min-width: 44px; padding: 0 14px; font-size: var(--fs-body); font-weight: 600; line-height: 1; }
 .rp-chapters__chip .rp-chapters__step:hover:not([aria-disabled="true"]) { background: var(--paper-2); }
 .rp-chapters__chip .rp-chapters__step[aria-disabled="true"] { opacity: .3; cursor: default; }
 .rp-chapters__chip .rp-chapters__toggle {
@@ -4918,7 +4948,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 .rp-chapters__toggle b {
   display: block;
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4926,7 +4956,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 .rp-chapters__toggle small {
   display: block;
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -4975,7 +5005,7 @@ html.cs-chrome .nav-dock__pill .nav-dock__track { flex: 0 0 auto; }
 .rp-chapters__list a:hover { background: var(--paper-2); }
 /* Weight and fill carry the state, so it survives grayscale and color-vision
    differences. */
-.rp-chapters__list a.is-active { background: var(--paper-2); font-weight: 700; }
+.rp-chapters__list a.is-active { background: var(--paper-2); font-weight: 600; }
 .rp-chapters__list a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) {
   .rp-chapters { transition: none; }
@@ -5227,10 +5257,10 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer :is(.rp-copyEmail__add
    the five MSK step labels clipped ("messag"). The column is wider here and the
    step labels use the smaller step so every word fits. */
 @media (min-width: 761px) and (max-width: 1000px) {
-  .rp-index__row--visual { grid-template-columns: minmax(0, 1fr) clamp(300px, 46vw, 520px); }
+  .rp-index__row--visual { grid-template-columns: minmax(0, 1fr) clamp(300px, 46vw, 460px); }
   /* 16px labels no longer fit five across in this column ("messa/ge"): wrap 3 + 2 as on phones, in the same 7:6 frame (2026-12-04). */
   .rp-index__row--visual .rp-index__visual { aspect-ratio: 7 / 6; }
-  .rp-index__shot--msk .msk-journey--static .msk-journey__track { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+  .rp-index__shot--msk .msk-journey--static .msk-journey__track { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .3rem; }
   .rp-index__shot--msk .msk-journey--static .msk-journey__track li { padding-inline: .15rem; }
   .rp-index__shot--msk .msk-journey--static .msk-journey__track li > b { font-size: var(--fs-small); overflow-wrap: anywhere; }
 }
@@ -5276,7 +5306,7 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer :is(.rp-copyEmail__add
    weight, tracking and leading) and wraps to two lines instead of shrinking to
    fit one; the bio is Home's body size, 16px on a 26px line. */
 :root { --ts-hero: clamp(3.25rem, 9.5vw, 7.5rem); }
-.about-stage__hook, .about-stage:lang(es) .about-stage__hook { font-size: var(--fs-large); line-height: .9; letter-spacing: -.035em; white-space: normal; text-wrap: balance; }
+.about-stage__hook, .about-stage:lang(es) .about-stage__hook { font-size: var(--fs-h1); line-height: .9; letter-spacing: -.035em; white-space: normal; text-wrap: balance; }
 .about-stage__text p, .about-stage__text p + p { font-size: var(--fs-body); line-height: 1.625; }
 @media (max-width: 899px) { .about-stage__text p { font-size: var(--fs-body); line-height: 1.625; } }
 
@@ -5351,4 +5381,13 @@ body:has(.riso-page .rp-section > .rp-close) .site-footer .rp-copyEmail__button.
 @media (min-width: 900px) {
   .flagship-page .rp-hero__media .rp-demoLoop { position: relative; }
   .flagship-page .rp-hero__media .rp-demoLoop .rp-demoLoop__btn { position: absolute; bottom: 0; right: calc(100% + .75rem); white-space: nowrap; z-index: 3; }
+}
+
+/* MSK keeps "Memorial Sloan Kettering" on one line (.rp-keep), and at the 56px
+   H1 that phrase (about 11.3em) ran past the hero plate. Above 360px the title
+   is sized to fit the phrase in the hero column: about 79% of the column is the
+   headline's measure, at 1180px per 100px of type (craft pass, 2026-12-16).
+   At 360px and below the phrase may wrap (rule above), so the shared size holds. */
+@media (min-width: 361px) {
+  .riso-page.flagship-page--msk .rp-hero .rp-h1 { font-size: min(var(--fs-h1), 6.6cqi); }
 }

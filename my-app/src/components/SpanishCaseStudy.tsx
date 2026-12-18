@@ -58,6 +58,13 @@ type SpanishCaseStudyProps = {
   data: SpanishCaseStudyData;
 };
 
+// Holds a number range and its unit ("1–2 meses") on one line in the hero
+// title, so the larger H1 never breaks after "1–". The text is unchanged.
+const holdRanges = (title: string): React.ReactNode[] =>
+  title.split(/(\d+–\d+[\s\u00a0]\S+)/).map((part, i) =>
+    i % 2 ? <span className="rp-h1Hold" key={i}>{part}</span> : part,
+  );
+
 const projectArt = (title: string) => {
   if (/memorial|msk/i.test(title)) return { mapSrc: "/assets/msk/mskcc-map.webp", edition: "struct" as const };
   return { mapSrc: "/riso/elevation-04.webp", edition: "olive" as const };
@@ -116,7 +123,7 @@ export default function SpanishCaseStudy({ data }: SpanishCaseStudyProps) {
         <div className="rp-hero__content">
           <div className="rp-clearing">
             <span className="rp-eyebrow">{data.meta}</span>
-            <h1 className="rp-h1">{data.title}</h1>
+            <h1 className="rp-h1">{holdRanges(data.title)}</h1>
             <p className="rp-sub">{data.intro}</p>
             {data.humanLine ? <p className="rp-humanLine">{data.humanLine}</p> : null}
             <p className="rp-language-note rp-language-note--inline">

@@ -34,9 +34,9 @@ HTML = """<!doctype html>
        content runs to about 1.8 pages, so the one-page version drops the skills list, the Knowunity
        and Mobbin entries and a few secondary bullets; the full text is in git history
        (commit 07acffb and earlier). */
-    @page { size: Letter; margin: 0.4in 0.5in 0.4in; }
+    @page { size: Letter; margin: 0.3in 0.5in 0.25in; }
     * { box-sizing: border-box; }
-    html { color: #17251f; background: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.22; }
+    html { color: #17251f; background: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.18; }
     body { margin: 0; }
     header { text-align: center; margin-bottom: 0.08in; }
     h1 { margin: 0; font-size: 28pt; line-height: 1.05; letter-spacing: 0.01em; }
@@ -115,7 +115,7 @@ HTML = """<!doctype html>
 
     <section class="education" aria-labelledby="education-heading">
       <h2 id="education-heading">Education and credentials</h2>
-      <p><strong>Education:</strong> Master of Healthcare Administration, with honors, Rutgers University; Bachelor of Science, Public Health, Rutgers University; Associate of Science, Valley Forge Military College</p>
+      <p><strong>Education:</strong> MS in Human Factors in Information Design, Bentley University (starts January 2027, expected May 2028); Master of Healthcare Administration, with honors, Rutgers University; Bachelor of Science, Public Health, Rutgers University; Associate of Science, Valley Forge Military College</p>
       <p><strong>Credentials:</strong> Google UX Design Certificate; Lean Six Sigma Green Belt, Purdue; UX, Data Analytics, and Software Engineering Bootcamps, Noble Desktop</p>
     </section>
   </main>
@@ -141,8 +141,8 @@ def healthcare_html() -> str:
         '<h2 id="healthcare-heading">Healthcare systems and workflow experience</h2>':
             '<h2 id="healthcare-heading">Healthcare product and service experience</h2>',
         # This variant's summary is a line longer; slightly tighter leading keeps it to one page.
-        'font-size: 12pt; line-height: 1.22; }':
-            'font-size: 12pt; line-height: 1.19; }',
+        'font-size: 12pt; line-height: 1.18; }':
+            'font-size: 12pt; line-height: 1.16; }',
     }
     for old, new in replacements.items():
         if old not in html:

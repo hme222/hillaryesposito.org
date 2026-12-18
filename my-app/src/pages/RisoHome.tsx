@@ -24,7 +24,8 @@ import "../styles/riso-page.css";
 type WorkItem = {
   n: string;
   titleKey: StringKey;
-  subKey: StringKey;
+  /** Omitted when the title already names the organization (MSK). */
+  subKey?: StringKey;
   descKey: StringKey;
   path: string;
 };
@@ -35,7 +36,7 @@ type WorkItem = {
 // lead; consumer work follows as range. Mobbin removed from the site
 // 2026-12-01 (Hillary). design-docs/briefs/positioning.md.
 const WORK: WorkItem[] = [
-  { n: "01", titleKey: "home.proj.msk.title", subKey: "home.proj.msk.subtitle", descKey: "home.riso.mskDesc", path: "/case-study/msk" },
+  { n: "01", titleKey: "home.proj.msk.title", descKey: "home.riso.mskDesc", path: "/case-study/msk" },
   { n: "02", titleKey: "home.proj.uxwoman.title", subKey: "home.proj.uxwoman.subtitle", descKey: "home.riso.uxwomanDesc", path: "/case-study/ux-woman" },
   { n: "03", titleKey: "home.proj.knowunity.title", subKey: "home.proj.knowunity.subtitle", descKey: "home.riso.knowunityDesc", path: "/case-study/knowunity" },
   { n: "04", titleKey: "home.proj.grove.title", subKey: "home.proj.grove.subtitle", descKey: "home.riso.groveDesc", path: "/case-study/grove" },
@@ -126,7 +127,7 @@ export default function RisoHome() {
     ),
   };
   const WORK_ITEMS: WorkIndexItem[] = WORK.map((work) => ({
-    n: work.n, title: t(work.titleKey), sub: t(work.subKey), desc: t(work.descKey), to: work.path, external: work.path.startsWith("http"), visual: WORK_VISUALS[work.path],
+    n: work.n, title: t(work.titleKey), sub: work.subKey ? t(work.subKey) : undefined, desc: t(work.descKey), to: work.path, external: work.path.startsWith("http"), visual: WORK_VISUALS[work.path],
     result: work.path === "/case-study/msk" ? {
       lead: t("home.riso.mskResultLead"),
       outcome: t("home.riso.mskResultOutcome"),

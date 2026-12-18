@@ -11,7 +11,7 @@ import { MSK_COPY, type MskCopy } from "../data/mskCaseStudy";
  *
  * Sustainment is a claim about time: the thing kept running past the events
  * that normally kill an internal tool. That is a shape, so it is drawn as one.
- * Each system gets a lane; the coral ticks are what happened after launch; the
+ * Each system gets a lane; the ink ticks are what happened after launch; the
  * line continues past all of them.
  *
  * Decorative — the same three facts sit in the list beside it as real text, so
@@ -80,7 +80,7 @@ export default function MSKSustainment({ copy = MSK_COPY.en.sustainment, tight =
           const lineY = y + LINE_OFF;
           return (
             <g key={lane.name}>
-              <text x={LINE_X0} y={y + 16} fontSize={nameSize} fontWeight="700" fill="currentColor">
+              <text x={LINE_X0} y={y + 16} fontSize={nameSize} fontWeight="600" fill="currentColor">
                 {lane.name}
               </text>
 
@@ -97,8 +97,8 @@ export default function MSKSustainment({ copy = MSK_COPY.en.sustainment, tight =
                 const below = compact && i % 2 === 1;
                 return (
                   <g key={`${event.label}-${i}`}>
-                    <line x1={x} y1={lineY - 9} x2={x} y2={lineY + 9} stroke="var(--coral)" strokeWidth="2" />
-                    <text x={x} y={below ? lineY + 26 : lineY - 15} fontSize={smallSize} textAnchor="middle" fill="var(--coral)">
+                    <line x1={x} y1={lineY - 9} x2={x} y2={lineY + 9} stroke="currentColor" strokeWidth="2" />
+                    <text x={x} y={below ? lineY + 26 : lineY - 15} fontSize={smallSize} textAnchor="middle" fill="currentColor">
                       {event.label}
                     </text>
                   </g>
@@ -116,7 +116,7 @@ export default function MSKSustainment({ copy = MSK_COPY.en.sustainment, tight =
                 x={compact ? LINE_X0 : LINE_X1 + 18}
                 y={compact ? lineY + 56 : lineY + 5}
                 fontSize={outcomeSize}
-                fontWeight="700"
+                fontWeight="600"
                 fill="var(--green)"
               >
                 {lane.outcome}

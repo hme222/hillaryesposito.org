@@ -463,7 +463,7 @@ select:focus-visible {
   color: var(--muted);
   font-family: var(--font-head);
   font-size: var(--fs-body);   /* 16px: the same as body text and "Open to work" (2026-11-24) */
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: normal;
   text-transform: none;
   text-decoration: none;
@@ -562,7 +562,7 @@ select:focus-visible {
 }
 .nav-settings__triggerLangCode {
   font-size: inherit;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: inherit;
 }
@@ -602,7 +602,7 @@ select:focus-visible {
   color: var(--fg);
   font-family: var(--font-head);
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 400;
   text-align: left;
   /* The ES theme row ("Cambiar a modo oscuro") must stay one line at 390px -
      the popover's own min-width above gives it room; this stops it wrapping
@@ -625,6 +625,11 @@ select:focus-visible {
 .nav-settings__toggle:focus-visible,
 .nav-dock__item:focus-visible {
   outline-offset: -3px !important;
+}
+/* The active item's marker is the same green as the focus ring (1:1), so the
+   ring vanished on it. Ink keeps the ring visible against the marker. */
+.nav-dock__item[aria-current]:focus-visible {
+  outline-color: var(--fg) !important;
 }
 /* One fixed-width column for every toggle's leading glyph (the theme
    icon's own raw <svg>, and the language row's GlobeIcon) so both rows'
@@ -727,7 +732,7 @@ select:focus-visible {
   font-size: var(--fs-large);
   color: var(--fg);
   margin: 2rem 0 1rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 .case-study p,
 .case-study li {
@@ -1065,7 +1070,7 @@ textarea::placeholder {
   font-family: var(--shell-sans);
   font-size: var(--fs-small);
   letter-spacing: 0;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--muted);
   margin: 0 0 0.55rem;
 }
@@ -1127,7 +1132,7 @@ textarea::placeholder {
   font-family: var(--shell-sans);
   font-size: var(--fs-small);
   letter-spacing: 0;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--shell-ink-2); /* labels are ink, not red (2026-12-01) */
   margin: 0 0 0.7rem;
 }
@@ -1197,13 +1202,14 @@ textarea::placeholder {
 .recruiter-panel__project strong {
   grid-column: 1;
   font-family: var(--shell-sans);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--fg);
   font-size: var(--fs-body);
   letter-spacing: -0.01em;
 }
 .recruiter-panel__project span {
   grid-column: 1;
+  font-family: var(--shell-sans); /* body text; it inherited the button's display face at 400, not a Bricolage weight */
   color: var(--muted);
   font-size: var(--fs-small);
   line-height: 1.45;
@@ -1224,7 +1230,7 @@ textarea::placeholder {
   align-items: center;
   min-height: 44px;
   color: var(--fg);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
   word-break: break-all;
@@ -1239,7 +1245,7 @@ textarea::placeholder {
   border-radius: var(--r-control);
   text-decoration: none;
   font-family: var(--shell-sans);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--fs-small);
   letter-spacing: 0;
   border: 1px solid var(--border);
@@ -1379,7 +1385,7 @@ textarea::placeholder {
   margin: 0;
   color: var(--muted);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1408,7 +1414,7 @@ textarea::placeholder {
   background: color-mix(in srgb, var(--olive-2) 9%, transparent);
   color: var(--fg);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
@@ -1461,7 +1467,7 @@ textarea::placeholder {
   color: var(--muted);
   background: var(--surface-0);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .msk-dashboard-mockup__table {
@@ -1520,7 +1526,7 @@ textarea::placeholder {
   color: var(--muted);
   background: color-mix(in srgb, var(--olive-2) 7%, var(--surface-0));
   font-size: var(--fs-small);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1534,7 +1540,7 @@ textarea::placeholder {
   border-radius: 999px;
   white-space: nowrap;
   font-size: var(--fs-small);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .msk-dashboard-status--ready-to-file {
@@ -1562,7 +1568,7 @@ textarea::placeholder {
 .msk-dashboard-mockup__mrn small {
   color: var(--muted);
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
 }
 
@@ -1598,7 +1604,7 @@ textarea::placeholder {
   font-size: var(--fs-small);
   line-height: 1.45;
 }
-.msk-dashboard-mockup__legend b { color: var(--fg); font-weight: 700; }
+.msk-dashboard-mockup__legend b { color: var(--fg); font-weight: 600; }
 
 /* The row's bare "MRN" stays screen-reader- and hover-identifiable even when
    the full glossary below is collapsed behind a disclosure — dotted rather
@@ -1632,7 +1638,7 @@ textarea::placeholder {
   background: var(--surface-0);
   color: var(--muted);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 /* Touch-target floor (accessibility-reviewer, 2026-08-27): the visible chip
@@ -1658,7 +1664,7 @@ textarea::placeholder {
 .msk-dashboard-mockup__legend--details > summary::after {
   content: "+";
   flex: 0 0 auto;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--olive-2);
 }
 .msk-dashboard-mockup__legend--details[open] > summary {
@@ -1693,7 +1699,7 @@ textarea::placeholder {
   font-size: var(--fs-small);
   line-height: 1.45;
 }
-.msk-dashboard-mockup__legend--details .msk-dashboard-mockup__legendBody b { color: var(--fg); font-weight: 700; }
+.msk-dashboard-mockup__legend--details .msk-dashboard-mockup__legendBody b { color: var(--fg); font-weight: 600; }
 
 .msk-dashboard-mockup__rule {
   margin-top: 0.85rem;

@@ -185,6 +185,12 @@ export default function About() {
             When I'm not home, I'm {cue(3, "running", "run")}. I've done 10 half marathons and one full.
           </p>
         )}
+        <p>
+          {t(
+            "In January 2027 I start an MS in Human Factors in Information Design at Bentley University.",
+            "En enero de 2027 empiezo el MS in Human Factors in Information Design en Bentley University.",
+          )}
+        </p>
         <span id="about-cue-hint" hidden>{t("Shows a photo", "Muestra una foto")}</span>
       </div>
 

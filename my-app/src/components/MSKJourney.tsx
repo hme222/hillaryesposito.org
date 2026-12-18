@@ -4,7 +4,10 @@ import "../styles/msk-journey.css";
 type Mode = "before" | "after";
 type IconName = "queue" | "find" | "print" | "carry" | "wait" | "check" | "pick" | "send" | "chart";
 
-type Stop = { icon: IconName; title: string; note: string };
+/** `change` marks a step the case study says the work replaced or added. It drives
+ *  both the visible tag and the icon color, so the change never rests on color alone. */
+type Change = "replaced" | "new";
+type Stop = { icon: IconName; title: string; note: string; change?: Change };
 
 // Steps are the case study's own WORKFLOW_BEFORE / WORKFLOW_AFTER, restated in
 // plain words. Nothing here adds a step, a team or a number.
@@ -12,15 +15,15 @@ const STOPS: Record<Mode, Stop[]> = {
   before: [
     { icon: "queue", title: "Open the queue", note: "The message is waiting in the portal." },
     { icon: "find", title: "Find the message", note: "Look for the right patient." },
-    { icon: "print", title: "Print it", note: "The portal and the chart don’t talk." },
-    { icon: "carry", title: "Walk it to HIM", note: "Health information management scans paper into charts." },
-    { icon: "wait", title: "Wait for the scan", note: "Nobody can see how far it got." },
+    { icon: "print", title: "Print it", note: "The portal and the chart don’t talk.", change: "replaced" },
+    { icon: "carry", title: "Walk it to HIM", note: "Health information management scans paper into charts.", change: "replaced" },
+    { icon: "wait", title: "Wait for the scan", note: "Nobody can see how far it got.", change: "replaced" },
     { icon: "check", title: "Check back later", note: "Return to confirm it was filed." },
   ],
   after: [
     { icon: "queue", title: "Open the queue", note: "Same queue, same place." },
     { icon: "pick", title: "Pick the message", note: "It shows when it is ready." },
-    { icon: "send", title: "Press Send to EMR", note: "One action replaces the print, the walk and the wait." },
+    { icon: "send", title: "Press Send to EMR", note: "One action replaces the print, the walk and the wait.", change: "new" },
     { icon: "chart", title: "It files to the chart", note: "No paper, no second team." },
     { icon: "check", title: "Come back to status", note: "The queue shows it was filed." },
   ],
@@ -35,6 +38,20 @@ const AFTER_TITLES_ES = [
   "Se archiva en la historia",
   "Volver al estado",
 ];
+
+// The "replaces" note on Send to EMR is the source: it names the print, the
+// walk and the wait as replaced, and the button as the one new action.
+const CHANGE_TAGS: Record<"en" | "es", Record<Change, string>> = {
+  en: { replaced: "Replaced", new: "New" },
+  es: { replaced: "Reemplazado", new: "Nuevo" },
+};
+
+function ChangeTag({ change, lang }: { change?: Change; lang: "en" | "es" }) {
+  if (!change) return null;
+  return <span className={`msk-journey__tag msk-journey__tag--${change}`}>{CHANGE_TAGS[lang][change]}</span>;
+}
+
+const changeClass = (stop: Stop) => (stop.change ? `is-${stop.change}` : "");
 
 const STEP_MS = 850;
 
@@ -131,7 +148,7 @@ function prefersReducedMotion(): boolean {
 
 /**
  * @status: stable
- * @purpose: A friendly picture of the MSK filing change for first-time readers: one portal message (a small envelope with a face) travels through the six before steps or the five after steps, each with a plain-word title and icon, with a Before/After switch and a "Walk it through" button that plays one pass only when pressed; `initialMode` opens it on Before or After; `afterOnly` renders the After track with its notes but no controls or caption (the MSK decision story, beside the hero instance); `decorative` (+ `lang`) renders a static, control-free After track for the Home work card. Pick this to explain the change at a glance; for actor lanes and handoffs use MSKServiceBlueprint, and for the literal queue screen use MSKDashboardMockup.
+ * @purpose: A friendly picture of the MSK filing change for first-time readers: one portal message (a small envelope with a face) travels through the six before steps or the five after steps, each with a plain-word title and icon, and a visible Replaced or New tag on the steps the work changed, with a Before/After switch and a "Walk it through" button that plays one pass only when pressed; `initialMode` opens it on Before or After; `afterOnly` renders the After track with its notes but no controls or caption (the MSK decision story, beside the hero instance); `decorative` (+ `lang`) renders a static, control-free After track for the Home work card. Pick this to explain the change at a glance; for actor lanes and handoffs use MSKServiceBlueprint, and for the literal queue screen use MSKDashboardMockup.
  */
 type MSKJourneyProps = {
   initialMode?: Mode;
@@ -151,9 +168,10 @@ export default function MSKJourney({ initialMode = "before", decorative = false,
       <figure className="msk-journey msk-journey--after msk-journey--static" aria-hidden="true">
         <ol className="msk-journey__track" style={{ "--n": STOPS.after.length } as React.CSSProperties}>
           {STOPS.after.map((stop, i) => (
-            <li key={stop.title}>
+            <li key={stop.title} className={changeClass(stop) || undefined}>
               <Icon name={stop.icon} />
               <span className="msk-journey__n">{i + 1}</span>
+              <ChangeTag change={stop.change} lang={lang} />
               <b>{titles[i]}</b>
             </li>
           ))}
@@ -166,9 +184,10 @@ export default function MSKJourney({ initialMode = "before", decorative = false,
       <figure className="msk-journey msk-journey--after msk-journey--bare">
         <ol className="msk-journey__track" style={{ "--n": STOPS.after.length } as React.CSSProperties}>
           {STOPS.after.map((stop, i) => (
-            <li key={stop.title}>
+            <li key={stop.title} className={changeClass(stop) || undefined}>
               <Icon name={stop.icon} />
               <span className="msk-journey__n" aria-hidden="true">{i + 1}</span>
+              <ChangeTag change={stop.change} lang={lang} />
               <b>{stop.title}</b>
               <span>{stop.note}</span>
             </li>
@@ -229,10 +248,11 @@ function InteractiveJourney({ initialMode }: { initialMode: Mode }) {
 
       <ol className="msk-journey__track" style={{ "--n": stops.length } as React.CSSProperties}>
         {stops.map((stop, i) => (
-          <li key={`${mode}-${stop.title}`} className={i === at ? "is-here" : i < at ? "is-done" : undefined}>
+          <li key={`${mode}-${stop.title}`} className={[i === at ? "is-here" : i < at ? "is-done" : "", changeClass(stop)].filter(Boolean).join(" ") || undefined}>
             <span className="msk-journey__rider" aria-hidden="true">{i === at ? <Mascot /> : null}</span>
             <Icon name={stop.icon} />
             <span className="msk-journey__n" aria-hidden="true">{i + 1}</span>
+            <ChangeTag change={stop.change} lang="en" />
             <b>{stop.title}</b>
             <span>{stop.note}</span>
           </li>

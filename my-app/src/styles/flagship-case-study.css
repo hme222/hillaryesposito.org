@@ -157,7 +157,7 @@
   border-radius: 0;
   background: transparent;
   color: inherit;
-  font: 700 var(--fs-small)/1.2 var(--label);
+  font: 600 var(--fs-small)/1.2 var(--label);
   letter-spacing: .035em;
   cursor: pointer;
 }
@@ -191,7 +191,7 @@
 }
 .fp-receipt__queue .msk-dashboard-status,
 .fp-receipt__queue .msk-dashboard-action { transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease; }
-.fp-receipt__stepLine { margin: .9rem 0 0; font: 700 var(--fs-small)/1.3 var(--label); letter-spacing: .06em; color: color-mix(in srgb, var(--ink-on-dark) 82%, transparent); }
+.fp-receipt__stepLine { margin: .9rem 0 0; font: 600 var(--fs-small)/1.3 var(--label); letter-spacing: .06em; color: color-mix(in srgb, var(--ink-on-dark) 82%, transparent); }
 .fp-receipt__boundary { position: absolute; margin: 0; font: var(--fs-small)/1.3 var(--label); letter-spacing: .04em; }
 .fp-receipt__boundary { left: 0; bottom: 0; color: color-mix(in srgb, var(--ink-on-dark) 62%, transparent); }
 
@@ -519,7 +519,7 @@
 .fp-redesigns__wrong { margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--hair);
   font-size: var(--fs-small); line-height: 1.6; color: var(--ink-2); }
 .fp-redesigns__wrong b { display: block; font: var(--fs-small)/1.2 var(--label); letter-spacing: .1em;
-  text-transform: uppercase; color: var(--coral); margin-bottom: .4rem; }
+  text-transform: uppercase; color: var(--ink); margin-bottom: .4rem; } /* a label, so ink (red marks only what changed) */
 
 /* Logistics has one primary intervention and two supporting service moves. */
 .fp-redesigns--logistics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -541,7 +541,7 @@
 .fp-constraintAnnotations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem 1.6rem; margin: 2rem 0 0; border-top: 1px solid var(--hair); }
 .fp-constraintAnnotations > div { padding: 1rem 0 0 .9rem; border-left: 2px solid color-mix(in srgb, var(--green) 55%, transparent); }
-.fp-constraintAnnotations dt { font: 700 var(--fs-small)/1.35 var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.fp-constraintAnnotations dt { font: 600 var(--fs-small)/1.35 var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
 .fp-constraintAnnotations dd { margin: .4rem 0 0; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.45; }
 @media (max-width: 700px) { .fp-constraintAnnotations { grid-template-columns: 1fr; } }
 
@@ -649,7 +649,7 @@
   left: max(var(--sp-gutter), calc((100% - 1080px) / 2 + var(--sp-gutter)));
   max-width: 44ch;
   transform: translateY(-50%);
-  font: 700 var(--fs-small)/1.25 var(--label);
+  font: 600 var(--fs-small)/1.25 var(--label);
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -802,15 +802,15 @@
 .fp-findings { display: grid; gap: 0; max-width: 760px; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: finding; }
 .fp-findings li { position: relative; padding: 1.1rem 0 1.1rem 2.6rem; border-top: 1px solid var(--hair); counter-increment: finding; }
 .fp-findings li::before { content: counter(finding, decimal-leading-zero); position: absolute; left: 0; top: 1.25rem;
-  font: 700 var(--fs-small)/1.2 var(--label); letter-spacing: .1em; color: var(--ink); }
+  font: 600 var(--fs-small)/1.2 var(--label); letter-spacing: .1em; color: var(--ink); }
 .fp-findings h3 { margin: 0; font-size: var(--fs-body); }
 .fp-findings p { margin: .4rem 0 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
 .fp-findings .fp-findings__confidence { color: var(--ink-2); }
-.fp-findings__confidence span { font: 700 var(--fs-small)/1.25 var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.fp-findings__confidence span { font: 600 var(--fs-small)/1.25 var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .fp-pretotypes { display: grid; gap: .75rem; max-width: 760px; margin: 2rem 0 0; padding: 0; list-style: none; }
 .fp-pretotypes li { display: grid; grid-template-columns: 2.2rem minmax(0,1fr); gap: .9rem; padding: 1rem 1.1rem;
   border: 1px solid var(--hair); border-radius: var(--r-plate); background: var(--paper); }
-.fp-pretotypes li > span { font: 700 var(--fs-small)/1.6 var(--label); letter-spacing: .08em; color: var(--ink); }
+.fp-pretotypes li > span { font: 600 var(--fs-small)/1.6 var(--label); letter-spacing: .08em; color: var(--ink); }
 .fp-pretotypes h3 { margin: 0; font-size: var(--fs-body); }
 .fp-pretotypes p { margin: .35rem 0 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
 .fp-pretotypeNote { max-width: 62ch; margin: 1rem 0 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
@@ -870,10 +870,10 @@
 /* ---------- Confidence map (UX Woman) ---------- */
 .fp-confidence { margin: 2rem 0 0; max-width: 980px; overflow-x: auto; }
 .fp-confidence table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.4; }
-.fp-confidence caption { text-align: left; padding: 0 0 .8rem; font-weight: 700; color: var(--ink); }
+.fp-confidence caption { text-align: left; padding: 0 0 .8rem; font-weight: 600; color: var(--ink); }
 .fp-confidence thead th { text-align: left; padding: .6rem .9rem .6rem 0; font-size: var(--fs-small); font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--ink); }
 .fp-confidence tbody th, .fp-confidence tbody td { text-align: left; vertical-align: top; padding: 1rem .9rem 1rem 0; border-bottom: 1px solid var(--hair); font-weight: 400; }
-.fp-confidence tbody th { font-weight: 700; color: var(--ink); width: 28%; }
+.fp-confidence tbody th { font-weight: 600; color: var(--ink); width: 28%; }
 .fp-confidence__cell { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; }
 .fp-confidence__bar { display: inline-flex; gap: 3px; margin-top: .35rem; }
 .fp-confidence__bar i { display: block; width: 14px; height: 8px; background: transparent; border: 1px solid var(--ink); }
@@ -893,10 +893,12 @@
 .fp-statusBoard table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
 .fp-statusBoard thead th { text-align: left; padding: .5rem .8rem .5rem 0; font-size: var(--fs-small); font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--ink); }
 .fp-statusBoard tbody th, .fp-statusBoard tbody td { text-align: left; padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--hair); font-weight: 400; }
-.fp-statusBoard tbody th { font-weight: 700; width: 34%; }
-.fp-statusBoard__mark { display: inline-block; width: 1.3rem; font-weight: 800; color: var(--muted); }
-.fp-statusBoard tr.is-alert td { font-weight: 700; color: var(--coral-text); }
-.fp-statusBoard tr.is-alert .fp-statusBoard__mark { color: var(--coral-text); }
+.fp-statusBoard tbody th { font-weight: 600; width: 34%; }
+.fp-statusBoard__mark { display: inline-block; width: 1.3rem; font-weight: 600; color: var(--muted); }
+/* Low and out-of-supply rows are a status, not a change: ink, bold, with the
+   "!" mark carrying the alert (craft pass, 2026-12-16: red only marks what changed). */
+.fp-statusBoard tr.is-alert td { font-weight: 600; color: var(--ink); }
+.fp-statusBoard tr.is-alert .fp-statusBoard__mark { color: var(--ink); }
 
 /* ---------- Build gates (UX Woman) ---------- */
 .fp-gates { max-width: 760px; margin: 0; }
@@ -904,9 +906,9 @@
 .fp-gates__intro { margin: .7rem 0 0; max-width: 56ch; color: var(--ink-2); line-height: 1.5; }
 .fp-gates__list { margin: 1.4rem 0 0; padding: 0; list-style: none; counter-reset: gate; border-top: 2px solid var(--ink); }
 .fp-gates__list li { counter-increment: gate; display: grid; grid-template-columns: 2.2rem 1fr auto; gap: .4rem 1rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid var(--hair); }
-.fp-gates__list li::before { content: counter(gate); font-weight: 800; color: var(--muted); }
+.fp-gates__list li::before { content: counter(gate); font-weight: 600; color: var(--muted); }
 .fp-gates__text { line-height: 1.45; }
-.fp-gates__status { white-space: nowrap; font-weight: 700; font-size: var(--fs-small); color: var(--ink); }
+.fp-gates__status { white-space: nowrap; font-weight: 600; font-size: var(--fs-small); color: var(--ink); }
 .fp-gates__mark { margin-right: .4em; color: var(--muted); }
 @media (max-width: 640px) { .fp-gates__list li { grid-template-columns: 2.2rem 1fr; } .fp-gates__status { grid-column: 2; } }
 
@@ -916,12 +918,13 @@
 .fp-letterStats dt { color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
 .fp-letterStats dd { margin: .4rem 0 0; color: var(--ink-2); font-size: var(--fs-body); line-height: 1.45; }
 .fp-letterStats dd b { display: block; margin-bottom: .25rem; color: var(--ink); font-family: var(--shell-display); font-size: var(--fs-large); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
-.fp-letterStats > div:last-child dd b { color: var(--coral-text, var(--coral)); }
+/* The last figure (18,164) was coral; it is a count, not something the work
+   changed, so it stays ink like the first (craft pass, 2026-12-16). */
 .fp-letterStats__note { margin: 1rem 0 0; color: var(--muted); font-size: var(--fs-small); }
 
 .fp-themes { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.5rem; counter-reset: theme; }
 .fp-themes li { padding: 1.1rem 0; border-top: 1px solid var(--hair); counter-increment: theme; }
-.fp-themes li::before { content: counter(theme); display: block; color: var(--muted); font-weight: 700; font-size: var(--fs-small); }
+.fp-themes li::before { content: counter(theme); display: block; color: var(--muted); font-weight: 600; font-size: var(--fs-small); }
 .fp-themes h3 { margin: .3rem 0 0; font-size: var(--fs-body); line-height: 1.25; }
 .fp-themes p { margin: .35rem 0 0; color: var(--ink-2); font-size: var(--fs-body); line-height: 1.45; }
 .fp-themes__tag { display: inline-block; margin-top: .55rem; color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
@@ -946,6 +949,12 @@
 .fp-guideWireframes { margin: 1.25rem 0; }
 .fp-guideWireframes img { display: block; width: 100%; height: auto; border: 1px solid var(--hair); }
 .fp-guideWireframes figcaption { margin-top: .5rem; color: var(--muted); font-size: var(--fs-small); }
+
+/* Two across between phone and laptop: at three across the 24px theme titles
+   had about 220px and "A missing exemption" left "exemption" alone (2026-12-16). */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .fp-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 760px) {
   .fp-letterStats, .fp-hypotheses { grid-template-columns: minmax(0, 1fr); }
@@ -1012,7 +1021,7 @@
   background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 .flagship-page .fp-blueprint__key > div { padding-top: .75rem; border-top: 2px solid var(--ink); }
-.flagship-page .fp-blueprint__key dt { color: var(--ink); font-weight: 700; margin-bottom: .45rem; }
+.flagship-page .fp-blueprint__key dt { color: var(--ink); font-weight: 600; margin-bottom: .45rem; }
 .flagship-page .fp-blueprint__key dd { color: var(--ink); }
 .dark-mode .flagship-page .fp-blueprint__key dt { color: var(--ink); }
 
@@ -1040,17 +1049,19 @@
 .flagship-page--msk .fp-journeyFrame--story .msk-journey { padding: 0; }
 .flagship-page--msk .fp-journeyFrame--story .msk-journey__track { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 .flagship-page--msk .fp-journeyFrame--story .msk-journey__track li {
-  grid-template-columns: 1.5rem 44px minmax(0, 1fr); grid-template-rows: auto auto;
+  grid-template-columns: 1.5rem 44px minmax(0, 1fr); grid-template-rows: auto auto auto;
   justify-items: start; align-items: center; column-gap: .75rem; row-gap: .1rem; text-align: left;
   padding: .7rem 1rem .7rem .75rem; border-color: color-mix(in srgb, var(--ink) 28%, transparent); border-radius: var(--r-plate);
   background: var(--paper);
 }
 .flagship-page--msk .fp-journeyFrame--story .msk-journey__n {
-  position: static; grid-column: 1; grid-row: 1 / span 2; font-weight: 700; color: var(--ink);
+  position: static; grid-column: 1; grid-row: 1 / span 3; font-weight: 600; color: var(--ink);
 }
-.flagship-page--msk .fp-journeyFrame--story .msk-journey__icon { grid-column: 2; grid-row: 1 / span 2; }
-.flagship-page--msk .fp-journeyFrame--story .msk-journey__track li > b { grid-column: 3; align-self: end; }
-.flagship-page--msk .fp-journeyFrame--story .msk-journey__track li > span:last-child { grid-column: 3; align-self: start; }
+.flagship-page--msk .fp-journeyFrame--story .msk-journey__icon { grid-column: 2; grid-row: 1 / span 3; }
+/* Row 1 holds the Replaced/New tag when a step has one. */
+.flagship-page--msk .fp-journeyFrame--story .msk-journey__tag { grid-column: 3; grid-row: 1; }
+.flagship-page--msk .fp-journeyFrame--story .msk-journey__track li > b { grid-column: 3; grid-row: 2; align-self: end; }
+.flagship-page--msk .fp-journeyFrame--story .msk-journey__track li > span:last-child { grid-column: 3; grid-row: 3; align-self: start; }
 @media (max-width: 900px) {
   .flagship-page--msk .rp-decisionStory__panel { grid-template-columns: minmax(0, 1fr); }
   .flagship-page--msk .rp-decisionStory__steps li:first-child { padding-top: .9rem; }
@@ -1093,7 +1104,7 @@
   border-width: 0; border-top-width: 0; border-radius: 0; background: none;
 }
 .flagship-page--msk #msk-sustainment .rp-note__k {
-  margin: 0; font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 700;
+  margin: 0; font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 600;
   letter-spacing: 0; text-transform: none; color: var(--ink);
 }
 .flagship-page--msk #msk-sustainment .rp-note p:not(.rp-note__k) { color: var(--ink-2); line-height: 1.55; }
@@ -1103,14 +1114,14 @@
   padding: .55rem 0; border-left: 0;
 }
 .flagship-page--msk #msk-sustainment .fp-survived li + li { border-top: 1px dashed var(--disc-rule); }
-.flagship-page--msk #msk-sustainment .fp-survived b { font-size: var(--fs-small); font-weight: 700; color: var(--ink); }
+.flagship-page--msk #msk-sustainment .fp-survived b { font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
 .flagship-page--msk #msk-sustainment .fp-survived span { margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
 .flagship-page--msk #msk-sustainment .fp-proofLink {
   display: grid; grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr); align-items: center; gap: .25rem 1.5rem;
   max-width: none; min-height: 64px; border: 0; border-top: 1px solid var(--disc-rule); border-radius: 0 0 var(--r-plate) var(--r-plate);
 }
 .flagship-page--msk #msk-sustainment .fp-proofLink span:first-child {
-  font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink);
+  font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink);
 }
 .flagship-page--msk #msk-sustainment .fp-proofLink b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 @media (hover: hover) {
@@ -1198,7 +1209,7 @@
 }
 .flagship-page .fp-blueprint__key > div { padding: 0; border: 0; }
 .flagship-page .fp-blueprint__key dt {
-  margin-bottom: .2rem; font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 700;
+  margin-bottom: .2rem; font-family: var(--shell-sans); font-size: var(--fs-small); font-weight: 600;
   letter-spacing: 0; text-transform: none; color: var(--ink);
 }
 .flagship-page .fp-blueprint__key dd { font-style: italic; line-height: 1.7; color: var(--muted); }

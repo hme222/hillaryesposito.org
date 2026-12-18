@@ -23,6 +23,13 @@
   --fs-body: 18px;
   --fs-large: 36px;
   --fs-hero: 120px;
+  /* Heading ladder (craft pass, 2026-12-16): H1 > H2 > minor heading > body.
+     --fs-h1 is the page title on case studies and About: 56px on desktop,
+     fluid down to 32px on a 320px phone so it still outranks the phone H2
+     (--fs-large, 28px). --fs-sub is the step between H2 and body for H3s:
+     card, step, rule and work-row headings. */
+  --fs-h1: clamp(32px, calc(20px + 3.2vw), 56px);
+  --fs-sub: 24px;
 
   /* Spacing scale.
      The system had 52 distinct clamp() values for padding, margin, gap, and
@@ -339,7 +346,7 @@ main.riso-page:not(.riso-home),
   font-family: var(--shell-sans);
   max-width: 24ch;
   font-size: var(--fs-large);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -.025em;
 }
 .site-footer__column a,
@@ -641,3 +648,19 @@ html[lang="es"] .riso-home .rp-h1Fit { --h1-w100: 1116; }
 /* Browsers shrink <small>, <sub> and <sup> on their own; keep them on the three sizes. */
 small { font-size: var(--fs-small); }
 sub, sup { font-size: inherit; }
+
+/* Two weights per family (2026-12-16, Hillary: "i only want to use 2 font
+   weights per font"): Instrument Sans 400 and 600, Bricolage Grotesque 700 and
+   800. The browser's own bold for <b>, <strong> and <th> is 700, which is not
+   an Instrument weight, so body-text bold is 600; inside a heading it follows
+   the heading's weight. The Home and About name animation (rp-nameWeight,
+   about-stage) still moves Bricolage through 400 to 800 on purpose. */
+:where(b, strong, th) { font-weight: 600; }
+:where(h1, h2, h3, h4) :where(b, strong) { font-weight: inherit; }
+/* .rp-stat__n is a display number (riso-page.css heading list), but
+   `.riso-page p` out-ranked that rule and set some in the sans at 800. */
+.riso-page .rp-stat__n { font-family: var(--shell-display); }
+/* The panel label is sans on every page; Home's heading rule pulled the h3
+   (and MSK's) into the display face there, so one label had two families. */
+body:has(.riso-home) h3.recruiter-panel__label,
+body:has(.flagship-page--msk) h3.recruiter-panel__label { font-family: var(--shell-sans) !important; }

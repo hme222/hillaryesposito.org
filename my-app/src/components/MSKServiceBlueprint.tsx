@@ -221,7 +221,7 @@ export default function MSKServiceBlueprint({ copy = MSK_COPY.en.blueprint, colu
           {/* lane labels + rules */}
           {LANE_ORDER.map((lane) => (
             <g key={lane}>
-              <Lines lines={wrap(copy.lanes[lane], 20)} x={10} cy={LANE_Y[lane] + 12} fill="currentColor" fontWeight="700" />
+              <Lines lines={wrap(copy.lanes[lane], 20)} x={10} cy={LANE_Y[lane] + 12} fill="currentColor" fontWeight="600" />
               <text x="10" y={LANE_Y[lane] + 12 + (wrap(copy.lanes[lane], 20).length + 0.5) * LINE} fontSize={TYPE} fill="currentColor" fillOpacity="0.8">
                 {copy.laneSubs[lane]}
               </text>

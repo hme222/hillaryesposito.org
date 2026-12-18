@@ -408,7 +408,7 @@ def build_resume(output_path, variant="portfolio"):
     section(story, styles, "Education and Credentials")
     story.append(
         Paragraph(
-            "<b>Education:</b> Master of Healthcare Administration, with honors, Rutgers University; "
+            "<b>Education:</b> MS in Human Factors in Information Design, Bentley University (starts January 2027, expected May 2028); Master of Healthcare Administration, with honors, Rutgers University; "
             "Bachelor of Science, Public Health, Rutgers University; Associate of Science, Valley Forge Military College<br/>"
             "<b>Credentials:</b> Google UX Design Certificate; Lean Six Sigma Green Belt, Purdue; UX, Data Analytics "
             "and Software Engineering Bootcamps, Noble Desktop",

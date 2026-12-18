@@ -8,7 +8,7 @@
 .msk-journey__tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .msk-journey__tabs button:focus-visible, .msk-journey__walk:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .msk-journey__count { margin: 0; display: grid; text-align: right; line-height: 1.2; }
-.msk-journey__count b { font-family: var(--display); font-size: var(--fs-body); }
+.msk-journey__count b { font-family: var(--display); font-size: var(--fs-body); font-weight: 700; }
 .msk-journey__count span { color: var(--ink-2); font-size: var(--fs-small); }
 .msk-journey--before .msk-journey__count b { color: var(--coral-text, var(--coral)); }
 .msk-journey--after .msk-journey__count b { color: var(--green); }
@@ -19,11 +19,13 @@
 .msk-journey__track li > b { font-size: var(--fs-small); line-height: 1.2; }
 .msk-journey__track li > span:last-child { color: var(--ink-2); font-size: var(--fs-small); line-height: 1.3; }
 .msk-journey__icon { color: var(--ink); }
-.msk-journey--before .msk-journey__track li:nth-child(3) .msk-journey__icon,
-.msk-journey--before .msk-journey__track li:nth-child(4) .msk-journey__icon,
-.msk-journey--before .msk-journey__track li:nth-child(5) .msk-journey__icon { color: var(--coral-text, var(--coral)); }
-.msk-journey--after .msk-journey__track li:nth-child(3) .msk-journey__icon,
-.msk-journey--after .msk-journey__track li:nth-child(4) .msk-journey__icon { color: var(--green); }
+/* The changed steps come from the data (MSKJourney's `change`), not position,
+   and carry a text tag so the change does not rest on color alone. */
+.msk-journey__track li.is-replaced .msk-journey__icon { color: var(--coral-text, var(--coral)); }
+.msk-journey__track li.is-new .msk-journey__icon { color: var(--green); }
+.msk-journey__tag { font-family: var(--sans); font-size: var(--fs-small); font-weight: 600; line-height: 1.2; }
+.msk-journey__tag--replaced { color: var(--coral-text, var(--coral)); }
+.msk-journey__tag--new { color: var(--green); }
 .msk-journey__n { position: absolute; top: .45rem; left: .55rem; font-family: var(--label); font-size: var(--fs-small); color: var(--muted); }
 .msk-journey__rider { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); height: 32px; }
 .msk-journey__track li.is-here { border-color: var(--ink); background: color-mix(in srgb, var(--green) 9%, var(--paper)); transform: translateY(-3px); }
@@ -31,7 +33,7 @@
 .msk-journey__mascot { display: block; animation: msk-journey-hop .5s ease-out; }
 @keyframes msk-journey-hop { 0% { transform: translateY(8px) scale(.9); } 60% { transform: translateY(-4px); } 100% { transform: none; } }
 .msk-journey__foot { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; }
-.msk-journey__walk { min-height: 44px; padding: 0 1.2rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.msk-journey__walk { min-height: 44px; padding: 0 1.2rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .msk-journey__walk:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
 .msk-journey__walk:disabled { opacity: .6; cursor: default; }
 .msk-journey figcaption { color: var(--ink-2); font-size: var(--fs-small); flex: 1 1 14rem; }

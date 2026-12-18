@@ -36,9 +36,9 @@ const en = {
   "footer.connect": "Contact",
   "footer.email": "Email",
   "footer.githubAria": "GitHub profile (opens in new tab)",
-  "footer.availability": "Open to UX, product design and research roles in healthcare and consumer products",
+  "footer.availability": "Open to part-time UX, product design and research work in healthcare and consumer products",
   "notFound.eyebrow": "404 · Page not found",
-  "notFound.title": "This page wandered off.",
+  "notFound.title": "This page is off the map.",
   "notFound.body": "The link may be outdated, but the work is still here. Return to the portfolio or browse the selected work.",
   "notFound.home": "Return home",
   "notFound.work": "See the selected work →",
@@ -77,12 +77,12 @@ const en = {
   "nav.settingsAria": "Settings: theme and language",
 
   // ── Home: hero ──
-  "home.status": "Open to work",
+  "home.status": "Open to part-time work",
   // Hero is about Hillary, not a project (portfolio feedback, 2026-11-12):
   // what she is and where she works, with no case-study detail.
   "home.riso.heroTitle": "UX designer and researcher for\u00a0healthcare and internal\u00a0tools.",
   "home.riso.heroLead":
-    "Six years in cancer center operations, 13+ in the Army. I’m bilingual in English and Spanish.",
+    "Six years in cancer center operations, 13+ in the Army. In January 2027 I start an MS in Human Factors in Information Design at Bentley. I’m bilingual in English and Spanish.",
   "home.riso.primaryWork": "Review the MSK case study",
   "home.riso.workTitle": "Selected work.",
   "home.riso.workLinkSuffix": "case study",
@@ -95,7 +95,7 @@ const en = {
   "home.riso.logisticsDesc":
     "I planned and tracked a warehouse move that cut the wait for medical supplies from 1–2 months to 1–2 weeks. Then I set up shared order tracking.",
   "home.riso.uxwomanDesc":
-    "I interviewed six clinic and insurer staff. A review of public rules led me to one sample New York Medicaid letter and a guide based on it. Reader testing is still ahead.",
+    "Four of six clinic and insurer staff described a request that waited on another team or got lost. I designed a status sheet concept for staff and planned two tests. Nothing is tested yet.",
   "home.riso.knowunityDesc":
     "Students explain a term out loud, and the app quotes their own words back to show they know it. I was selected for the sprint and worked alone from Knowunity’s brief and design kit. The voice check is faked in the prototype and never shipped.",
   "home.riso.groveAlt": "FloraGrove daily care screen showing one clear plant-care task and overdue plants first",
@@ -162,12 +162,12 @@ const en = {
   "home.proj.grove.subtitle": "Pre-launch prototype · Phase 2 of 3",
   "home.proj.msk.subtitle": "Memorial Sloan Kettering Cancer Center",
   "home.proj.logistics.subtitle": "U.S. Army · Seven aid stations",
-  "home.proj.uxwoman.subtitle": "UX Woman · Six staff interviews · Untested guide",
+  "home.proj.uxwoman.subtitle": "UX Woman · Six staff interviews · Untested concept",
   "home.proj.knowunity.subtitle": "Knowunity · Yummy Labs AI Design Sprint",
   "home.proj.grove.title": "Product design and research for FloraGrove, a pre-\u2060launch plant-care\u00a0app",
   "home.proj.msk.title": "Service design project for Memorial Sloan Kettering Cancer\u00a0Center",
   "home.proj.logistics.title": "Service design for U.S.\u00a0Army medical supply, cutting resupply from months to\u00a0weeks",
-  "home.proj.uxwoman.title": "A guide for one New York Medicaid letter",
+  "home.proj.uxwoman.title": "Who owns the next step on a request?",
   "home.proj.hackathon.title": "A transit planner that shows whether the trip home is accessible",
   "home.proj.hackathon.subtitle": "New York Public Library hackathon · with Jacqueline Gordon",
   "home.riso.hackathonDesc": "Using public data from New York’s subway system, we found eight platforms that are accessible in one direction only. That puts the trip back at risk on 22,937 of 77,236 scheduled trips. Jacqueline led the accessibility features; I led the product plan and data logic.",
@@ -239,9 +239,9 @@ const es: Partial<Record<StringKey, string>> = {
   "footer.connect": "Contacto",
   "footer.email": "Correo",
   "footer.githubAria": "Perfil de GitHub (se abre en una pestaña nueva)",
-  "footer.availability": "Abierta a roles de UX, diseño de producto e investigación en salud y productos de consumo",
+  "footer.availability": "Abierta a trabajo a tiempo parcial en UX, diseño de producto e investigación en salud y productos de consumo",
   "notFound.eyebrow": "404 · Página no encontrada",
-  "notFound.title": "Esta página se\u00a0desvió.",
+  "notFound.title": "Esta página quedó fuera del\u00a0mapa.",
   "notFound.body": "Puede que el enlace esté desactualizado, pero el trabajo sigue aquí. Vuelva al portafolio o explore el trabajo seleccionado.",
   "notFound.home": "Volver al inicio",
   "notFound.work": "Ver el trabajo seleccionado →",
@@ -275,10 +275,10 @@ const es: Partial<Record<StringKey, string>> = {
   "nav.settingsAria": "Ajustes: tema e idioma",
 
   // ── Home: hero ──
-  "home.status": "Disponible para trabajar",
+  "home.status": "Disponible a tiempo parcial",
   "home.riso.heroTitle": "Diseñadora UX e investigadora para herramientas\u00a0de\u00a0salud y de uso\u00a0interno.",
   "home.riso.heroLead":
-    "Seis años en operaciones de un centro oncológico, más de 13 en el Ejército. Soy bilingüe en inglés y español.",
+    "Seis años en operaciones de un centro oncológico, más de 13 en el Ejército. En enero de 2027 empiezo el MS in Human Factors in Information Design en Bentley. Soy bilingüe en inglés y español.",
   // The panel itself stays English-only (lang="en") - the ES link says so,
   // the same way ask.ninetySecondLink does below.
   "home.riso.recruiterTourLink": "Abrir el recorrido de 90 segundos (en inglés)",
@@ -294,7 +294,7 @@ const es: Partial<Record<StringKey, string>> = {
   "home.riso.logisticsDesc":
     "Planifiqué y seguí el traslado de un almacén que redujo la espera de suministros médicos de 1–2 meses a 1–2 semanas. Luego armé un seguimiento compartido de pedidos.",
   "home.riso.uxwomanDesc":
-    "Entrevisté a seis personas de clínicas y aseguradoras. Al revisar las reglas públicas, llegué a una carta de muestra de Medicaid de Nueva York e hice una guía basada en ella. Queda pendiente probarla con lectores.",
+    "Cuatro de seis personas de clínicas y aseguradoras describieron una solicitud que esperó a otro equipo o se perdió. Diseñé el concepto de una hoja de estado para el personal y planifiqué dos pruebas. Todavía no se ha probado nada.",
   "home.riso.knowunityDesc":
     "Los estudiantes explican un término en voz alta, y la app les cita sus propias palabras para mostrar que lo saben. Me seleccionaron para el sprint y trabajé sola con el encargo y el kit de diseño de Knowunity. La revisión por voz está simulada en el prototipo y nunca se lanzó.",
   "home.riso.groveAlt": "Pantalla de cuidado diario de FloraGrove con una tarea clara y las plantas atrasadas primero",
@@ -360,7 +360,7 @@ const es: Partial<Record<StringKey, string>> = {
   "home.proj.grove.subtitle": "Prototipo previo al lanzamiento · Fase 2 de 3",
   "home.proj.msk.subtitle": "Memorial Sloan Kettering Cancer Center",
   "home.proj.logistics.subtitle": "Ejército de EE. UU. · Siete estaciones de ayuda",
-  "home.proj.uxwoman.subtitle": "UX Woman · Seis entrevistas con personal · Guía sin probar",
+  "home.proj.uxwoman.subtitle": "UX Woman · Seis entrevistas con personal · Concepto sin probar",
   "home.proj.knowunity.subtitle": "Knowunity · Yummy Labs AI Design Sprint",
   // Titles are project labels (2026-11-19). A no-break space before the last
   // word keeps it from sitting alone on the final line.
@@ -368,7 +368,7 @@ const es: Partial<Record<StringKey, string>> = {
   "home.proj.msk.title": "Proyecto de diseño de servicios para Memorial Sloan\u00a0Kettering Cancer\u00a0Center",
   // Same wording as the Spanish case-study title.
   "home.proj.logistics.title": "Diseño de servicios para el suministro médico del Ejército de EE.\u00a0UU., con reabastecimiento de 1–2 meses a 1–2\u00a0semanas",
-  "home.proj.uxwoman.title": "Una guía para una carta de Medicaid de Nueva York",
+  "home.proj.uxwoman.title": "¿Quién se encarga del siguiente paso de una solicitud?",
   "home.proj.hackathon.title": "Un planificador de transporte que muestra si el viaje de regreso es accesible",
   "home.proj.hackathon.subtitle": "Hackathon de la Biblioteca Pública de Nueva York · con Jacqueline Gordon",
   "home.riso.hackathonDesc": "Con datos públicos del metro de Nueva York, encontramos ocho andenes que son accesibles en una sola dirección. Eso pone en riesgo el viaje de regreso en 22,937 de 77,236 viajes programados. Jacqueline dirigió las funciones de accesibilidad; yo dirigí el plan de producto y la lógica de datos.",

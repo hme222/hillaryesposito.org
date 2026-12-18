@@ -632,10 +632,10 @@
   {
    "id": "en:about-contact:0",
    "lang": "en",
-   "text": "Open to roles and freelance.",
+   "text": "Open to part-time work.",
    "source": {
     "type": "page",
-    "label": "Recruiter panel · Open to roles and freelance",
+    "label": "Recruiter panel · Open to part-time work",
     "url": "/about/"
    },
    "batch": 4
@@ -654,7 +654,7 @@
   {
    "id": "en:resume-summary:1",
    "lang": "en",
-   "text": "At Memorial Sloan Kettering, a workflow redesign I initiated later contributed inside a larger initiative to a 20% organization-wide electronic medical record cost reduction.",
+   "text": "At Memorial Sloan Kettering, I initiated a workflow redesign. Printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to this filing workflow.",
    "source": {
     "type": "resume",
     "label": "Résumé · Professional summary",
@@ -753,7 +753,7 @@
   {
    "id": "en:resume-msk-admin:0",
    "lang": "en",
-   "text": "Mapped a paper-to-digital EMR workflow across four departments and presented the redesign. MSK implemented it two roles later inside a broader initiative that reduced organization-wide EMR costs by 20%.",
+   "text": "Mapped a paper-to-digital EMR workflow across four departments and presented the redesign. MSK built a version of it one role later. Printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to this filing workflow.",
    "source": {
     "type": "resume",
     "label": "Résumé · Administrative Assistant / Office Coordinator · Memorial Sloan Kettering Cancer Center (New York, NY · 2018–2022)",
@@ -797,7 +797,7 @@
   {
    "id": "en:resume-education:0",
    "lang": "en",
-   "text": "Education: Master of Healthcare Administration, with honors, Rutgers University; Bachelor of Science, Public Health, Rutgers University; Associate of Science, Valley Forge Military College",
+   "text": "Education: MS in Human Factors in Information Design, Bentley University (starts January 2027, expected May 2028); Master of Healthcare Administration, with honors, Rutgers University; Bachelor of Science, Public Health, Rutgers University; Associate of Science, Valley Forge Military College",
    "source": {
     "type": "resume",
     "label": "Résumé · Education and credentials",
@@ -819,7 +819,7 @@
   {
    "id": "en:resume-contact:0",
    "lang": "en",
-   "text": "New York City · espositohillary@gmail.com · hillaryesposito.org · linkedin.com/in/hillaryesposito",
+   "text": "New York City · espositohillary@gmail.com · www.hillaryesposito.com · linkedin.com/in/hillaryesposito",
    "source": {
     "type": "resume",
     "label": "Résumé · Contact",

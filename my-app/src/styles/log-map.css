@@ -9,7 +9,7 @@
 .log-map__tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .log-map__tabs button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .log-map__count { margin: 0; display: grid; text-align: right; line-height: 1.2; }
-.log-map__count b { font-family: var(--display); font-size: var(--fs-body); }
+.log-map__count b { font-family: var(--display); font-size: var(--fs-body); font-weight: 700; }
 .log-map__count span { color: var(--ink-2); font-size: var(--fs-small); }
 .log-map--before .log-map__count b { color: var(--coral-text, var(--coral)); }
 .log-map--after .log-map__count b { color: var(--green); }
@@ -19,7 +19,7 @@
 .log-map--before .log-map__route { stroke: var(--coral); stroke-dasharray: 6 6; }
 .log-map--after .log-map__route { stroke: var(--green); }
 .log-map__station circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
-.log-map__station path { stroke: var(--coral); stroke-width: 2.6; stroke-linecap: round; }
+.log-map__station path { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; } /* a station marker in both views, not a change: ink */
 .log-map__depot rect { fill: var(--ink); }
 .log-map__depot path { fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .log-map__ghost circle { fill: none; stroke: color-mix(in srgb, var(--ink) 40%, transparent); stroke-width: 1.6; stroke-dasharray: 3 4; }

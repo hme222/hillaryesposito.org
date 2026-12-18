@@ -129,7 +129,7 @@
 .ask-dialog__title {
   margin: 0;
   font-family: var(--sans);
-  font-weight: 800;
+  font-weight: 600;
   font-size: var(--fs-body);
   line-height: 1.1;
   letter-spacing: -0.015em;
@@ -239,7 +239,7 @@
   margin: 0;
   font-family: var(--label);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--coral-text);
@@ -351,7 +351,7 @@
 .ask-result__title {
   margin: 0.25rem 0 0;
   font-family: var(--sans);
-  font-weight: 800;
+  font-weight: 600;
   font-size: var(--fs-body);
   line-height: 1.25;
   color: var(--ink);
@@ -394,7 +394,7 @@
   min-height: 44px;
   font-family: var(--label);
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--coral-text);
@@ -446,7 +446,7 @@ span.ask-source__label {
   align-items: center;
   min-height: 44px;
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
   word-break: break-all;

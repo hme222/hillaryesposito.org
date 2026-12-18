@@ -76,7 +76,7 @@ export default function RecruiterPanel() {
           <section className="recruiter-panel__section recruiter-panel__vitals">
             <div className="recruiter-panel__vitals-grid">
               <span>Enterprise workflows · service design · research</span>
-              <span>Open to roles and freelance</span>
+              <span>Open to part-time work</span>
             </div>
           </section>
 
