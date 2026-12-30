@@ -159,7 +159,7 @@ export const MSK_ES: SpanishCaseStudyData = {
       bullets: [
         "01 · Coordinadora de oficina: dónde se atascaba la gente. En este puesto terminé el Lean Six Sigma Green Belt (Purdue) y la Maestría en Administración de Salud (Rutgers), mientras llevaba el papeleo de una clínica. El Green Belt es un certificado para mejorar cómo se hace el trabajo. Así vi una tarea de archivo pasar por cuatro áreas.",
         "02 · Asistente administrativa: cómo escribir para quien hace la tarea. No hay certificado para esto.",
-        "03 · Facilitadora de capacitación: la autoridad para rediseñarlo. Enseñé los sistemas del hospital, HIPAA (la ley de privacidad del paciente) y los cursos de cumplimiento. Para enseñar bien el sistema, anoté lo que el personal hacía de verdad, no lo que decía la política. La diferencia entre las dos cosas es donde está el trabajo de diseño.",
+        "03 · Facilitadora de capacitación: la autoridad para rediseñarlo. Enseñé Epic (el software de la historia clínica) al personal nuevo de oficina antes de que el hospital lo lanzara en 2025, además de HIPAA (la ley de privacidad del paciente) y los cursos de cumplimiento. Para enseñar bien el sistema, anoté lo que el personal hacía de verdad, no lo que decía la política. La diferencia entre las dos cosas es donde está el trabajo de diseño.",
       ],
     },
     {

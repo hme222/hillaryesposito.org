@@ -433,7 +433,7 @@ const en: MskCopy = {
       {
         n: "03", role: "Training Facilitator", taught: "The authority to redesign it",
         term: "Training & Facilitation (ATD, the Association for Talent Development) · mapping how work really happens",
-        body: "I taught hospital systems, HIPAA (the patient-privacy law), and the compliance courses. To teach the system well, I wrote down what staff really did, not what the policy said. The gap between the two is where the design work is.",
+        body: "I taught new office staff Epic (the medical record software) before the hospital’s 2025 launch, along with HIPAA (the patient-privacy law) and the compliance courses. To teach the system well, I wrote down what staff really did, not what the policy said. The gap between the two is where the design work is.",
       },
     ],
     cards: [
@@ -744,7 +744,7 @@ const es: MskCopy = {
       {
         n: "03", role: "Facilitadora de capacitación", taught: "La autoridad para rediseñarlo",
         term: "Capacitación y facilitación (ATD, la Association for Talent Development) · mapear cómo se hace de verdad el trabajo",
-        body: "Enseñé los sistemas del hospital, HIPAA (la ley de privacidad del paciente) y los cursos de cumplimiento. Para enseñar bien el sistema, anoté lo que el personal hacía de verdad, no lo que decía la política. La brecha entre las dos cosas es donde está el trabajo de diseño.",
+        body: "Enseñé Epic (el software de la historia clínica) al personal nuevo de oficina antes de que el hospital lo lanzara en 2025, además de HIPAA (la ley de privacidad del paciente) y los cursos de cumplimiento. Para enseñar bien el sistema, anoté lo que el personal hacía de verdad, no lo que decía la política. La brecha entre las dos cosas es donde está el trabajo de diseño.",
       },
     ],
     cards: [

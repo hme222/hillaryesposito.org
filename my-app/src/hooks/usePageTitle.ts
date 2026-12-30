@@ -52,7 +52,8 @@ export default function usePageTitle(page?: string, enabled = true, lang: Lang =
     const canonical = isNotFound || isTaggedHome
       ? ORIGIN
       : `${ORIGIN}${path === "/" ? "" : `${path}/`}`;
-    const isPrivateRoute = path.startsWith("/lab/");
+    // /r/msk has its own content (MskLearning), so it stays out of search.
+    const isPrivateRoute = path.startsWith("/lab/") || path === "/r/msk";
 
     document.title = title;
     setMeta('meta[name="description"]', "name", "description", description);

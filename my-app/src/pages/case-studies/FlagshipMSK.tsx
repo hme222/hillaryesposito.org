@@ -44,7 +44,7 @@ const ROLE_METHODS: Record<string, { term: string; body: string }> = {
   },
   "03": {
     term: "Training & Facilitation (ATD, the Association for Talent Development) · mapping how work really happens",
-    body: "I taught hospital systems, HIPAA (the patient-privacy law), and the compliance courses. To teach the system well, I wrote down what staff really did, not what the policy said. The gap between the two is where the design work is.",
+    body: "I taught new office staff Epic (the medical record software) before the hospital’s 2025 launch, along with HIPAA (the patient-privacy law) and the compliance courses. To teach the system well, I wrote down what staff really did, not what the policy said. The gap between the two is where the design work is.",
   },
 };
 

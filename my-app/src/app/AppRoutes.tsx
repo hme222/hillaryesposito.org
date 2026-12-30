@@ -19,6 +19,8 @@ const FlagshipMSK = lazy(() => import("../pages/case-studies/FlagshipMSK"));
 const FlagshipLogistics = lazy(() => import("../pages/case-studies/FlagshipLogistics"));
 const FlagshipKnowunity = lazy(() => import("../pages/case-studies/FlagshipKnowunity"));
 const FlagshipUxWoman = lazy(() => import("../pages/case-studies/FlagshipUxWoman"));
+// One application page: hillaryesposito.com/r/msk. Other /r/ links stay copies of Home.
+const MskLearning = lazy(() => import("../pages/MskLearning"));
 
 class LazyRouteBoundary extends Component<
   { children: React.ReactNode; name: string; lang: Lang },
@@ -240,6 +242,7 @@ export default function AppRoutes() {
     <RouteAnnouncer />
     <Routes>
       <Route path="/" element={<RisoHome />} />
+      <Route path="/r/msk" element={<LazyPage name="Learning, AI literacy and adoption"><MskLearning /></LazyPage>} />
       <Route path="/r/:slug" element={<RisoHome />} />
       <Route path="/projects" element={<Navigate to="/?scrollTo=projects" replace />} />
       <Route path="/about" element={<About />} />

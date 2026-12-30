@@ -69,6 +69,24 @@ describe("AppRoutes", () => {
     container.remove();
   });
 
+  it("opens the MSK application link on the training page, kept out of search", async () => {
+    mockPath = "/r/msk";
+    window.history.pushState({}, "", "/r/msk/");
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    await act(async () => { root.render(<AppRoutes />); });
+    for (let i = 0; i < 40 && !container.querySelector("#training"); i += 1) {
+      await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    }
+    expect(container.querySelector("h1")?.textContent).toContain("use AI and new technology");
+    expect(container.textContent).toContain("Epic in class before the 2025 launch");
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toContain("noindex");
+    window.history.pushState({}, "", "/");
+    act(() => root.unmount());
+    container.remove();
+  });
+
   it("renders the UX Woman case study at /case-study/ux-woman", async () => {
     mockPath = "/case-study/ux-woman";
     container = document.createElement("div");
