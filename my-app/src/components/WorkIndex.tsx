@@ -20,13 +20,15 @@ export type WorkIndexItem = {
 
 /**
  * @status: stable
- * @purpose: An index of case studies on Home. A linked row shows the title, context, optional result and picture. A longer description appears on hover or keyboard focus. Use EvidenceField for evidence inside a case and HomeFold for a closed section. Only off-site rows show an arrow.
+ * @purpose: An index of case studies on Home. A linked row shows the title, context, optional result and picture. A longer description appears on hover or keyboard focus, or stays visible with showDescriptions. Use EvidenceField for evidence inside a case and HomeFold for a closed section. Only off-site rows show an arrow.
  */
-export default function WorkIndex({ items, label, total }: {
+export default function WorkIndex({ items, label, total, showDescriptions = false }: {
   /** Names the list for screen readers. */
   label: string;
   /** Shown above the list, such as "Five case studies". Omit for a continuation list. */
   total?: string;
+  /** Keeps the description visible on every screen for rows that have no result line. */
+  showDescriptions?: boolean;
   items: WorkIndexItem[];
 }) {
   return (
@@ -45,7 +47,7 @@ export default function WorkIndex({ items, label, total }: {
                     {item.result.lead} <strong>{item.result.outcome}</strong>
                   </span>
                 )}
-                <span className="rp-index__desc" id={descriptionId}>{item.desc}</span>
+                <span className={`rp-index__desc${showDescriptions && !item.result ? " rp-index__desc--shown" : ""}`} id={descriptionId}>{item.desc}</span>
               </span>
               {item.visual ? <span className="rp-index__visual" aria-hidden="true">{item.visual}</span> : null}
             </>

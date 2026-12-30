@@ -185,6 +185,14 @@ export default function About() {
             When I'm not home, I'm {cue(3, "running", "run")}. I've done 10 half marathons and one full.
           </p>
         )}
+        {/* The one career line (2026-12-29). The reason is Hillary's own (about-me.md, Q9);
+            the longer work stories stay off this page at her request. Spanish is a draft. */}
+        <p>
+          {t(
+            "I spent six years at Memorial Sloan Kettering and 13+ in the Army. I moved into design because I wanted to design IT better for people in general.",
+            "Pasé seis años en Memorial Sloan Kettering y más de 13 en el Ejército. Me pasé al diseño porque quería diseñar mejor la tecnología para la gente en general."
+          )}
+        </p>
         <span id="about-cue-hint" hidden>{t("Shows a photo", "Muestra una foto")}</span>
       </div>
 

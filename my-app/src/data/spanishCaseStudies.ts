@@ -143,7 +143,7 @@ export const MSK_ES: SpanishCaseStudyData = {
       body: ["Mi lectura del patrón: la capacitación de RCP (reanimación cardiopulmonar) y la de nuevos empleados estaban escritas para alguien que no era la persona que las usaba."],
       bullets: [
         "Certificación de RCP: el curso estaba escrito en lenguaje técnico y legal, así que el personal clínico no lo terminaba. Lo reescribí en lenguaje sencillo. Toda el área se certificó un mes antes de la fecha límite original.",
-        "Capacitación del nuevo personal de oficina: todos los nuevos empleados recibían el mismo curso, sin importar cuánto sabían. Adapté el programa de una a tres semanas a cada grupo, según quién estaba en la sala.",
+        "Capacitación del nuevo personal de oficina: todos los nuevos empleados recibían el mismo curso, sin importar cuánto sabían. Adapté el programa de una a tres semanas a cada grupo, según quién estaba en la sala. Empezaba cada sesión con cinco minutos de trivia. Las evaluaciones subieron en general, aunque no tengo una cifra exacta.",
       ],
     },
     {
@@ -159,7 +159,7 @@ export const MSK_ES: SpanishCaseStudyData = {
       bullets: [
         "01 · Coordinadora de oficina: dónde se atascaba la gente. En este puesto terminé el Lean Six Sigma Green Belt (Purdue) y la Maestría en Administración de Salud (Rutgers), mientras llevaba el papeleo de una clínica. El Green Belt es un certificado para mejorar cómo se hace el trabajo. Así vi una tarea de archivo pasar por cuatro áreas.",
         "02 · Asistente administrativa: cómo escribir para quien hace la tarea. No hay certificado para esto.",
-        "03 · Facilitadora de capacitación: la autoridad para rediseñarlo. Enseñé Epic (el software de la historia clínica), HIPAA (la ley de privacidad del paciente) y los cursos de cumplimiento. Para enseñar bien el sistema, anoté lo que el personal hacía de verdad, no lo que decía la política. La diferencia entre las dos cosas es donde está el trabajo de diseño.",
+        "03 · Facilitadora de capacitación: la autoridad para rediseñarlo. Enseñé los sistemas del hospital, HIPAA (la ley de privacidad del paciente) y los cursos de cumplimiento. Para enseñar bien el sistema, anoté lo que el personal hacía de verdad, no lo que decía la política. La diferencia entre las dos cosas es donde está el trabajo de diseño.",
       ],
     },
     {
@@ -183,12 +183,12 @@ export const MSK_ES: SpanishCaseStudyData = {
       eyebrow: "A cuánto sumó",
       title: "Qué cambió, y a quién le corresponde el mérito.",
       body: [
-        "Como coordinadora, impulsé la idea de archivar los mensajes del portal directo en la historia clínica en línea. Se construyó a partir de mi propuesta un puesto después. También reescribí el curso de RCP para el personal clínico que lo tomaba. Y, con el equipo de diseño, rehíce la capacitación del nuevo personal de oficina: Epic, HIPAA, cumplimiento y las habilidades sociales del puesto.",
+        "Como coordinadora, impulsé la idea de archivar los mensajes del portal directo en la historia clínica en línea. Se construyó a partir de mi propuesta un puesto después. También reescribí el curso de RCP para el personal clínico que lo tomaba. Y, con el equipo de diseño, rehíce la capacitación del nuevo personal de oficina: los sistemas del hospital, HIPAA, cumplimiento y las habilidades sociales del puesto.",
         "El 20% no se atribuye solo a la cola de archivo · los ~$1M/año son una proyección de mi propuesta, no un ahorro medido.",
       ],
       bullets: [
         "Dirigí · 1 mes antes: toda el área se certificó antes de la fecha límite original, sin la prórroga de 4 meses.",
-        "Capacité · ~2,000: nuevos empleados que capacité en Epic, HIPAA y cumplimiento. Mi estimación: grupos de unos 30, la mayoría de las semanas, durante dos años.",
+        "Capacité · ~2,000: nuevos empleados que capacité en los sistemas del hospital, HIPAA y cumplimiento. Mi estimación: grupos de unos 30, la mayoría de las semanas, durante dos años.",
         "Resultado de la iniciativa · 20%: menos costos de impresión y escaneo en 2018–2019, según mi revisión de las cifras con la persona a cargo del departamento de finanzas; no se atribuye solo a este flujo de archivo.",
         "Proyección · ~$1M/año: ahorro proyectado en papel en mi propuesta para la Feria de Mejora de Procesos, no un ahorro medido.",
       ],

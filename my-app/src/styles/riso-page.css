@@ -213,6 +213,9 @@
   /* `balance` equalises line lengths, which is precisely how the last word ends
      up alone. `pretty` optimises the last line instead. */
   .riso-page:not(.riso-home) .rp-hero .rp-h1 { text-wrap: pretty; }
+  /* "Memorial Sloan Kettering" is kept on one line and measures 11.8em, wider
+     than the plate at --fs-large below ~400px. Size the MSK title to fit it. */
+  .riso-page.flagship-page--msk .rp-hero .rp-h1 { font-size: min(var(--fs-large), calc((100vw - 4.25rem) / 12)); }
 }
 
 /* Headline that fits its plate rather than breaking out of it.
@@ -4215,6 +4218,13 @@ body .flagship-page .fp-receipt__copy > h2 + p { margin-top: var(--rp-headline-g
 .rp-fold__hint { max-height: none !important; opacity: 0; transition: opacity 150ms ease; }
 @media (hover: none), (max-width: 760px) {
   .rp-index__desc { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; box-shadow: none; opacity: 1; transform: none; }
+}
+
+/* Featured rows without a result line keep their description on screen everywhere,
+   phones included (2026-12-29): the title alone did not say what was done. */
+.rp-index__row .rp-index__desc.rp-index__desc--shown {
+  position: static; width: auto; height: auto; max-height: none; margin: .55rem 0 0; overflow: visible; clip: auto; white-space: normal;
+  opacity: 1; color: var(--ink); font-size: var(--fs-body); line-height: 1.5; transition: none;
 }
 
 /* Copy button holds one width through its Copy / Copied states. */

@@ -253,8 +253,8 @@ describe("flagship case-study accessibility", () => {
       "/case-study/msk",
       "/case-study/ux-woman",
       "/case-study/knowunity",
-      "/case-study/grove",
       "/case-study/logistics",
+      "/case-study/grove",
       "https://hme222.github.io/MTA_Accessibility_Trip_Planning/",
     ]);
     rows.forEach((row) => {
@@ -598,10 +598,9 @@ describe("flagship case-study accessibility", () => {
     const rows = Array.from(more?.querySelectorAll<HTMLAnchorElement>(".rp-index__row") ?? []);
     expect(rows.map((r) => r.getAttribute("href"))).toEqual([
       "/case-study/grove",
-      "/case-study/logistics",
       "https://hme222.github.io/MTA_Accessibility_Trip_Planning/",
     ]);
-    expect(rows[2].getAttribute("target")).toBe("_blank");
+    expect(rows[1].getAttribute("target")).toBe("_blank");
     expect(container.querySelector(".rp-dispatch, .rp-supportingLink")).toBeNull();
   });
 

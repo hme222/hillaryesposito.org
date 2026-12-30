@@ -38,8 +38,8 @@ const WORK: WorkItem[] = [
   { n: "01", titleKey: "home.proj.msk.title", subKey: "home.proj.msk.subtitle", descKey: "home.riso.mskDesc", path: "/case-study/msk" },
   { n: "02", titleKey: "home.proj.uxwoman.title", subKey: "home.proj.uxwoman.subtitle", descKey: "home.riso.uxwomanDesc", path: "/case-study/ux-woman" },
   { n: "03", titleKey: "home.proj.knowunity.title", subKey: "home.proj.knowunity.subtitle", descKey: "home.riso.knowunityDesc", path: "/case-study/knowunity" },
-  { n: "04", titleKey: "home.proj.grove.title", subKey: "home.proj.grove.subtitle", descKey: "home.riso.groveDesc", path: "/case-study/grove" },
-  { n: "05", titleKey: "home.proj.logistics.title", subKey: "home.proj.logistics.subtitle", descKey: "home.riso.logisticsDesc", path: "/case-study/logistics" },
+  { n: "04", titleKey: "home.proj.logistics.title", subKey: "home.proj.logistics.subtitle", descKey: "home.riso.logisticsDesc", path: "/case-study/logistics" },
+  { n: "05", titleKey: "home.proj.grove.title", subKey: "home.proj.grove.subtitle", descKey: "home.riso.groveDesc", path: "/case-study/grove" },
   { n: "06", titleKey: "home.proj.hackathon.title", subKey: "home.proj.hackathon.subtitle", descKey: "home.riso.hackathonDesc", path: "https://hme222.github.io/MTA_Accessibility_Trip_Planning/" },
 ];
 
@@ -193,16 +193,16 @@ export default function RisoHome() {
               {reelsPaused ? (lang === "es" ? "Reproducir pantallas" : "Play screens") : (lang === "es" ? "Pausar pantallas" : "Pause screens")}
             </button>
           </div>
-          <WorkIndex label={t("home.riso.workTitle")} items={WORK_ITEMS.slice(0, 3)} />
+          <WorkIndex label={t("home.riso.workTitle")} items={WORK_ITEMS.slice(0, 4)} showDescriptions />
           {/* Supporting work stays one click away behind a plus, in the same
-              numbered-row format as the lead three (2026-11-09). */}
+              numbered-row format as the lead four (2026-11-09; Army added 2026-12-29). */}
           <HomeFold
             id="home-more-work"
             title={t("home.index.more")}
             openLabel=""
             closeLabel=""
           >
-            <WorkIndex label={t("home.index.more")} items={WORK_ITEMS.slice(3)} />
+            <WorkIndex label={t("home.index.more")} items={WORK_ITEMS.slice(4)} />
           </HomeFold>
         </div>
       </section>

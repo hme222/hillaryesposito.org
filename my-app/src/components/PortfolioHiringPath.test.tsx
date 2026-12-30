@@ -109,8 +109,8 @@ describe("healthcare product designer hiring path", () => {
       "/case-study/msk",
       "/case-study/ux-woman",
       "/case-study/knowunity",
-      "/case-study/grove",
       "/case-study/logistics",
+      "/case-study/grove",
       "https://hme222.github.io/MTA_Accessibility_Trip_Planning/",
     ]);
     const result = container.querySelector(".rp-index__result");

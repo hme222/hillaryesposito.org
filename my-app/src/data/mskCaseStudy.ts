@@ -401,7 +401,7 @@ const en: MskCopy = {
       {
         n: "03",
         title: "Training new office staff",
-        finding: "Every new office hire learned Epic, HIPAA, the compliance courses, and the people skills of the job the same way. Some already knew the systems. Some had never opened them.",
+        finding: "Every new office hire learned hospital systems, HIPAA, the compliance courses, and the people skills of the job the same way. Some already knew the systems. Some had never opened them.",
         change: "I worked with the design team to rebuild the program. Then I adjusted it for each group, so the one-to-three-week course fit the people actually in the room.",
       },
     ],
@@ -433,7 +433,7 @@ const en: MskCopy = {
       {
         n: "03", role: "Training Facilitator", taught: "The authority to redesign it",
         term: "Training & Facilitation (ATD, the Association for Talent Development) · mapping how work really happens",
-        body: "I taught Epic (the medical record software), HIPAA (the patient-privacy law), and the compliance courses. To teach the system well, I wrote down what staff really did, not what the policy said. The gap between the two is where the design work is.",
+        body: "I taught hospital systems, HIPAA (the patient-privacy law), and the compliance courses. To teach the system well, I wrote down what staff really did, not what the policy said. The gap between the two is where the design work is.",
       },
     ],
     cards: [
@@ -493,11 +493,11 @@ const en: MskCopy = {
     kicker: "What it added up to",
     title: "The numbers, and where each comes from.",
     intro:
-      "As a coordinator, I started the push to file portal messages straight to the online chart. It was built from my pitch one job later. I also rewrote the CPR course for the clinicians taking it. And I rebuilt training for new office staff: Epic, HIPAA, compliance, and the people skills of the job.",
+      "As a coordinator, I started the push to file portal messages straight to the online chart. It was built from my pitch one job later. I also rewrote the CPR course for the clinicians taking it. And I rebuilt training for new office staff: hospital systems, HIPAA, compliance, and the people skills of the job.",
     disclaimer: "Details anonymized · hospital-wide results belong to the whole effort, not just me · the ~$1M/year is a forecast from my pitch, not measured savings",
     metrics: [
       { tag: "Led", n: "1 month", label: "early: the whole department certified before the original deadline, with no 4-month extension" },
-      { tag: "Trained", n: "~2,000", label: "new employees I trained on Epic, HIPAA, and compliance, by my estimate" },
+      { tag: "Trained", n: "~2,000", label: "new employees I trained on hospital systems, HIPAA, and compliance, by my estimate" },
       { tag: "Contributed to", n: "20%", label: "lower printing and scanning costs in 2018–2019, from my review of the numbers with the head of the finance department" },
       { tag: "Projection", n: "~$1M/year", label: "projected paper savings in my Process Improvement Fair pitch, not measured savings" },
     ],
@@ -712,7 +712,7 @@ const es: MskCopy = {
       {
         n: "03",
         title: "Capacitación del personal nuevo de oficina",
-        finding: "Cada persona nueva de oficina aprendía de la misma forma Epic, HIPAA, los cursos de cumplimiento y el trato con la gente que pide el puesto. Algunas ya conocían los sistemas. Otras nunca los habían abierto.",
+        finding: "Cada persona nueva de oficina aprendía de la misma forma los sistemas del hospital, HIPAA, los cursos de cumplimiento y el trato con la gente que pide el puesto. Algunas ya conocían los sistemas. Otras nunca los habían abierto.",
         change: "Trabajé con el equipo de diseño para reconstruir el programa. Luego lo ajusté para cada grupo, para que el curso de una a tres semanas sirviera a las personas que de verdad estaban en la sala.",
       },
     ],
@@ -744,7 +744,7 @@ const es: MskCopy = {
       {
         n: "03", role: "Facilitadora de capacitación", taught: "La autoridad para rediseñarlo",
         term: "Capacitación y facilitación (ATD, la Association for Talent Development) · mapear cómo se hace de verdad el trabajo",
-        body: "Enseñé Epic (el software de la historia clínica), HIPAA (la ley de privacidad del paciente) y los cursos de cumplimiento. Para enseñar bien el sistema, anoté lo que el personal hacía de verdad, no lo que decía la política. La brecha entre las dos cosas es donde está el trabajo de diseño.",
+        body: "Enseñé los sistemas del hospital, HIPAA (la ley de privacidad del paciente) y los cursos de cumplimiento. Para enseñar bien el sistema, anoté lo que el personal hacía de verdad, no lo que decía la política. La brecha entre las dos cosas es donde está el trabajo de diseño.",
       },
     ],
     cards: [
@@ -798,11 +798,11 @@ const es: MskCopy = {
     kicker: "A cuánto sumó",
     title: "Las cifras y de dónde viene cada una.",
     intro:
-      "Como coordinadora, impulsé que los mensajes del portal se archivaran directamente en la historia clínica en línea. Se construyó a partir de mi propuesta un trabajo después. También reescribí el curso de RCP para el personal clínico que lo tomaba. Y reconstruí la capacitación del personal nuevo de oficina: Epic, HIPAA, cumplimiento y el trato con la gente que pide el puesto.",
+      "Como coordinadora, impulsé que los mensajes del portal se archivaran directamente en la historia clínica en línea. Se construyó a partir de mi propuesta un trabajo después. También reescribí el curso de RCP para el personal clínico que lo tomaba. Y reconstruí la capacitación del personal nuevo de oficina: los sistemas del hospital, HIPAA, cumplimiento y el trato con la gente que pide el puesto.",
     disclaimer: "Detalles anonimizados · los resultados de todo el hospital son del esfuerzo completo, no solo míos · los ~$1M/año son una previsión de mi propuesta, no un ahorro medido",
     metrics: [
       { tag: "Dirigí", n: "1 mes", label: "antes: toda el área se certificó antes de la fecha límite original, sin la prórroga de 4 meses" },
-      { tag: "Capacité", n: "~2,000", label: "nuevos empleados que capacité en Epic, HIPAA y cumplimiento, según mi estimación" },
+      { tag: "Capacité", n: "~2,000", label: "nuevos empleados que capacité en los sistemas del hospital, HIPAA y cumplimiento, según mi estimación" },
       { tag: "Contribuí a", n: "20%", label: "menos costos de impresión y escaneo en 2018–2019, según mi revisión de las cifras con el jefe del departamento de finanzas" },
       { tag: "Proyección", n: "~$1M/año", label: "ahorro proyectado en papel en mi propuesta para la Feria de Mejora de Procesos, no un ahorro medido" },
     ],

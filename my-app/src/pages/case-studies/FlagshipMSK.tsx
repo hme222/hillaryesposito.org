@@ -44,7 +44,7 @@ const ROLE_METHODS: Record<string, { term: string; body: string }> = {
   },
   "03": {
     term: "Training & Facilitation (ATD, the Association for Talent Development) · mapping how work really happens",
-    body: "I taught Epic (the medical record software), HIPAA (the patient-privacy law), and the compliance courses. To teach the system well, I wrote down what staff really did, not what the policy said. The gap between the two is where the design work is.",
+    body: "I taught hospital systems, HIPAA (the patient-privacy law), and the compliance courses. To teach the system well, I wrote down what staff really did, not what the policy said. The gap between the two is where the design work is.",
   },
 };
 
@@ -101,7 +101,7 @@ const REDESIGNS: { n: string; title: React.ReactNode; finding: string; change: s
     n: "03",
     title: "Training new office staff",
     finding: "Every new hire got the same course, no matter how much they already knew.",
-    change: "I adjusted the one-to-three-week program for each group of new hires, based on who was in the room.",
+    change: "I adjusted the one-to-three-week program for each group of new hires, based on who was in the room. I opened each session with five minutes of trivia. Evaluation scores rose overall, though I don’t have an exact figure.",
     illustration: "Illustration, not the real course.",
   },
 ];
@@ -220,40 +220,41 @@ export default function FlagshipMSK() {
         )}
       /></div>
 
+      {/* Out of the fold 2026-12-29: training was too hard to find for learning roles. */}
+      <section className="rp-section" id="msk-redesigns" data-language-anchor="msk-redesigns">
+        <div className="rp-wrap">
+          <p className="rp-kicker">{chapterLabel(CHAPTERS, "msk-redesigns")}</p>
+          <h2 className="rp-title">I found the same problem in two more places.</h2>
+          {/* Was "people couldn't tell what to do next", which only the CPR card
+              showed. Now labelled as her reading, true of both (2026-11-19). */}
+          <p className="rp-lede">{MSK_COPY.en.redesigns.lede}</p>
+          <div className="fp-redesigns rp-reveal" data-evidence="true">
+            {REDESIGNS.map((r) => (
+              <article key={r.n}>
+                <h3>{r.title}</h3>
+                <MSKMechanism n={r.n} />
+                <p className="fp-redesigns__source">{r.illustration}</p>
+                <p className="fp-redesigns__finding">{r.finding}</p>
+                <p className="fp-redesigns__change">{r.change}</p>
+                {r.wrong && (
+                  <p className="fp-redesigns__wrong"><b>What I got wrong</b>{r.wrong}</p>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <details className="rp-deepDive">
         <summary>
           <span className="rp-deepDive__copy">
-            <b className="rp-deepDive__title">See two more fixes I made at MSK</b>
+            <b className="rp-deepDive__title">See the three jobs behind this work</b>
           </span>
           <span className="rp-deepDive__state" aria-hidden="true">
             <span className="rp-deepDive__stateClosed">Open</span>
             <span className="rp-deepDive__stateOpen">Close</span>
           </span>
         </summary>
-        <section className="rp-section" id="msk-redesigns" data-language-anchor="msk-redesigns">
-          <div className="rp-wrap">
-            <p className="rp-kicker">{chapterLabel(CHAPTERS, "msk-redesigns")}</p>
-            <h2 className="rp-title">I found the same problem in two more places.</h2>
-            {/* Was "people couldn't tell what to do next", which only the CPR card
-                showed. Now labelled as her reading, true of both (2026-11-19). */}
-            <p className="rp-lede">{MSK_COPY.en.redesigns.lede}</p>
-            <div className="fp-redesigns rp-reveal" data-evidence="true">
-              {REDESIGNS.map((r) => (
-                <article key={r.n}>
-                  <h3>{r.title}</h3>
-                  <MSKMechanism n={r.n} />
-                  <p className="fp-redesigns__source">{r.illustration}</p>
-                  <p className="fp-redesigns__finding">{r.finding}</p>
-                  <p className="fp-redesigns__change">{r.change}</p>
-                  {r.wrong && (
-                    <p className="fp-redesigns__wrong"><b>What I got wrong</b>{r.wrong}</p>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="rp-section rp-override" id="msk-systems" data-language-anchor="msk-systems">
           <div className="rp-wrap">
             <p className="rp-kicker">{chapterLabel(CHAPTERS, "msk-systems")}</p>
@@ -346,7 +347,7 @@ export default function FlagshipMSK() {
         // the new employees she trained; the 20% is printing and scanning costs.
         metrics={[
           { n: "1 month", label: "early: the whole department certified before the original deadline, with no 4-month extension" },
-          { n: "~2,000", label: "new employees I trained on Epic, HIPAA, and compliance. My estimate: groups of about 30, most weeks, for two years." },
+          { n: "~2,000", label: "new employees I trained on hospital systems, HIPAA, and compliance. My estimate: groups of about 30, most weeks, for two years." },
           { n: "20%", label: "lower printing and scanning costs in 2018–2019, from my review of the numbers with the head of the finance department; not attributed solely to this filing workflow" },
           { n: "~$1M/year", label: "projected paper savings in my Process Improvement Fair pitch, not measured savings" },
         ]}

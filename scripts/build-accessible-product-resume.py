@@ -80,7 +80,7 @@ HTML = """<!doctype html>
         <h3 id="trainer-role">Training Facilitator (retitled Trainer I Specialist) · Memorial Sloan Kettering Cancer Center</h3>
         <p class="meta">New York, NY · January 2022–July 2024</p>
         <ul>
-          <li>Rebuilt the learning tracks for administrative onboarding across Epic, HIPAA, compliance, and role-specific workflows for a 21,000+ person organization.</li>
+          <li>Rebuilt the learning tracks for administrative onboarding across hospital systems, HIPAA, compliance, and role-specific workflows for a 21,000+ person organization.</li>
         </ul>
       </article>
       <article aria-labelledby="coordinator-role">
