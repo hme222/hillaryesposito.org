@@ -27,16 +27,16 @@ HTML = """<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="UX and product design résumé for healthcare and consumer products: workflows, research, and internal tools." />
-  <title>Hillary Esposito - UX and Product Designer Resume</title>
+  <meta name="description" content="UX design and research résumé for healthcare and internal tools." />
+  <title>Hillary Esposito - UX Designer and Researcher Resume</title>
   <style>
     /* Every size is 12pt or larger and the résumé is one page (Hillary, 2026-11-10). At 12pt the full
        content runs to about 1.8 pages, so the one-page version drops the skills list, the Knowunity
        and Mobbin entries and a few secondary bullets; the full text is in git history
        (commit 07acffb and earlier). */
-    @page { size: Letter; margin: 0.4in 0.5in 0.4in; }
+    @page { size: Letter; margin: 0.3in 0.5in 0.25in; }
     * { box-sizing: border-box; }
-    html { color: #17251f; background: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.22; }
+    html { color: #17251f; background: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.18; }
     body { margin: 0; }
     header { text-align: center; margin-bottom: 0.08in; }
     h1 { margin: 0; font-size: 28pt; line-height: 1.05; letter-spacing: 0.01em; }
@@ -59,7 +59,7 @@ HTML = """<!doctype html>
 <body>
   <header>
     <h1>Hillary Esposito</h1>
-    <p class="role">UX Designer, Product Designer &amp; Researcher · Healthcare and Consumer Products</p>
+    <p class="role">UX Designer &amp; Researcher · Healthcare and Internal Tools</p>
     <address>
       New York City ·
       <a href="mailto:espositohillary@gmail.com">espositohillary@gmail.com</a> ·
@@ -71,18 +71,7 @@ HTML = """<!doctype html>
   <main>
     <section aria-labelledby="summary-heading">
       <h2 id="summary-heading">Professional summary</h2>
-      <p>UX designer, product designer and researcher with six years at a cancer center (MSK) and 13+ years of Army service. I turn frontline observation, workflow analysis, stakeholder input, and technical constraints into clearer internal tools and testable product flows. At MSK, printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to the filing workflow I pitched. MHA, Lean Six Sigma Green Belt, U.S. Army veteran, and bilingual English/Spanish communicator.</p>
-    </section>
-
-    <section aria-labelledby="product-heading">
-      <h2 id="product-heading">Product design experience</h2>
-      <article aria-labelledby="grove-role">
-        <h3 id="grove-role">Founder, Product Designer, Developer · Grove Plant Care</h3>
-        <p class="meta">Independent product · 2025–Present · Functional prototype, Phase 2 of 3</p>
-        <ul>
-          <li>Narrowed 12 proposed features to 3 after synthesizing a 37-person self-report survey, then translated the priorities into information architecture, interaction states, and a functional React prototype.</li>
-        </ul>
-      </article>
+      <p>Six years in cancer center operations and 13+ years in the Army. At Memorial Sloan Kettering, I traced a paper filing process across four departments and proposed direct filing for patient messages. Bilingual in English and Spanish.</p>
     </section>
 
     <section aria-labelledby="healthcare-heading">
@@ -98,8 +87,8 @@ HTML = """<!doctype html>
         <h3 id="coordinator-role">Office Coordinator → Administrative Assistant · Memorial Sloan Kettering Cancer Center</h3>
         <p class="meta">New York, NY · 2018–2022</p>
         <ul>
-          <li>Found patient-portal messages being printed so they could be scanned into the chart. Checked a fix with clinical, IT, HIM, and operations, then pitched a button that files them straight to the chart (pitch projected ~$1M/year).</li>
-          <li>IT and UX built the button after I changed roles. Printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to this workflow.</li>
+          <li>Mapped filing with clinical staff, IT, operations and health information management. Proposed a button to file messages directly into the chart. IT and UX built their version after I changed roles.</li>
+          <li>Reviewed printing and scanning costs with the head of finance. The 20% decrease in 2018–2019 covered more than the filing workflow.</li>
           <li>Rewrote CPR certification language with physicians and legal. The department certified a month before the original deadline, no extension.</li>
         </ul>
       </article>
@@ -107,15 +96,26 @@ HTML = """<!doctype html>
         <h3 id="army-role">Commissioned Officer · NJ Army National Guard</h3>
         <p class="meta">2013–2026 · Platoon Leader, Company Commander, Brigade Medical Supply Officer</p>
         <ul>
-          <li>Cut medical resupply from 1–2 months to 1–2 weeks (85% faster per service record) by moving the warehouse into a combat zone.</li>
-          <li>Built real-time order tracking for seven aid stations in three countries; over-ordering and shortages stopped, cutting spending 60%. A shared protocol made critical delivery 15% more efficient.</li>
+          <li>Cut medical resupply from 1–2 months to 1–2 weeks by moving the warehouse closer to seven aid stations, according to my Officer Evaluation Report.</li>
+          <li>Built shared order tracking and standardized communication across three countries. My Officer Evaluation Report records 60% lower spending and a 15% efficiency gain in critical supply delivery.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="product-heading">
+      <h2 id="product-heading">Product design experience</h2>
+      <article aria-labelledby="grove-role">
+        <h3 id="grove-role">Founder, Product Designer, Developer · FloraGrove</h3>
+        <p class="meta">Independent product · 2025–Present · Functional prototype, Phase 2 of 3</p>
+        <ul>
+          <li>Moved plants to the first screen after observing navigation problems in a five-person usability study. A separate 37-person survey helped prioritize 3 of 12 features. The revised flow awaits retesting.</li>
         </ul>
       </article>
     </section>
 
     <section class="education" aria-labelledby="education-heading">
       <h2 id="education-heading">Education and credentials</h2>
-      <p><strong>Education:</strong> Master of Healthcare Administration, with honors, Rutgers University; Bachelor of Science, Public Health, Rutgers University; Associate of Science, Valley Forge Military College</p>
+      <p><strong>Education:</strong> MS in Human Factors in Information Design, Bentley University (starts January 2027, expected May 2028); Master of Healthcare Administration, with honors, Rutgers University; Bachelor of Science, Public Health, Rutgers University; Associate of Science, Valley Forge Military College</p>
       <p><strong>Credentials:</strong> Google UX Design Certificate; Lean Six Sigma Green Belt, Purdue; UX, Data Analytics, and Software Engineering Bootcamps, Noble Desktop</p>
     </section>
   </main>
@@ -127,40 +127,12 @@ HTML = """<!doctype html>
 def healthcare_html() -> str:
     """Reuse the proven semantic document shell with healthcare-first content."""
     html = HTML
-    replacements = {
-        '<meta name="description" content="UX and product design résumé for healthcare and consumer products: workflows, research, and internal tools." />':
-            '<meta name="description" content="Healthcare product and service design résumé focused on clinical workflows, care services, and implementation." />',
-        '<title>Hillary Esposito - UX and Product Designer Resume</title>':
-            '<title>Hillary Esposito - Healthcare Product and Service Designer Resume</title>',
-        '<p class="role">UX Designer, Product Designer &amp; Researcher · Healthcare and Consumer Products</p>':
-            '<p class="role">Healthcare Product &amp; Service Designer · Clinical Workflows &amp; Care Services</p>',
-        'UX designer, product designer and researcher with six years at a cancer center (MSK) and 13+ years of Army service. I turn frontline observation, workflow analysis, stakeholder input, and technical constraints into clearer internal tools and testable product flows. At MSK, printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to the filing workflow I pitched. MHA, Lean Six Sigma Green Belt, U.S. Army veteran, and bilingual English/Spanish communicator.':
-            'Healthcare product and service designer with six years at a cancer center (MSK) and 13+ years of Army service, including medical logistics. I map what staff do, where work changes hands, and who owns the next step. I stay through prototyping and implementation. At MSK, printing and scanning costs fell about 20% in 2018–2019, per my review of the financials with the finance department head; not attributed solely to the filing workflow I pitched. MHA, Lean Six Sigma Green Belt, Army veteran, and bilingual English/Spanish communicator.',
-        '<h2 id="product-heading">Product design experience</h2>':
-            '<h2 id="product-heading">Current product design</h2>',
-        '<h2 id="healthcare-heading">Healthcare systems and workflow experience</h2>':
-            '<h2 id="healthcare-heading">Healthcare product and service experience</h2>',
-        # This variant's summary is a line longer; slightly tighter leading keeps it to one page.
-        'font-size: 12pt; line-height: 1.22; }':
-            'font-size: 12pt; line-height: 1.19; }',
-    }
-    for old, new in replacements.items():
-        if old not in html:
-            raise RuntimeError(f"Semantic résumé source marker changed: {old[:70]}")
-        html = html.replace(old, new, 1)
-
-    product_start = html.index('<section aria-labelledby="product-heading">')
-    product_end = html.index("</section>", product_start) + len("</section>")
-    healthcare_start = html.index('<section aria-labelledby="healthcare-heading">')
-    healthcare_end = html.index("</section>", healthcare_start) + len("</section>")
-    product_section = html[product_start:product_end]
-    healthcare_section = html[healthcare_start:healthcare_end]
     return (
-        html[:product_start]
-        + healthcare_section
-        + "\n\n    "
-        + product_section
-        + html[healthcare_end:]
+        html.replace("Hillary Esposito - UX Designer and Researcher Resume",
+                     "Hillary Esposito - Healthcare Product and Service Designer Resume")
+        .replace("UX Designer &amp; Researcher · Healthcare and Internal Tools",
+                 "Healthcare Product &amp; Service Designer · Clinical Workflows")
+        .replace("Healthcare systems and workflow experience", "Healthcare product and service experience")
     )
 
 
@@ -179,18 +151,28 @@ def build_pdf(variant: str = "portfolio") -> Path:
         pdf_path = temp_dir / filename
         html_path.write_text(source_html, encoding="utf-8")
 
+        # Use the same isolated Chrome session as the portfolio browser checks.
+        # Wait for fonts before paginating and reject unexpected extra pages in QA.
         subprocess.run(
             [
-                str(CHROME),
-                "--headless=new",
-                "--disable-gpu",
-                "--no-sandbox",
-                "--export-tagged-pdf",
-                "--no-pdf-header-footer",
-                "--print-to-pdf-no-header",
-                f"--print-to-pdf={pdf_path}",
-                html_path.as_uri(),
+                "node", "-e", """
+const { chromium } = require("playwright-core");
+(async () => {
+  const [executablePath, url, path] = process.argv.slice(1);
+  const browser = await chromium.launch({ executablePath });
+  try {
+    const page = await browser.newPage();
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    await page.pdf({ path, tagged: true, preferCSSPageSize: true, printBackground: true });
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
+""",
+                str(CHROME), html_path.as_uri(), str(pdf_path),
             ],
+            cwd=ROOT,
             check=True,
         )
 
