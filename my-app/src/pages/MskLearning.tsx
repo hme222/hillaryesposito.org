@@ -36,16 +36,23 @@ const TRACKS = ["Clinical", "Operational", "Technical"];
 const SKILLS = [
   { skill: "Approved tools", cells: ["Know which tools are cleared for patient care", "Know which tools fit office work", "Know what may connect to MSK data"] },
   { skill: "Clear requests", cells: ["Ask for a plainer version of approved patient education", "Ask for a summary of a long policy", "Ask for a draft query on made-up data"] },
-  { skill: "Checking for made-up answers", cells: ["Compare every line with the approved source", "Check names, dates and next steps", "Test against a known answer"] },
-  { skill: "Privacy", cells: ["Keep patient details out of unapproved tools", "Keep staff and payroll details out too", "Keep data inside approved systems"] },
-  { skill: "Bias", cells: ["Ask which patients the answer leaves out", "Ask who the wording could shut out", "Ask who is missing from the data"] },
-  { skill: "Patient safety", cells: ["Clinical judgment stays with the clinician", "Stop if the task could affect care", "A person reviews it before anyone relies on it"] },
+  { skill: "Checking for made-up answers", cells: ["Compare both versions for changes and missing warnings", "Check names, dates and next steps", "Test against a known answer"] },
+  { skill: "Privacy", cells: ["Use patient details only in a tool approved for that use, and only what the task needs", "Treat staff and payroll details the same way", "Use approved systems, and only the data the task needs"] },
+  { skill: "Bias", cells: ["Ask whether it works less well for some patients", "Ask who the wording could shut out", "Test accuracy for different groups"] },
+  { skill: "Patient safety", cells: ["The clinician decides, and patient materials go back through review", "Stop if the task could affect care", "A named, qualified reviewer signs off before anyone relies on it"] },
 ];
 
 const DECISIONS = [
-  { answer: "Yes", when: "Many people do the task, a mistake is easy to catch, and an approved tool exists.", example: "Summarizing a public policy." },
+  { answer: "Yes", when: "Many people do the task, a mistake is easy to catch, and an approved tool exists.", example: "Drafting a meeting agenda." },
   { answer: "Not yet", when: "The need is real, but the tool, the policy or the basic skills aren’t ready.", example: "Advanced prompt courses, until people can check an answer." },
   { answer: "No", when: "Few people need it, training won’t fix the problem, or the risk is higher than the benefit.", example: "A course for a confusing form. Fix the form." },
+];
+
+const ROADMAP = [
+  { when: "First 3 months", what: "Measure what people can do now. Get one lesson approved and pilot it with one small group.", who: "Clinical, technology and compliance leaders" },
+  { when: "Months 4 to 6", what: "Teach digital and AI basics to a few teams. Leaders take the course too.", who: "Managers who can agree on staff time" },
+  { when: "Months 7 to 12", what: "Prepare trainers to one standard and sit in on classes. Expand where the scorecard shows it works.", who: "Training teams and instructional designers" },
+  { when: "Year 2", what: "Add data skills. Retire lessons people don’t use.", who: "The same leaders, with a year of results" },
 ];
 
 const SCORECARD = [
@@ -58,7 +65,7 @@ const SCORECARD = [
 
 const WORK: WorkIndexItem[] = [
   {
-    n: "msk", to: "/case-study/msk", title: "Enterprise adoption and workflow redesign", sub: "Memorial Sloan Kettering · Clinical, IT, records and operations",
+    n: "msk", to: "/case-study/msk", title: "Workflow redesign across four departments", sub: "Memorial Sloan Kettering · Clinical, IT, records and operations",
     desc: "Staff printed patient messages, then scanned them back into the chart. I mapped it across four departments and kept raising it after IT set it aside. IT later built a version. Printing and scanning costs fell about 20% in 2018–2019, a drop that covered more than this workflow.",
     visual: <div className="rp-index__shot rp-index__shot--msk"><MSKJourney decorative lang="en" /></div>,
   },
@@ -111,10 +118,10 @@ export default function MskLearning() {
           <div className="rp-clearing">
             <h1 className="rp-h1">I build learning that helps people use AI and new technology at{"\u00a0"}work.</h1>
             <p className="rp-sub">
-              I’m Hillary Esposito. In six years at Memorial Sloan Kettering, I taught new office staff Epic in class before the 2025 launch and rebuilt their learning tracks. I start with how people work, then check whether the training changed it.
+              I’m Hillary Esposito. In six years at Memorial Sloan Kettering, I taught new office staff Epic in class before the 2025 launch and rebuilt their learning tracks with the design team. I watch how people work, then change the training to fit.
             </p>
             <div className="rp-hero__ctas">
-              <a className="rp-cta" href="/assets/Hillary_Esposito_MSK_104936_Resume.pdf" target="_blank" rel="noopener noreferrer">MSK / Principal L&amp;D Resume<span className="sr-only"> (PDF, opens in new tab)</span></a>
+              <a className="rp-cta" href="/assets/Hillary_Esposito_MSK_104936_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume for the MSK role<span className="sr-only"> (PDF, opens in new tab)</span></a>
               <a className="rp-cta rp-cta--ghost" href="#blueprint">See the AI literacy blueprint</a>
             </div>
           </div>
@@ -128,6 +135,9 @@ export default function MskLearning() {
         <div className="rp-wrap">
           <h2 className="rp-title" id="work-title">Getting new ways of working to stick.</h2>
           <WorkIndex label="Adoption work" items={WORK} showDescriptions />
+          <a className="fp-proofLink" href="https://www.mskcc.org/news/hillary-esposito-s-career-path-military-msk" target="_blank" rel="noopener noreferrer">
+            <span>Profile · MSK News</span><b className="rp-ext">From the military to Memorial Sloan Kettering</b><span className="sr-only"> (opens in new tab)</span>
+          </a>
         </div>
       </section>
 
@@ -151,10 +161,12 @@ export default function MskLearning() {
       <section className="rp-section" id="blueprint" aria-labelledby="ai-title">
         <div className="rp-wrap">
           <h2 className="rp-title" id="ai-title">AI literacy blueprint: one set of skills, three kinds of work.</h2>
-          <p className="rp-lede">This is how I’d start a Digital University. It’s my own proposal, written from public information. I’d check every line with clinical, technology and compliance leaders.</p>
+          <p className="rp-lede">This is the AI part of how I’d start a Digital University. Basic digital skills come first, then AI, then data. It’s my own proposal, written from public information. I’d check every line with clinical, technology and compliance leaders.</p>
           <Grid label="AI skills by type of work" head={["Everyone learns", ...TRACKS]} rows={SKILLS.map((s) => [s.skill, ...s.cells])} />
           <h3 className="rp-subhead">How I’d decide what to build</h3>
           <Grid label="How to decide which training requests to take on" head={["Answer", "When", "Example"]} rows={DECISIONS.map((d) => [d.answer, d.when, d.example])} />
+          <h3 className="rp-subhead">How it would grow</h3>
+          <Grid label="Roadmap for the first two years" head={["When", "What happens", "Who I’d need"]} rows={ROADMAP.map((r) => [r.when, r.what, r.who])} />
           <a className="fp-proofLink" href="/assets/Hillary_Esposito_AI_Literacy_Sample.pdf" target="_blank" rel="noopener noreferrer">
             <span>PDF · One page</span><b className="rp-ext">See a starting plan for a nurse, an administrator and an analyst</b><span className="sr-only"> (opens in new tab)</span>
           </a>
@@ -173,9 +185,6 @@ export default function MskLearning() {
         <div className="rp-wrap">
           <h2 className="rp-title" id="proto-title">Selected prototypes and research.</h2>
           <WorkIndex label="Selected prototypes and research" items={PROTOTYPES} showDescriptions />
-          <a className="fp-proofLink" href="https://www.mskcc.org/news/hillary-esposito-s-career-path-military-msk" target="_blank" rel="noopener noreferrer">
-            <span>Profile · MSK News</span><b className="rp-ext">From the military to Memorial Sloan Kettering</b><span className="sr-only"> (opens in new tab)</span>
-          </a>
         </div>
       </section>
     </main>
